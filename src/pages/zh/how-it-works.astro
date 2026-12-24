@@ -1,0 +1,829 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const steps = [
+  {
+    number: "01",
+    title: "创建支付意图",
+    subtitle: "定义商业支付义务",
+    description: "商户创建结构化 Payment Intent，描述具体支付要求，包括商户身份、订单引用、Payment ID、区块链网络、代币、收款地址、金额、有效期和适用政策。",
+    evidence: "结构化支付条款",
+    output: "商户签名的 Payment Intent"
+  },
+  {
+    number: "02",
+    title: "验证支付条款",
+    subtitle: "确认商户的数字签名承诺",
+    description: "Payment Intent 按照协议规则进行规范化编码、哈希计算，并使用商户注册的签名密钥进行签名。付款方可以在发起转账之前检查和验证支付条款。",
+    evidence: "规范化编码、哈希和数字签名",
+    output: "可验证的支付承诺"
+  },
+  {
+    number: "03",
+    title: "执行链上资产转移",
+    subtitle: "完成真实的区块链转账",
+    description: "付款方在指定区块链网络上转移约定的数字资产。链上交易成为证明实际资产转移的基础证据。",
+    evidence: "交易记录和代币转账数据",
+    output: "链上交易证据"
+  },
+  {
+    number: "04",
+    title: "将转账绑定到订单",
+    subtitle: "建立支付与商业订单之间的关联",
+    description: "通过支付绑定机制，将已观察到的链上转账关联到对应的 Payment Intent。验证器检查收款地址、资产、金额、网络和 Transfer Locator。存在歧义的匹配不得自动认领。",
+    evidence: "Payment ID 和唯一 Transfer Locator",
+    output: "可验证的订单支付关联"
+  },
+  {
+    number: "05",
+    title: "生成支付凭证",
+    subtitle: "保存完整的支付证据",
+    description: "支付证据包引用原始支付承诺、数字签名、链上交易、Transfer Locator 和验证政策。Payment Receipt 的设计目标是可移植、可独立复现。",
+    evidence: "支付意图、签名和交易证据",
+    output: "可移植的 Payment Receipt"
+  },
+  {
+    number: "06",
+    title: "独立验证",
+    subtitle: "重新执行完整验证过程",
+    description: "独立验证器检查商户签名、支付条款、链上交易、转账细节、最终性和认领状态。验证过程不应依赖最初生成凭证的平台持续在线。",
+    evidence: "密码学验证和链上数据验证",
+    output: "VERIFIED、INDETERMINATE 或 CONFLICT"
+  }
+];
+
+const bindingMethods = [
+  {
+    name: "Address Binding / 地址绑定",
+    tag: "初始实现的候选方案",
+    description: "为特定支付订单分配专属收款地址。验证器检查观察到的转账是否符合预期地址和支付条款。",
+    advantage: "订单与转账之间具有较明确的关联",
+    limitation: "需要管理专属地址的分配和生命周期"
+  },
+  {
+    name: "Contract Binding / 合约绑定",
+    tag: "需要合约设计与安全审计",
+    description: "通过支付合约在链上记录 Payment ID 或等效订单引用，使转账携带明确的支付订单标识。",
+    advantage: "链上记录明确的支付引用",
+    limitation: "引入智能合约实现和合约安全风险"
+  },
+  {
+    name: "Transfer Matching / 转账匹配",
+    tag: "兼容模式",
+    description: "验证器根据普通钱包转账的交易证据，尝试将其关联到现有支付订单。",
+    advantage: "兼容普通钱包转账",
+    limitation: "可能出现匹配歧义，不得自动认领"
+  }
+];
+---
+
+<BaseLayout
+  title="工作原理 | CloudChainPay"
+  description="了解 CloudChainPay 的支付验证生命周期、支付绑定机制和独立验证架构。"
+  lang="zh"
+>
+  <main class="works-page">
+    <section class="hero">
+      <div class="eyebrow">CLOUDCHAINPAY / 工作原理</div>
+      <h1>从链上资产转移<br /><span>到可验证的支付证据。</span></h1>
+      <p>
+        CloudChainPay 定义了一套结构化流程，
+        将商户的支付承诺与真实发生的链上资产转移建立关联。
+        最终形成可以独立验证、长期保存和跨平台迁移的支付证据。
+      </p>
+      <div class="hero-tags">
+        <span>Payment Intent / 支付意图</span>
+        <span>Payment Binding / 支付绑定</span>
+        <span>Payment Receipt / 支付凭证</span>
+        <span>Independent Verification / 独立验证</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">01 / PAYMENT LIFECYCLE</div>
+      <div class="section-content">
+        <h2>支付验证的六个阶段。</h2>
+        <p class="intro">
+          协议将商户的商业承诺、链上资产转移以及两者之间的验证关系分别处理。
+          每个阶段都为最终支付证据提供不同组成部分。
+        </p>
+
+        <div class="lifecycle">
+          {steps.map((step, index) => (
+            <article class="step">
+              <div class="step-index">
+                <span>{step.number}</span>
+                {index !== steps.length - 1 && <div class="step-line"></div>}
+              </div>
+              <div class="step-body">
+                <div class="step-subtitle">{step.subtitle}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <div class="step-details">
+                  <div>
+                    <small>证据内容 / EVIDENCE</small>
+                    <strong>{step.evidence}</strong>
+                  </div>
+                  <div>
+                    <small>阶段输出 / OUTPUT</small>
+                    <strong>{step.output}</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">02 / EVIDENCE ARCHITECTURE</div>
+      <div class="section-content">
+        <h2>三个独立的证据层。</h2>
+        <p class="intro">
+          可靠的支付记录不能只有一个交易哈希。
+          CloudChainPay 将支付要求、链上实际转账以及两者之间的关联分别处理。
+        </p>
+
+        <div class="evidence-grid">
+          <article>
+            <div class="evidence-number">01</div>
+            <div class="evidence-type">COMMERCIAL COMMITMENT / 商业承诺</div>
+            <h3>商户要求支付什么？</h3>
+            <p>通过结构化并经过商户签名的 Payment Intent，明确预期支付条款。</p>
+            <ul>
+              <li>商户身份</li>
+              <li>订单引用和 Payment ID</li>
+              <li>区块链网络和代币</li>
+              <li>收款地址和金额</li>
+              <li>有效期和适用政策</li>
+            </ul>
+          </article>
+          <article>
+            <div class="evidence-number">02</div>
+            <div class="evidence-type">BLOCKCHAIN EVIDENCE / 链上证据</div>
+            <h3>链上实际发生了什么？</h3>
+            <p>公开区块链数据提供实际资产转移的证据。</p>
+            <ul>
+              <li>网络标识</li>
+              <li>交易哈希</li>
+              <li>代币合约地址</li>
+              <li>收款人和转账金额</li>
+              <li>区块和最终性信息</li>
+            </ul>
+          </article>
+          <article>
+            <div class="evidence-number">03</div>
+            <div class="evidence-type">PAYMENT BINDING / 支付绑定</div>
+            <h3>为什么属于这笔订单？</h3>
+            <p>通过绑定机制，建立商业承诺与实际转账之间的关系。</p>
+            <ul>
+              <li>Payment ID 关联</li>
+              <li>Transfer Locator</li>
+              <li>认领状态</li>
+              <li>重复认领检测</li>
+              <li>冲突处理</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="evidence-result">
+          <span>COMBINED EVIDENCE / 完整证据</span>
+          <strong>Portable Payment Receipt</strong>
+          <p>
+            将商户支付承诺、真实链上转账和绑定证据连接起来，
+            形成可移植、可复现的支付凭证。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">03 / PAYMENT BINDING</div>
+      <div class="section-content">
+        <h2>如何将链上转账关联到商业订单？</h2>
+        <p class="intro">
+          支付绑定是协议中的关键组件。
+          一笔区块链交易本身并不一定能够识别它对应的商业订单。
+        </p>
+
+        <div class="binding-list">
+          {bindingMethods.map((method, index) => (
+            <article class="binding-card">
+              <div class="binding-top">
+                <span>METHOD 0{index + 1}</span>
+                <small>{method.tag}</small>
+              </div>
+              <h3>{method.name}</h3>
+              <p>{method.description}</p>
+              <div class="binding-properties">
+                <div>
+                  <small>优势 / ADVANTAGE</small>
+                  <strong>{method.advantage}</strong>
+                </div>
+                <div>
+                  <small>限制 / LIMITATION</small>
+                  <strong>{method.limitation}</strong>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="warning">
+          <strong>不能将存在歧义的匹配当作支付成功。</strong>
+          <p>
+            如果一笔转账无法被唯一关联到某个订单，
+            验证器必须返回无法确定或冲突状态，
+            而不是猜测应该将这笔支付分配给哪一个订单。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">04 / INDEPENDENT VERIFICATION</div>
+      <div class="section-content">
+        <h2>不依赖原始平台的独立验证。</h2>
+        <p class="intro">
+          长期目标是让不同的软件实现能够依据公开协议规则和区块链证据，
+          独立验证同一份 Payment Receipt。
+        </p>
+
+        <div class="verification-flow">
+          <div class="verify-node">
+            <span>输入 / INPUT</span>
+            <strong>Payment Receipt</strong>
+            <small>可移植的支付证据包</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>检查 01 / CHECK 01</span>
+            <strong>数字签名验证</strong>
+            <small>商户密钥和已签名支付条款</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>检查 02 / CHECK 02</span>
+            <strong>区块链验证</strong>
+            <small>交易记录和资产转移细节</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>检查 03 / CHECK 03</span>
+            <strong>绑定与认领验证</strong>
+            <small>订单关联和唯一性检查</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-results">
+            <div>
+              <strong class="verified">VERIFIED</strong>
+              <span>证据符合指定验证政策。</span>
+            </div>
+            <div>
+              <strong class="indeterminate">INDETERMINATE</strong>
+              <span>必要证据缺失或无法得出确定结论。</span>
+            </div>
+            <div>
+              <strong class="conflict">CONFLICT</strong>
+              <span>证据存在矛盾或认领冲突。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="independent-note">
+          <h3>什么是独立验证？</h3>
+          <p>
+            独立验证意味着验证逻辑不完全由最初生成支付凭证的服务控制。
+            不同实现应当能够使用相同的证据、协议版本和验证政策，
+            独立复现验证结果。
+          </p>
+          <p>
+            在线验证仍然需要访问可信的区块链数据以及相关密钥和认领记录。
+            离线验证则要求这些辅助记录已经提前保存。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">05 / TRUST BOUNDARIES</div>
+      <div class="section-content">
+        <h2>协议能够证明什么，又不能证明什么？</h2>
+        <div class="trust-grid">
+          <article>
+            <h3>设计目标：验证以下内容</h3>
+            <ul>
+              <li>商户是否对支付条款进行了数字签名。</li>
+              <li>观察到的转账是否符合指定资产和收款地址。</li>
+              <li>转账是否关联到所引用的支付订单。</li>
+              <li>证据是否与现有认领记录发生冲突。</li>
+              <li>证据是否符合明确的验证政策。</li>
+            </ul>
+          </article>
+          <article>
+            <h3>单靠支付验证无法证明</h3>
+            <ul>
+              <li>商品是否已经交付。</li>
+              <li>服务是否已经完成。</li>
+              <li>商业合同是否已经履行。</li>
+              <li>商户是否具备法律或商业上的可信度。</li>
+              <li>所有外部数据源是否诚实或始终可用。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">CLOUDCHAINPAY / PAYMENT EVIDENCE</div>
+      <h2>验证支付证据。<br /><span>而不是依赖单一平台。</span></h2>
+      <p>
+        CloudChainPay 的目标是让数字资产支付证据具备可移植性、
+        可复现性和独立验证能力。
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .works-page {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    color: #e7edf5;
+  }
+
+  .hero {
+    padding: 112px 0 86px;
+    border-bottom: 1px solid #263443;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: #6db6e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    margin: 25px 0;
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+  }
+
+  .hero h1 span,
+  .closing h2 span {
+    color: #75bde9;
+  }
+
+  .hero > p {
+    max-width: 760px;
+    color: #a9b8c8;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .hero-tags span {
+    padding: 9px 12px;
+    border: 1px solid #314356;
+    border-radius: 4px;
+    color: #b7c8d9;
+    font-size: 11px;
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 35px;
+    padding: 78px 0;
+    border-bottom: 1px solid #263443;
+  }
+
+  .section-label {
+    padding-top: 8px;
+  }
+
+  .section-content h2 {
+    margin: 0 0 20px;
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+  }
+
+  .intro {
+    color: #aab8c7;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .lifecycle {
+    margin-top: 42px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .step-index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-index span {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid #4b8ab5;
+    border-radius: 50%;
+    color: #83c6f1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    min-height: 35px;
+    background: #36546b;
+  }
+
+  .step-body {
+    padding: 4px 0 38px;
+  }
+
+  .step-subtitle {
+    color: #70b9e8;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .step h3 {
+    margin: 9px 0;
+    font-size: 21px;
+  }
+
+  .step-body > p {
+    color: #aab8c7;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .step-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .step-details > div {
+    padding: 15px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .step-details small,
+  .binding-properties small {
+    display: block;
+    margin-bottom: 8px;
+    color: #6db6e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .step-details strong,
+  .binding-properties strong {
+    color: #c6d4e1;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .evidence-grid article {
+    padding: 22px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .evidence-number {
+    color: #65b6ed;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .evidence-type {
+    margin-top: 18px;
+    color: #77bce7;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .evidence-grid h3 {
+    margin: 12px 0;
+    font-size: 17px;
+  }
+
+  .evidence-grid p,
+  .evidence-grid li {
+    color: #aab8c7;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .evidence-grid ul {
+    padding-left: 17px;
+  }
+
+  .evidence-result {
+    margin-top: 15px;
+    padding: 25px;
+    border: 1px solid #4b82a5;
+    background: #132a3d;
+    text-align: center;
+  }
+
+  .evidence-result span {
+    color: #78bde8;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .evidence-result strong {
+    display: block;
+    margin: 12px 0;
+    font-size: 23px;
+  }
+
+  .evidence-result p {
+    margin: 0;
+    color: #aabed0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .binding-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .binding-card {
+    padding: 24px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .binding-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .binding-top span {
+    color: #70b9e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .binding-top small {
+    color: #d5b879;
+    font-size: 10px;
+  }
+
+  .binding-card h3 {
+    margin: 17px 0 10px;
+    font-size: 20px;
+  }
+
+  .binding-card > p {
+    color: #aab8c7;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .binding-properties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #304355;
+  }
+
+  .warning {
+    margin-top: 22px;
+    padding: 22px;
+    border-left: 3px solid #d5b879;
+    background: #292719;
+  }
+
+  .warning strong {
+    color: #e8d49d;
+    font-size: 14px;
+  }
+
+  .warning p {
+    margin-bottom: 0;
+    color: #c7c0a9;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .verification-flow {
+    margin-top: 32px;
+    padding: 25px;
+    border: 1px solid #304355;
+    background: #0d1925;
+  }
+
+  .verify-node {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px;
+    border: 1px solid #41617c;
+    background: #172638;
+    text-align: center;
+  }
+
+  .verify-node > span {
+    color: #70b9e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .verify-node strong {
+    font-size: 15px;
+  }
+
+  .verify-node small {
+    color: #9eb0c1;
+    font-size: 11px;
+  }
+
+  .verify-arrow {
+    width: 1px;
+    height: 22px;
+    margin: 0 auto;
+    background: #65b6ed;
+  }
+
+  .verify-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .verify-results > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 17px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .verify-results strong {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .verify-results span {
+    color: #aab8c7;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .verified {
+    color: #80cba6;
+  }
+
+  .indeterminate {
+    color: #d5b879;
+  }
+
+  .conflict {
+    color: #e18d8d;
+  }
+
+  .independent-note {
+    margin-top: 25px;
+    padding: 23px;
+    border: 1px solid #304355;
+  }
+
+  .independent-note h3 {
+    margin-top: 0;
+    font-size: 17px;
+  }
+
+  .independent-note p {
+    color: #aab8c7;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .independent-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .trust-grid article {
+    padding: 23px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .trust-grid h3 {
+    font-size: 16px;
+  }
+
+  .trust-grid ul {
+    padding-left: 18px;
+  }
+
+  .trust-grid li {
+    margin: 12px 0;
+    color: #aab8c7;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .closing {
+    padding: 90px 0 110px;
+    text-align: center;
+  }
+
+  .closing h2 {
+    margin: 24px auto;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+
+  .closing h2 span {
+    color: #75bde9;
+  }
+
+  .closing p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #aab8c7;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 760px) {
+    .works-page {
+      width: min(100% - 36px, 600px);
+    }
+
+    .hero {
+      padding: 75px 0 55px;
+    }
+
+    .section {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 55px 0;
+    }
+
+    .evidence-grid,
+    .trust-grid,
+    .verify-results {
+      grid-template-columns: 1fr;
+    }
+
+    .step-details,
+    .binding-properties {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,427 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="CloudChainPay — 开放式支付验证协议"
+  description="一个面向可验证、可移植和长期可信支付证据的开放协议。"
+  lang="zh"
+>
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      开放式数字资产支付验证协议
+    </div>
+
+    <h1>
+      为 Web3 支付构建<br />
+      <span>开放的验证层。</span>
+    </h1>
+
+    <p class="hero-description">
+      让每一笔链上支付都能够被独立验证、自由移植和长期可信地保存，
+      不再依赖单一平台或中间服务商。
+    </p>
+
+    <div class="hero-actions">
+      <a class="button primary" href="/zh/protocol/">探索协议 ↗</a>
+      <a class="button secondary" href="/zh/how-it-works/">了解技术架构</a>
+    </div>
+
+    <div class="hero-note">
+      <span>非托管架构</span>
+      <span>开放协议标准</span>
+      <span>独立支付验证</span>
+    </div>
+  </section>
+
+  <section class="diagram-section">
+    <div class="section-heading">
+      <div class="eyebrow">01 / 支付验证流程</div>
+      <h2>从链上交易到可验证的支付证据。</h2>
+      <p>
+        区块链交易能够证明资产发生了转移，
+        但无法天然说明这笔转账对应哪一项商业义务。
+        CloudChainPay 致力于建立两者之间的可信关联。
+      </p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-number">01</div>
+        <div class="flow-icon">⌑</div>
+        <h3>支付意图</h3>
+        <p>由商户签名的支付承诺，明确支付条件与商业条款。</p>
+        <span class="flow-tag">商业支付条款</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">02</div>
+        <div class="flow-icon">◇</div>
+        <h3>链上转账</h3>
+        <p>记录在公开区块链上的真实资产转移证据。</p>
+        <span class="flow-tag">链上交易证据</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">03</div>
+        <div class="flow-icon">⌘</div>
+        <h3>支付绑定</h3>
+        <p>将特定链上转账与特定支付义务建立明确关联。</p>
+        <span class="flow-tag">唯一性关联</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">04</div>
+        <div class="flow-icon">✓</div>
+        <h3>支付凭证</h3>
+        <p>形成可移植的支付证据包，支持任何第三方独立验证。</p>
+        <span class="flow-tag">可验证支付证据</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="eyebrow">02 / 核心问题</div>
+    <h2>链上交易记录，不等于完整的支付证明。</h2>
+
+    <p class="large-copy">
+      区块链记录资产转移，但不会天然解释这些转账究竟履行了哪一笔订单、
+      发票或商业支付义务。
+    </p>
+
+    <p>
+      CloudChainPay 希望通过开放式支付验证协议，
+      将商户支付承诺、链上交易和可独立验证的支付证据连接起来，
+      建立不依赖单一平台的支付证明机制。
+    </p>
+  </section>
+
+  <section class="features-section">
+    <div class="eyebrow">03 / 协议基础</div>
+    <h2>三项核心原语，构建完整支付证据链。</h2>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-index">01</span>
+        <h3>Payment Intent · 支付意图</h3>
+        <p>
+          定义商户要求支付的具体条件，包括网络、资产、收款地址、
+          金额、有效期及经过签名的支付条款。
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-index">02</span>
+        <h3>Payment Binding · 支付绑定</h3>
+        <p>
+          建立支付义务与特定链上转账之间的关联，
+          同时处理重复认领和支付归属歧义问题。
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-index">03</span>
+        <h3>Payment Receipt · 支付凭证</h3>
+        <p>
+          将签名后的支付意图、链上交易证据及验证上下文，
+          整合为可保存、可移植和可复核的记录。
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="security-section">
+    <div>
+      <div class="eyebrow">04 / 安全设计理念</div>
+      <h2>支付验证不应依赖对单一平台的信任。</h2>
+    </div>
+
+    <div class="security-copy">
+      <p>
+        我们的架构目标是让支付证据能够独立验证，
+        而不必依赖某一家公司的 API、数据库或中心化服务。
+      </p>
+
+      <ul>
+        <li>通过密码学签名保护支付承诺</li>
+        <li>直接依据公开区块链数据验证交易</li>
+        <li>明确建立交易与订单之间的关联</li>
+        <li>支持可移植证据和独立验证工具</li>
+      </ul>
+
+      <span class="status-label">
+        设计目标 · 尚未完成安全审计或生产部署
+      </span>
+    </div>
+  </section>
+
+  <section class="research-section">
+    <div class="eyebrow">05 / 研究与发展</div>
+    <h2>面向长期可信支付验证。</h2>
+
+    <p>
+      研究方向包括密码学算法敏捷性、后量子密码迁移、
+      去中心化认领注册表、隐私保护验证以及长期支付证据完整性。
+    </p>
+
+    <div class="research-tags">
+      <span>密码学算法敏捷性</span>
+      <span>后量子安全</span>
+      <span>证据透明日志</span>
+      <span>隐私保护证明</span>
+      <span>跨链支付验证</span>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: 580px;
+    padding: 125px 8% 90px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 10%, rgba(36,105,133,.22), transparent 55%);
+  }
+
+  .eyebrow {
+    color: #6ee7d8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #6ee7d8;
+  }
+
+  h1 {
+    margin: 28px 0 20px;
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+  }
+
+  h1 span {
+    color: #6ee7d8;
+  }
+
+  h2 {
+    margin: 13px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+
+  .hero-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #9aa8ba;
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    padding: 13px 21px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .primary {
+    color: #07111c;
+    background: #6ee7d8;
+  }
+
+  .secondary {
+    border: 1px solid #334255;
+    color: #d4deea;
+  }
+
+  .hero-note {
+    margin-top: 65px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    color: #728197;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .diagram-section, .features-section, .research-section {
+    padding: 90px 8%;
+    border-top: 1px solid #1b2636;
+  }
+
+  .section-heading {
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .section-heading p, .research-section > p {
+    max-width: 700px;
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .flow-card, .feature-card {
+    padding: 23px 19px;
+    border: 1px solid #263548;
+    border-radius: 9px;
+    background: #0d1521;
+  }
+
+  .flow-number, .feature-index {
+    color: #6ee7d8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .flow-icon {
+    margin: 18px 0;
+    color: #6ee7d8;
+    font-size: 27px;
+  }
+
+  .flow-card h3, .feature-card h3 {
+    font-size: 16px;
+  }
+
+  .flow-card p, .feature-card p {
+    min-height: 65px;
+    color: #91a0b3;
+    font-size: 12px;
+  }
+
+  .flow-tag {
+    color: #6d8096;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .about-section {
+    padding: 100px 12%;
+    background: #0c1420;
+    border-top: 1px solid #1b2636;
+  }
+
+  .about-section h2 {
+    max-width: 760px;
+  }
+
+  .large-copy {
+    max-width: 800px;
+    color: #d2dce8;
+    font-size: 21px;
+    line-height: 1.7;
+  }
+
+  .about-section > p:last-child {
+    max-width: 760px;
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 38px;
+  }
+
+  .security-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 100px 8%;
+    border-top: 1px solid #1b2636;
+    background: #0c1420;
+  }
+
+  .security-copy {
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .security-copy li {
+    margin: 12px 0;
+  }
+
+  .status-label {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 7px 10px;
+    border: 1px solid #66512b;
+    border-radius: 4px;
+    color: #d8b978;
+    font-size: 9px;
+    letter-spacing: .5px;
+  }
+
+  .research-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .research-tags span {
+    padding: 9px 13px;
+    border: 1px solid #2b3b4e;
+    border-radius: 5px;
+    color: #b9c6d5;
+    font-size: 11px;
+  }
+
+  @media (max-width: 850px) {
+    .flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .security-section {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: 90px 6% 70px;
+    }
+
+    .diagram-section, .features-section, .research-section {
+      padding: 70px 6%;
+    }
+
+    .about-section {
+      padding: 70px 7%;
+    }
+
+    .flow, .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .security-section {
+      padding: 70px 7%;
+    }
+  }
+</style>

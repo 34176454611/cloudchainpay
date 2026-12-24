@@ -1,16 +1,431 @@
+
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="CloudChainPay — Open Payment Verification Protocol"
+  description="An open protocol for verifiable, portable, and long-term payment evidence."
+  lang="en"
+>
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      OPEN PAYMENT VERIFICATION PROTOCOL
+    </div>
+
+    <h1>
+      The Open Verification Layer<br />
+      <span>for Web3 Payments.</span>
+    </h1>
+
+    <p class="hero-description">
+      Making every on-chain payment independently verifiable,
+      portable, and trustworthy — beyond platforms and intermediaries.
+    </p>
+
+    <div class="hero-actions">
+      <a class="button primary" href="/protocol/">Explore the Protocol ↗</a>
+      <a class="button secondary" href="/how-it-works/">Understand the Architecture</a>
+    </div>
+
+    <div class="hero-note">
+      <span>NON-CUSTODIAL</span>
+      <span>OPEN STANDARD</span>
+      <span>INDEPENDENT VERIFICATION</span>
+    </div>
+  </section>
+
+  <section class="diagram-section">
+    <div class="section-heading">
+      <div class="eyebrow">01 / PAYMENT VERIFICATION</div>
+      <h2>From transaction to verifiable evidence.</h2>
+      <p>
+        A blockchain transaction proves that assets moved.
+        CloudChainPay connects that transaction to the commercial
+        obligation it was intended to fulfill.
+      </p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-card">
+        <div class="flow-number">01</div>
+        <div class="flow-icon">⌑</div>
+        <h3>Payment Intent</h3>
+        <p>A merchant-signed commitment defining the payment terms.</p>
+        <span class="flow-tag">COMMERCIAL TERMS</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">02</div>
+        <div class="flow-icon">◇</div>
+        <h3>On-chain Transfer</h3>
+        <p>Verifiable asset movement recorded on a public blockchain.</p>
+        <span class="flow-tag">TRANSACTION EVIDENCE</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">03</div>
+        <div class="flow-icon">⌘</div>
+        <h3>Payment Binding</h3>
+        <p>Connecting a specific transfer to a specific payment obligation.</p>
+        <span class="flow-tag">UNIQUE ASSOCIATION</span>
+      </div>
+
+      <div class="flow-card">
+        <div class="flow-number">04</div>
+        <div class="flow-icon">✓</div>
+        <h3>Payment Receipt</h3>
+        <p>A portable evidence package that anyone can independently verify.</p>
+        <span class="flow-tag">VERIFIABLE EVIDENCE</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="eyebrow">02 / THE PROBLEM</div>
+    <h2>Transactions are not payment proofs.</h2>
+    <p class="large-copy">
+      Blockchains record asset transfers. They do not inherently explain
+      which order, invoice, or commercial obligation those transfers fulfill.
+    </p>
+    <p>
+      CloudChainPay is designed to bridge this gap with an open verification
+      protocol that connects merchant commitments, on-chain transactions,
+      and independently verifiable payment evidence.
+    </p>
+  </section>
+
+  <section class="features-section">
+    <div class="eyebrow">03 / PROTOCOL FOUNDATIONS</div>
+    <h2>Three primitives. One verifiable evidence chain.</h2>
+
+    <div class="feature-grid">
+      <article class="feature-card">
+        <span class="feature-index">01</span>
+        <h3>Payment Intent</h3>
+        <p>
+          Defines what a merchant requests, including asset, network,
+          recipient, amount, expiration, and signed terms.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-index">02</span>
+        <h3>Payment Binding</h3>
+        <p>
+          Establishes the relationship between a payment obligation
+          and a specific on-chain transfer while addressing duplicate claims.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span class="feature-index">03</span>
+        <h3>Payment Receipt</h3>
+        <p>
+          Packages the signed intent, transaction evidence,
+          and verification context into a portable record.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="security-section">
+    <div>
+      <div class="eyebrow">04 / SECURITY PHILOSOPHY</div>
+      <h2>Verification should not depend on trust in a platform.</h2>
+    </div>
+
+    <div class="security-copy">
+      <p>
+        Our architectural objective is to make payment evidence
+        independently verifiable without relying on a single company's
+        API or database.
+      </p>
+
+      <ul>
+        <li>Cryptographically signed payment commitments</li>
+        <li>Direct verification against public blockchain data</li>
+        <li>Explicit transaction-to-order binding</li>
+        <li>Portable evidence and independent verification tools</li>
+      </ul>
+
+      <span class="status-label">
+        DESIGN OBJECTIVES — NOT YET AUDITED OR PRODUCTION-READY
+      </span>
+    </div>
+  </section>
+
+  <section class="research-section">
+    <div class="eyebrow">05 / RESEARCH & DEVELOPMENT</div>
+    <h2>Building for long-term verifiability.</h2>
+
+    <p>
+      Research areas include cryptographic agility, post-quantum migration,
+      decentralized claim registries, privacy-preserving verification,
+      and long-term evidence integrity.
+    </p>
+
+    <div class="research-tags">
+      <span>Cryptographic Agility</span>
+      <span>Post-Quantum Security</span>
+      <span>Evidence Transparency</span>
+      <span>Privacy-Preserving Proofs</span>
+      <span>Cross-chain Verification</span>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    min-height: 580px;
+    padding: 125px 8% 90px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 10%, rgba(36,105,133,.22), transparent 55%);
+  }
+
+  .eyebrow {
+    color: #6ee7d8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #6ee7d8;
+  }
+
+  h1 {
+    margin: 28px 0 20px;
+    font-size: clamp(40px, 6vw, 70px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+  }
+
+  h1 span {
+    color: #6ee7d8;
+  }
+
+  h2 {
+    margin: 13px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+  }
+
+  .hero-description {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #9aa8ba;
+    font-size: 16px;
+  }
+
+  .hero-actions {
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    padding: 13px 21px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  .primary {
+    color: #07111c;
+    background: #6ee7d8;
+  }
+
+  .secondary {
+    border: 1px solid #334255;
+    color: #d4deea;
+  }
+
+  .hero-note {
+    margin-top: 65px;
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    color: #728197;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .diagram-section, .features-section, .research-section {
+    padding: 90px 8%;
+    border-top: 1px solid #1b2636;
+  }
+
+  .section-heading {
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .section-heading p, .research-section > p {
+    max-width: 700px;
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .flow-card, .feature-card {
+    padding: 23px 19px;
+    border: 1px solid #263548;
+    border-radius: 9px;
+    background: #0d1521;
+  }
+
+  .flow-number, .feature-index {
+    color: #6ee7d8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .flow-icon {
+    margin: 18px 0;
+    color: #6ee7d8;
+    font-size: 27px;
+  }
+
+  .flow-card h3, .feature-card h3 {
+    font-size: 16px;
+  }
+
+  .flow-card p, .feature-card p {
+    min-height: 65px;
+    color: #91a0b3;
+    font-size: 12px;
+  }
+
+  .flow-tag {
+    color: #6d8096;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .about-section {
+    padding: 100px 12%;
+    background: #0c1420;
+    border-top: 1px solid #1b2636;
+  }
+
+  .about-section h2 {
+    max-width: 650px;
+  }
+
+  .large-copy {
+    max-width: 760px;
+    color: #d2dce8;
+    font-size: 22px;
+    line-height: 1.5;
+  }
+
+  .about-section > p:last-child {
+    max-width: 700px;
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 38px;
+  }
+
+  .security-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 100px 8%;
+    border-top: 1px solid #1b2636;
+    background: #0c1420;
+  }
+
+  .security-copy {
+    color: #91a0b3;
+    font-size: 14px;
+  }
+
+  .security-copy li {
+    margin: 12px 0;
+  }
+
+  .status-label {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 7px 10px;
+    border: 1px solid #66512b;
+    border-radius: 4px;
+    color: #d8b978;
+    font-size: 9px;
+    letter-spacing: .7px;
+  }
+
+  .research-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .research-tags span {
+    padding: 9px 13px;
+    border: 1px solid #2b3b4e;
+    border-radius: 5px;
+    color: #b9c6d5;
+    font-size: 11px;
+  }
+
+  @media (max-width: 850px) {
+    .flow {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .security-section {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding: 90px 6% 70px;
+    }
+
+    h1 {
+      letter-spacing: -1.8px;
+    }
+
+    .diagram-section, .features-section, .research-section {
+      padding: 70px 6%;
+    }
+
+    .about-section {
+      padding: 70px 7%;
+    }
+
+    .flow, .feature-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .security-section {
+      padding: 70px 7%;
+    }
+  }
+</style>

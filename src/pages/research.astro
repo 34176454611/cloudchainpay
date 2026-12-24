@@ -1,0 +1,626 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Research | CloudChainPay"
+  description="Research directions for long-term, independently verifiable digital asset payment evidence."
+  lang="en"
+>
+  <main class="research-page">
+    <section class="hero">
+      <div class="eyebrow">CLOUDCHAINPAY / RESEARCH CENTER</div>
+      <h1>Research for the Future of Payment Verification</h1>
+      <p class="lead">
+        Exploring the cryptographic, architectural, and interoperability
+        foundations required to make digital asset payment evidence
+        independently verifiable, portable, and durable over time.
+      </p>
+      <div class="hero-meta">
+        <span>Research directions</span>
+        <span>Protocol evolution</span>
+        <span>Long-term security</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="section-label">01 / RESEARCH SCOPE</div>
+      <h2>Building beyond transaction confirmation</h2>
+      <p>
+        A blockchain transaction can demonstrate that assets moved. It does
+        not, by itself, establish which commercial obligation the transfer
+        was intended to satisfy.
+      </p>
+      <p>
+        CloudChainPay research focuses on the missing evidence layer:
+        cryptographic commitments, transaction binding, independent
+        verification, and long-term preservation of payment records.
+      </p>
+      <p>
+        The topics below represent research and proposed development
+        directions. They must not be interpreted as implemented,
+        production-ready, or independently audited capabilities.
+      </p>
+    </section>
+
+    <section class="topics">
+      <div class="section-label">02 / RESEARCH PROGRAMS</div>
+      <h2>Research directions</h2>
+
+      <article class="topic">
+        <div class="topic-number">R-01</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Post-Quantum Cryptography</h3>
+            <span class="status">RESEARCH</span>
+          </div>
+          <p class="topic-subtitle">
+            Cryptographic agility and long-term signature security
+          </p>
+          <p>
+            Digital payment evidence may need to remain verifiable for many
+            years. A signature system that is secure today should not become
+            an irreversible architectural dependency.
+          </p>
+          <ul>
+            <li>
+              Preserve Ed25519 as the initial conventional signature
+              candidate for merchant commitments.
+            </li>
+            <li>
+              Design versioned signature structures and explicit algorithm
+              identifiers.
+            </li>
+            <li>
+              Evaluate ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for future
+              post-quantum migration.
+            </li>
+            <li>
+              Investigate hybrid signature approaches and historical
+              evidence preservation.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Security boundary:</strong> Post-quantum signatures at
+            the CloudChainPay protocol layer do not automatically upgrade
+            the underlying transaction-signature or consensus security of
+            networks such as TRON.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-02</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Payment Evidence Transparency Log</h3>
+            <span class="status proposed">PROPOSED</span>
+          </div>
+          <p class="topic-subtitle">
+            Publicly auditable records and long-term evidence integrity
+          </p>
+          <p>
+            A transparency log could make important protocol records
+            independently auditable and help detect unauthorized changes
+            or inconsistent publication histories.
+          </p>
+          <ul>
+            <li>
+              Use Merkle trees to organize payment-related evidence records.
+            </li>
+            <li>
+              Provide inclusion proofs to demonstrate that a record exists
+              in a published log.
+            </li>
+            <li>
+              Provide consistency proofs to demonstrate append-only log
+              evolution.
+            </li>
+            <li>
+              Explore multiple independent log operators and periodic
+              anchoring of Merkle roots to public blockchains.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Important limitation:</strong> Merkle proofs establish
+            inclusion or consistency, not the truth of a record's contents
+            or its exact creation time. Reliable time claims require
+            additional timestamping, anchoring, and independent witnesses.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-03</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Privacy-Preserving Payment Verification</h3>
+            <span class="status exploratory">EXPLORATORY</span>
+          </div>
+          <p class="topic-subtitle">
+            Verifiable payment claims with selective information disclosure
+          </p>
+          <p>
+            Payment verification may require proving that certain conditions
+            are satisfied without exposing every detail of a commercial
+            transaction.
+          </p>
+          <ul>
+            <li>
+              Investigate zero-knowledge proof systems for narrowly defined
+              payment-verification statements.
+            </li>
+            <li>
+              Explore selective disclosure of merchant, order, and payment
+              attributes.
+            </li>
+            <li>
+              Study cryptographic commitments that allow later verification
+              without publishing all underlying information.
+            </li>
+            <li>
+              Evaluate the trade-offs between privacy, auditability,
+              implementation complexity, and verification cost.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Design principle:</strong> Define the exact statement
+            being proven before selecting a proof system. CloudChainPay
+            should rely on established and audited cryptographic
+            constructions rather than inventing new proof systems.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-04</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Decentralized Payment Claim Registry</h3>
+            <span class="status proposed">PROPOSED</span>
+          </div>
+          <p class="topic-subtitle">
+            Preventing duplicate claims and improving dispute resolution
+          </p>
+          <p>
+            A payment transfer should not be independently claimed as
+            settlement for multiple unrelated orders. Preventing this
+            requires a shared and auditable claim mechanism.
+          </p>
+          <ul>
+            <li>
+              Define a unique Transfer Locator for each claimable transfer.
+            </li>
+            <li>
+              Explore public claim registration and verifiable claim
+              histories.
+            </li>
+            <li>
+              Design conflict evidence, revocation, and dispute-resolution
+              procedures.
+            </li>
+            <li>
+              Investigate independent witnesses and decentralized
+              coordination mechanisms.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Open problem:</strong> Separate private databases do not
+            establish global uniqueness. Cross-chain claims also have no
+            natural global atomicity and require explicit coordination and
+            conflict-handling rules.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-05</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Merchant Key Security Framework</h3>
+            <span class="status research">RESEARCH</span>
+          </div>
+          <p class="topic-subtitle">
+            Protecting merchant identity and signing authority
+          </p>
+          <p>
+            Merchant signatures are only as trustworthy as the systems and
+            processes that protect the corresponding signing keys.
+          </p>
+          <ul>
+            <li>
+              Evaluate Hardware Security Modules (HSMs) for protected
+              key storage.
+            </li>
+            <li>
+              Investigate Multi-Party Computation (MPC) and threshold
+              signature architectures.
+            </li>
+            <li>
+              Define merchant key registration, rotation, revocation,
+              and recovery procedures.
+            </li>
+            <li>
+              Preserve historical key status so older payment evidence
+              can be evaluated correctly.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Security objective:</strong> A verifier should be able
+            to determine which merchant key signed a commitment and whether
+            that key was authorized under the applicable policy.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-06</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Universal Payment Evidence Standard</h3>
+            <span class="status proposed">PROPOSED</span>
+          </div>
+          <p class="topic-subtitle">
+            Consistent verification semantics across blockchain networks
+          </p>
+          <p>
+            Supporting multiple blockchains requires more than connecting
+            to different RPC endpoints. Each network has different
+            transaction structures, token standards, finality models,
+            and reorganization risks.
+          </p>
+          <ul>
+            <li>
+              Define a common evidence model for payment transactions.
+            </li>
+            <li>
+              Specify network-specific adapters and token identification.
+            </li>
+            <li>
+              Standardize transfer locators, transaction success
+              interpretation, and finality policies.
+            </li>
+            <li>
+              Represent network-specific trust assumptions and verification
+              confidence explicitly.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Design principle:</strong> Standardize evidence
+            semantics without pretending that different blockchains have
+            identical security or finality properties.
+          </div>
+        </div>
+      </article>
+
+      <article class="topic">
+        <div class="topic-number">R-07</div>
+        <div class="topic-content">
+          <div class="topic-heading">
+            <h3>Payment Risk Analysis</h3>
+            <span class="status exploratory">EXPLORATORY</span>
+          </div>
+          <p class="topic-subtitle">
+            Detecting anomalies across payment evidence and verification
+          </p>
+          <p>
+            Statistical analysis and machine learning may help identify
+            suspicious patterns that are difficult to detect through
+            individual transaction checks.
+          </p>
+          <ul>
+            <li>
+              Detect unusual merchant key rotations and signing patterns.
+            </li>
+            <li>
+              Identify duplicate claims and inconsistent payment records.
+            </li>
+            <li>
+              Analyze discrepancies between independent RPC providers.
+            </li>
+            <li>
+              Monitor unusual token contract behavior and transaction
+              patterns.
+            </li>
+          </ul>
+          <div class="technical-note">
+            <strong>Critical boundary:</strong> AI can assist anomaly
+            detection and risk prioritization. It must never replace
+            cryptographic signature verification or direct validation
+            against blockchain evidence.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="future">
+      <div class="section-label">03 / LONG-TERM VISION</div>
+      <h2>Long-term verifiable payment evidence</h2>
+      <p>
+        The long-term objective is to make payment evidence useful beyond
+        the original merchant platform, payment application, or blockchain
+        infrastructure provider.
+      </p>
+      <div class="vision-grid">
+        <div class="vision-card">
+          <span class="vision-index">01</span>
+          <h3>Portable</h3>
+          <p>
+            Evidence can be stored, transferred, and independently examined
+            without depending on a single service provider.
+          </p>
+        </div>
+        <div class="vision-card">
+          <span class="vision-index">02</span>
+          <h3>Verifiable</h3>
+          <p>
+            Independent implementations can reproduce verification results
+            using documented rules and public evidence.
+          </p>
+        </div>
+        <div class="vision-card">
+          <span class="vision-index">03</span>
+          <h3>Durable</h3>
+          <p>
+            Cryptographic agility and historical evidence preservation
+            support verification across changing security standards.
+          </p>
+        </div>
+        <div class="vision-card">
+          <span class="vision-index">04</span>
+          <h3>Composable</h3>
+          <p>
+            Payment evidence may eventually be referenced by commerce,
+            accounting, lending, DAO, and audit systems.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <div class="section-label">04 / RESEARCH STATUS</div>
+      <h2>Research is not implementation</h2>
+      <p>
+        The research programs on this page describe potential technical
+        directions, open questions, and proposed architectural extensions.
+        They do not represent completed software, deployed infrastructure,
+        verified performance, or audited security guarantees.
+      </p>
+      <p>
+        Implementation status, specifications, test results, and security
+        reviews will be published separately as the project progresses.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .research-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 24px 110px;
+    color: #e8eef8;
+  }
+
+  .hero {
+    padding: 90px 0 75px;
+    border-bottom: 1px solid #26364d;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: #65b8ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 24px 0;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+  }
+
+  .lead {
+    max-width: 760px;
+    color: #aab9ce;
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .hero-meta span {
+    padding: 9px 13px;
+    border: 1px solid #31435c;
+    border-radius: 5px;
+    color: #aebed2;
+    font-size: 12px;
+  }
+
+  .intro,
+  .topics,
+  .future,
+  .disclaimer {
+    padding: 75px 0;
+    border-bottom: 1px solid #26364d;
+  }
+
+  h2 {
+    margin: 18px 0 22px;
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1px;
+  }
+
+  .intro p,
+  .disclaimer p {
+    max-width: 850px;
+    color: #aab9ce;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .topics > h2 {
+    margin-bottom: 45px;
+  }
+
+  .topic {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 24px;
+    padding: 34px 0;
+    border-top: 1px solid #26364d;
+  }
+
+  .topic-number {
+    color: #5ca9ed;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-top: 8px;
+  }
+
+  .topic-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    color: #edf4ff;
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .status {
+    padding: 5px 9px;
+    border: 1px solid #355c81;
+    border-radius: 3px;
+    color: #82c5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .status.proposed {
+    border-color: #76613c;
+    color: #e6c17c;
+  }
+
+  .status.exploratory {
+    border-color: #65518c;
+    color: #c5a9ff;
+  }
+
+  .status.research {
+    border-color: #416b60;
+    color: #8bd5b5;
+  }
+
+  .topic-subtitle {
+    margin: 9px 0 18px;
+    color: #6daee8;
+    font-size: 13px;
+  }
+
+  .topic-content > p:not(.topic-subtitle) {
+    color: #aab9ce;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .topic ul {
+    padding-left: 20px;
+    color: #b8c6d8;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .topic li {
+    padding: 3px 0;
+  }
+
+  .technical-note {
+    margin-top: 22px;
+    padding: 17px 19px;
+    border-left: 2px solid #398bc9;
+    background: #111f31;
+    color: #aebed2;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .technical-note strong {
+    color: #d8eaff;
+  }
+
+  .vision-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 35px;
+  }
+
+  .vision-card {
+    padding: 25px;
+    border: 1px solid #2c4059;
+    border-radius: 7px;
+    background: #101d2d;
+  }
+
+  .vision-index {
+    color: #5ca9ed;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .vision-card h3 {
+    margin-top: 15px;
+    font-size: 20px;
+  }
+
+  .vision-card p {
+    margin-bottom: 0;
+    color: #aab9ce;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .disclaimer {
+    border-bottom: none;
+  }
+
+  @media (max-width: 650px) {
+    .research-page {
+      padding-right: 18px;
+      padding-left: 18px;
+    }
+
+    .hero {
+      padding: 65px 0 50px;
+    }
+
+    .topic {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .topic-number {
+      padding-top: 0;
+    }
+
+    .vision-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

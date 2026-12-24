@@ -1,0 +1,958 @@
+
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const securityLayers = [
+  {
+    number: "01",
+    title: "商户密钥安全",
+    status: "已设计",
+    description:
+      "商户密钥用于验证支付承诺的签署身份。首期建议采用 Ed25519，并明确标识签名算法和密钥版本。",
+    controls: [
+      "商户公钥身份",
+      "Key ID 与签名算法标识",
+      "密钥轮换与撤销历史",
+      "区分商户签名权限与区块链交易授权",
+    ],
+  },
+  {
+    number: "02",
+    title: "支付承诺完整性",
+    status: "已设计",
+    description:
+      "通过规范化支付承诺、密码学摘要和商户签名，将商户声明的支付条款绑定为可验证的证据。",
+    controls: [
+      "规范化字段编码",
+      "SHA-256 承诺摘要",
+      "Ed25519 签名验证",
+      "明确的协议版本与数据结构版本",
+    ],
+  },
+  {
+    number: "03",
+    title: "链上证据验证",
+    status: "计划中",
+    description:
+      "验证器独立读取和检查区块链数据，而不是信任截图、交易哈希文本或商户控制的 API。",
+    controls: [
+      "交易执行状态",
+      "Token 合约身份",
+      "Transfer 事件与收款地址",
+      "实际转账金额与资产",
+      "交易及转账定位标识",
+      "区块确认与最终性策略",
+    ],
+  },
+  {
+    number: "04",
+    title: "支付认领保护",
+    status: "方案设计中",
+    description:
+      "同一个链上转账定位标识，不应被多个无关的支付承诺重复认领。",
+    controls: [
+      "唯一转账标识",
+      "共享或公开可审计的认领机制",
+      "重复认领检测",
+      "冲突报告与处理",
+    ],
+  },
+];
+
+const threats = [
+  {
+    actor: "恶意付款方",
+    threat: "提交无关交易、篡改收据，或提供具有误导性的交易引用。",
+    control: "独立验证真实交易及转账事件，并与已签名的支付承诺进行比对。",
+    residual: "错误的链上数据解析或存在歧义的转账匹配，不得自动认定为支付成功。",
+  },
+  {
+    actor: "商户密钥泄露",
+    threat: "攻击者利用泄露的商户私钥签署欺诈性支付承诺。",
+    control: "密钥轮换、撤销、历史密钥状态、安全密钥存储及可审计的密钥生命周期记录。",
+    residual: "如果密钥仍处于有效授权状态，使用被盗密钥生成的签名在密码学上仍可能有效。",
+  },
+  {
+    actor: "恶意或故障 RPC",
+    threat: "数据服务提供不完整、不一致、延迟或被操纵的区块链信息。",
+    control: "交叉核验独立 RPC 服务商的数据；在更高安全要求下考虑运行独立节点。",
+    residual: "多个服务商可能共享基础设施或上游数据源，仅凭 RPC 数据一致不能构成绝对证明。",
+  },
+  {
+    actor: "存在缺陷的验证器",
+    threat: "验证器错误解析签名、Token 事件、金额或交易状态。",
+    control: "开源验证逻辑、可复现测试向量、独立实现及安全审查。",
+    residual: "不同实现可能存在不同缺陷，也可能对协议规范产生不一致的解释。",
+  },
+  {
+    actor: "认领注册机制故障",
+    threat: "认领注册机制不可用、遭到操纵，或未能发现相互竞争的认领记录。",
+    control: "可审计认领记录、统一唯一性规则、独立监控及明确的冲突状态。",
+    residual: "彼此独立的私有数据库无法保证全局唯一性。注册机制的治理与可用性仍然存在风险。",
+  },
+  {
+    actor: "区块链重组",
+    threat: "此前观察到的交易被移除，或其确认状态发生变化。",
+    control: "采用针对具体区块链的确认策略，并区分已观察、已确认和已最终确定状态。",
+    residual: "不同网络的最终性假设不同，不存在适用于所有区块链的统一确认数量。",
+  },
+];
+
+const trustBoundaries = [
+  {
+    name: "商户",
+    detail: "负责签署准确的订单承诺，并保护商户签名密钥。",
+  },
+  {
+    name: "区块链网络",
+    detail: "提供交易执行结果和公开可观察的资产转移证据。",
+  },
+  {
+    name: "RPC 服务商",
+    detail: "提供区块链数据，但本身并不是天然可信的权威机构。",
+  },
+  {
+    name: "验证器",
+    detail: "根据协议规范和验证策略评估支付证据。",
+  },
+  {
+    name: "认领机制",
+    detail: "协调转账唯一性，并公开重复认领记录或冲突。",
+  },
+];
+
+const statuses = [
+  ["协议安全模型", "设计草案"],
+  ["支付承诺与签名模型", "概念规范已定义"],
+  ["独立参考验证器", "尚未实现"],
+  ["TRON 验证适配器", "计划中"],
+  ["认领注册机制", "方案设计中"],
+  ["安全测试", "尚未完成"],
+  ["独立安全审计", "尚未进行"],
+];
+---
+
+<BaseLayout
+  title="安全架构 | CloudChainPay"
+  description="CloudChainPay 协议的安全架构、威胁模型、信任边界与支付验证原则。"
+  lang="zh"
+>
+  <main class="security-page">
+    <section class="hero">
+      <div class="eyebrow">安全框架 / 04</div>
+      <h1>安全性取决于整个验证过程，而不是单一技术。</h1>
+      <p class="hero-lead">
+        CloudChainPay 旨在使支付证据能够被独立验证。
+        其安全模型结合密码学承诺、链上证据验证、转账唯一性和明确的信任边界。
+      </p>
+      <div class="hero-note">
+        <span class="note-dot"></span>
+        协议设计进行中 — 尚未完成生产级安全审计。
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">01 / 安全模型</div>
+        <h2>多层验证，不依赖单一事实来源。</h2>
+        <p>
+          有效签名本身不能证明支付已经发生。
+          一笔区块链交易本身也不能说明它对应哪一项商业义务。
+          CloudChainPay 将支付验证设计为一条可独立检查的证据链。
+        </p>
+      </div>
+
+      <div class="security-flow">
+        <div class="flow-node">
+          <span class="flow-index">01</span>
+          <strong>商户支付承诺</strong>
+          <small>已签名的商业支付义务</small>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node">
+          <span class="flow-index">02</span>
+          <strong>区块链证据</strong>
+          <small>可观察的资产转移</small>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node">
+          <span class="flow-index">03</span>
+          <strong>支付绑定</strong>
+          <small>订单与链上转账的关联</small>
+        </div>
+        <div class="flow-connector">→</div>
+        <div class="flow-node final-node">
+          <span class="flow-index">04</span>
+          <strong>可验证收据</strong>
+          <small>可迁移的支付验证证据</small>
+        </div>
+      </div>
+
+      <p class="section-footnote">
+        每一层都有自己的安全假设和故障模式。
+        某一层发生失败时，不得默认将其视为验证成功。
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">02 / 安全控制</div>
+        <h2>四个安全层次</h2>
+        <p>
+          以下机制描述的是拟议中的安全架构。
+          设计状态不代表已经完成实现或独立测试。
+        </p>
+      </div>
+
+      <div class="layer-grid">
+        {securityLayers.map((layer) => (
+          <article class="layer-card">
+            <div class="layer-top">
+              <span class="layer-number">{layer.number}</span>
+              <span class="status">{layer.status}</span>
+            </div>
+            <h3>{layer.title}</h3>
+            <p>{layer.description}</p>
+            <ul>
+              {layer.controls.map((control) => <li>{control}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">03 / 密码学安全</div>
+        <h2>数字签名、哈希与密钥生命周期</h2>
+        <p>
+          密码学基础组件只保护特定的安全属性。
+          它们不能替代身份管理、安全实现或运营控制。
+        </p>
+      </div>
+
+      <div class="crypto-grid">
+        <article class="crypto-card">
+          <div class="crypto-symbol">SHA-256</div>
+          <h3>支付承诺完整性</h3>
+          <p>
+            通过确定性的摘要，将规范化后的支付承诺字段绑定在一起。
+            任何受保护字段发生变化，都会改变最终摘要。
+          </p>
+        </article>
+        <article class="crypto-card">
+          <div class="crypto-symbol">Ed25519</div>
+          <h3>商户身份认证</h3>
+          <p>
+            首期拟采用该签名算法，使验证器能够检查支付承诺
+            是否由对应商户私钥签署。
+          </p>
+        </article>
+        <article class="crypto-card">
+          <div class="crypto-symbol">KEY / HISTORY</div>
+          <h3>密钥生命周期</h3>
+          <p>
+            签名有效并不能证明密钥在相关时间点具有授权资格。
+            密钥注册、轮换、撤销及历史状态需要独立的可验证记录。
+          </p>
+        </article>
+      </div>
+
+      <div class="security-callout">
+        <strong>重要区别</strong>
+        <p>
+          CloudChainPay 中的 Ed25519 用于链下商户支付承诺签名。
+          它不会替代或升级区块链自身的交易签名机制。
+          两个安全层必须分别评估。
+        </p>
+      </div>
+
+      <div class="security-callout">
+        <strong>密码学算法敏捷性</strong>
+        <p>
+          协议应明确标识签名算法及其版本，而不是永久固定一种算法。
+          未来可以评估标准化后量子密码算法以及经过审计的混合签名方案。
+          不应自行发明密码学算法。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">04 / 链上验证</div>
+        <h2>验证真实转账，而不是相信单方面声明。</h2>
+        <p>
+          交易哈希只是证据的引用标识，本身并不构成完整证明。
+          独立验证器必须读取并检查底层网络数据。
+        </p>
+      </div>
+
+      <div class="verification-list">
+        {[
+          ["交易执行状态", "根据目标网络的规则，确认交易是否成功执行。"],
+          ["资产身份", "验证预期的 Token 合约或原生资产，不能仅凭相同的代币名称或符号判断。"],
+          ["转账事件", "检查真实的转账事件，并识别交易中的具体转账记录。"],
+          ["收款地址与金额", "将解析出的收款地址和原始资产金额与已签名承诺进行比对。"],
+          ["转账定位标识", "识别具体的转账实例，以便引用并检查是否发生重复认领。"],
+          ["确认与最终性", "采用针对具体区块链的策略，区分已观察、已确认和已最终确定状态。"],
+        ].map((item, index) => (
+          <div class="verification-item">
+            <span class="verification-index">{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{item[0]}</h3>
+              <p>{item[1]}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">05 / 基础设施信任</div>
+        <h2>RPC 服务商是数据来源，不是信任权威。</h2>
+        <p>
+          验证器可以使用公共 RPC 接口读取区块链数据，
+          但不应将单一服务商视为不可质疑的事实来源。
+        </p>
+      </div>
+
+      <div class="rpc-layout">
+        <div class="rpc-diagram">
+          <div class="rpc-source">独立验证器</div>
+          <div class="rpc-branches">
+            <div class="rpc-line"></div>
+            <div class="rpc-line"></div>
+            <div class="rpc-line"></div>
+          </div>
+          <div class="rpc-providers">
+            <div class="rpc-provider">
+              <span>RPC A</span>
+              <small>服务商 1</small>
+            </div>
+            <div class="rpc-provider">
+              <span>RPC B</span>
+              <small>服务商 2</small>
+            </div>
+            <div class="rpc-provider">
+              <span>NODE C</span>
+              <small>独立节点</small>
+            </div>
+          </div>
+          <div class="rpc-result">
+            交叉核验数据，并报告不一致情况
+          </div>
+        </div>
+
+        <div class="rpc-copy">
+          <h3>通过独立数据观察提高验证可信度</h3>
+          <ul>
+            <li>比对不同服务商提供的交易与区块数据。</li>
+            <li>发现数据缺失、不一致或响应延迟。</li>
+            <li>在更高安全要求下使用独立运营的区块链节点。</li>
+            <li>在支付收据中保留所使用的数据来源和验证策略。</li>
+          </ul>
+          <p class="muted">
+            多个 RPC 接口并不自动意味着真正独立。
+            不同服务商可能共享基础设施、上游节点或数据来源。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">06 / 威胁模型</div>
+        <h2>威胁、控制措施与剩余风险</h2>
+        <p>
+          安全工程不仅需要记录预期的控制措施，
+          还必须明确这些措施无法保证什么。
+        </p>
+      </div>
+
+      <div class="threat-list">
+        {threats.map((threat) => (
+          <article class="threat-card">
+            <h3>{threat.actor}</h3>
+            <div class="threat-detail">
+              <span>威胁</span>
+              <p>{threat.threat}</p>
+            </div>
+            <div class="threat-detail">
+              <span>控制措施</span>
+              <p>{threat.control}</p>
+            </div>
+            <div class="threat-detail residual">
+              <span>剩余风险</span>
+              <p>{threat.residual}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">07 / 信任边界</div>
+        <h2>明确每个参与方的责任</h2>
+      </div>
+
+      <div class="boundary-list">
+        {trustBoundaries.map((boundary) => (
+          <div class="boundary-item">
+            <strong>{boundary.name}</strong>
+            <p>{boundary.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="security-callout">
+        <strong>非托管不等于无信任。</strong>
+        <p>
+          CloudChainPay 的设计目标是不托管用户资金。
+          但这并不意味着商户、区块链基础设施、公共数据服务商、
+          软件实现或认领协调机制不存在信任假设。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">08 / 项目状态</div>
+        <h2>安全开发进度</h2>
+        <p>
+          CloudChainPay 目前仍处于协议设计与规范阶段。
+          以下内容明确区分设计工作、已实现能力和经过独立验证的能力。
+        </p>
+      </div>
+
+      <div class="status-table-wrap">
+        <table class="status-table">
+          <thead>
+            <tr>
+              <th>组件</th>
+              <th>当前状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {statuses.map((item) => (
+              <tr>
+                <td>{item[0]}</td>
+                <td>{item[1]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">安全原则</div>
+      <h2>任何单一平台都不应拥有单方面定义支付真实性的权力。</h2>
+      <p>
+        目标不是宣称绝对安全，而是让安全假设明确、
+        支付证据可以独立检查、故障能够被发现，
+        并使验证过程可以重复执行。
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  .security-page {
+    --accent: #63b3ff;
+    --muted: #98a8bc;
+    --line: rgba(148, 174, 204, 0.18);
+    --panel: rgba(19, 34, 54, 0.58);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 28px 100px;
+    color: #e8f0fa;
+  }
+
+  .hero {
+    padding: 100px 0 90px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.1px;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 {
+    max-width: 850px;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -2.8px;
+    margin: 0 0 28px;
+  }
+
+  .hero-lead {
+    max-width: 760px;
+    color: #aabbd0;
+    font-size: 18px;
+    line-height: 1.85;
+  }
+
+  .hero-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: #b7c6d8;
+    font-size: 12px;
+  }
+
+  .note-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e4b45c;
+  }
+
+  .section {
+    padding: 82px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-heading {
+    max-width: 760px;
+    margin-bottom: 38px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+  }
+
+  .section-heading > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .security-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .flow-node {
+    flex: 1;
+    min-width: 0;
+    padding: 22px 17px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+  }
+
+  .flow-index {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 24px;
+  }
+
+  .flow-node strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 9px;
+  }
+
+  .flow-node small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .flow-connector {
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+  }
+
+  .final-node {
+    border-color: rgba(99, 179, 255, 0.5);
+  }
+
+  .section-footnote {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+
+  .layer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+
+  .layer-card,
+  .crypto-card,
+  .threat-card {
+    padding: 27px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+  }
+
+  .layer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .layer-number {
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  .status {
+    padding: 5px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: #bdcce0;
+    font-size: 10px;
+  }
+
+  .layer-card h3,
+  .crypto-card h3,
+  .threat-card h3 {
+    font-size: 19px;
+    margin: 0 0 13px;
+  }
+
+  .layer-card > p,
+  .crypto-card p,
+  .threat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .layer-card ul,
+  .rpc-copy ul {
+    padding-left: 19px;
+    margin: 22px 0 0;
+    color: #c2d0e0;
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .crypto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .crypto-symbol {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 17px;
+    margin-bottom: 26px;
+  }
+
+  .security-callout {
+    margin-top: 20px;
+    padding: 24px 27px;
+    border-left: 2px solid var(--accent);
+    background: rgba(50, 91, 133, 0.12);
+  }
+
+  .security-callout strong {
+    font-size: 14px;
+  }
+
+  .security-callout p {
+    color: #aabbd0;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 10px 0 0;
+  }
+
+  .verification-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .verification-item {
+    display: flex;
+    gap: 24px;
+    padding: 23px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .verification-index {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 13px;
+    padding-top: 3px;
+  }
+
+  .verification-item h3 {
+    font-size: 15px;
+    margin: 0 0 8px;
+  }
+
+  .verification-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .rpc-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+  }
+
+  .rpc-diagram {
+    padding: 25px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    text-align: center;
+  }
+
+  .rpc-source,
+  .rpc-result {
+    padding: 15px;
+    border: 1px solid rgba(99, 179, 255, 0.4);
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .rpc-branches {
+    display: flex;
+    justify-content: space-around;
+    height: 30px;
+  }
+
+  .rpc-line {
+    width: 1px;
+    height: 30px;
+    background: rgba(99, 179, 255, 0.5);
+  }
+
+  .rpc-providers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .rpc-provider {
+    padding: 15px 5px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+  }
+
+  .rpc-provider span,
+  .rpc-provider small {
+    display: block;
+  }
+
+  .rpc-provider span {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 12px;
+  }
+
+  .rpc-provider small {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 7px;
+  }
+
+  .rpc-result {
+    color: #b7d8f6;
+  }
+
+  .rpc-copy h3 {
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  .rpc-copy ul {
+    margin-top: 18px;
+  }
+
+  .muted {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 20px;
+  }
+
+  .threat-list {
+    display: grid;
+    gap: 14px;
+  }
+
+  .threat-card h3 {
+    color: #e5effa;
+    margin-bottom: 22px;
+  }
+
+  .threat-detail {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 18px;
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .threat-detail span {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding-top: 3px;
+  }
+
+  .threat-detail p {
+    margin: 0;
+  }
+
+  .threat-detail.residual span {
+    color: #e0b66f;
+  }
+
+  .boundary-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .boundary-item {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 20px;
+    padding: 21px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .boundary-item strong {
+    font-size: 14px;
+  }
+
+  .boundary-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .status-table-wrap {
+    overflow-x: auto;
+  }
+
+  .status-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .status-table th,
+  .status-table td {
+    padding: 17px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .status-table th {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .status-table td:last-child {
+    color: var(--muted);
+  }
+
+  .closing {
+    padding: 90px 0 30px;
+  }
+
+  .closing h2 {
+    max-width: 850px;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+  }
+
+  .closing p {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 760px) {
+    .security-page {
+      padding: 20px 19px 65px;
+    }
+
+    .hero {
+      padding: 65px 0;
+    }
+
+    .hero h1 {
+      letter-spacing: -1.5px;
+    }
+
+    .section {
+      padding: 60px 0;
+    }
+
+    .security-flow {
+      flex-direction: column;
+    }
+
+    .flow-connector {
+      justify-content: center;
+      transform: rotate(90deg);
+      height: 15px;
+    }
+
+    .layer-grid,
+    .crypto-grid,
+    .rpc-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .rpc-layout {
+      gap: 30px;
+    }
+
+    .threat-detail {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .boundary-item {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .status-table th,
+    .status-table td {
+      padding: 14px 10px;
+      font-size: 11px;
+    }
+  }
+</style>

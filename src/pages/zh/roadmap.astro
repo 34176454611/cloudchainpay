@@ -1,0 +1,584 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="发展路线图 | CloudChainPay"
+  description="CloudChainPay 开放式支付验证协议的发展路线与阶段性计划。"
+  lang="zh"
+>
+  <main class="roadmap-page">
+    <section class="hero">
+      <div class="eyebrow">CLOUDCHAINPAY / DEVELOPMENT ROADMAP</div>
+      <h1>迈向开放式支付验证基础设施</h1>
+      <p class="lead">
+        通过分阶段的技术开发，构建开放、可独立验证、可移植的数字资产支付证据协议。
+      </p>
+      <div class="hero-meta">
+        <span>协议开发</span>
+        <span>安全工程</span>
+        <span>生态建设</span>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="section-label">01 / 开发原则</div>
+      <h2>优先建立可靠的验证基础</h2>
+      <p>
+        CloudChainPay 采用安全优先的开发策略。
+        初期目标不是尽可能增加支持的区块链数量或商业集成，
+        而是建立技术上严谨、能够被独立验证的支付证据模型。
+      </p>
+      <p>
+        每个阶段都应形成可审查的技术规范、可复现的测试结果，
+        并明确记录安全假设，之后再逐步扩大系统范围。
+      </p>
+      <p>
+        本路线图描述的是计划中的开发阶段，并不意味着未来里程碑已经获得资金支持、
+        确定具体时间、完成开发或得到交付保证。
+      </p>
+    </section>
+
+    <section class="timeline">
+      <div class="section-label">02 / 开发阶段</div>
+      <h2>从协议设计走向开放生态</h2>
+
+      <article class="phase completed">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 01</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>协议基础设计</h3>
+            <span class="status draft">基础草案已完成</span>
+          </div>
+          <p class="phase-subtitle">建立核心协议模型</p>
+          <p>
+            定义将商户支付义务与可验证区块链交易证据关联起来所需的基础概念和系统架构。
+          </p>
+          <ul>
+            <li>定义 Payment ID 及其派生模型。</li>
+            <li>设计 Payment Intent 数据结构。</li>
+            <li>建立商户身份与数字签名机制的设计。</li>
+            <li>定义 Payment Receipt 和交易证据引用方式。</li>
+            <li>编写初始协议架构与威胁模型。</li>
+          </ul>
+          <div class="phase-note">
+            当前项目记录：协议规范草案 v0.3 已完成。
+            这不代表协议已经完整实现或经过独立验证。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase active">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 02</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>技术规范与测试向量</h3>
+            <span class="status in-progress">进行中</span>
+          </div>
+          <p class="phase-subtitle">使协议定义精确且可复现</p>
+          <p>
+            将初始设计转化为可供开发实现的技术规范。
+            不同开发者应能够正确理解相同的数据结构，并复现一致的密码学计算结果。
+          </p>
+          <ul>
+            <li>正式定义规范化编码与字段规则。</li>
+            <li>完成确定性的 Payment ID 测试向量。</li>
+            <li>定义签名验证与错误处理规则。</li>
+            <li>规范 Receipt 验证结果与失败状态。</li>
+            <li>明确协议兼容性与版本管理规则。</li>
+          </ul>
+          <div class="phase-note">
+            核心目标：在参考实现开始之前消除协议歧义。
+            正式投入生产仍需要完成实现与安全审查。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase planned">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 03</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>单链参考验证器</h3>
+            <span class="status planned-label">计划中</span>
+          </div>
+          <p class="phase-subtitle">建立首个可独立复现的协议实现</p>
+          <p>
+            开发开源参考验证器，首期选择一个区块链网络，
+            初步目标为 TRON 与 USDT。
+          </p>
+          <ul>
+            <li>实现协议核心密码学验证模块。</li>
+            <li>开发 TRON 交易与 TRC-20 转账适配器。</li>
+            <li>验证交易状态、收款地址、Token 和金额。</li>
+            <li>实现 Transfer Locator 识别。</li>
+            <li>生成可复现的 Payment Receipt 验证结果。</li>
+            <li>测试证据缺失、数据冲突和无效证据等情况。</li>
+          </ul>
+          <div class="phase-note">
+            初始范围：验证工具与支付证据处理。
+            本阶段不要求 CloudChainPay 托管资金或运营支付网关。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase planned">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 04</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>支付绑定与重复认领保护</h3>
+            <span class="status planned-label">计划中</span>
+          </div>
+          <p class="phase-subtitle">建立可靠的订单与链上转账关联</p>
+          <p>
+            开发并评估将商户支付承诺与特定链上转账关联的机制，
+            同时防止同一笔转账被多个订单重复认领。
+          </p>
+          <ul>
+            <li>实现首期专属收款地址绑定模式。</li>
+            <li>定义 Transfer Locator 唯一认领规则。</li>
+            <li>研究公开 Claim Registry 架构。</li>
+            <li>定义冲突检测与重复认领处理机制。</li>
+            <li>评估将支付合约绑定作为未来扩展方案。</li>
+          </ul>
+          <div class="phase-note">
+            安全要求：存在歧义的转账不得被自动分配给某个订单。
+            冲突必须被明确记录和处理。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase planned">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 05</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>商户试点与互操作测试</h3>
+            <span class="status planned-label">计划中</span>
+          </div>
+          <p class="phase-subtitle">在受控环境中验证协议可用性</p>
+          <p>
+            测试商户和独立开发者能否在不依赖单一验证服务的情况下，
+            生成、交换和验证支付证据。
+          </p>
+          <ul>
+            <li>招募少量试点商户。</li>
+            <li>测试支付承诺生成与 Receipt 交换。</li>
+            <li>评估不同独立验证器的兼容性。</li>
+            <li>测量验证可靠性与实际运维复杂度。</li>
+            <li>收集互操作反馈并完善技术规范。</li>
+          </ul>
+          <div class="phase-note">
+            参与试点不等于达到生产环境标准。
+            涉及真实资金的支付测试仍需适当的运营控制和风险评估。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase planned">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 06</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>安全审查与协议加固</h3>
+            <span class="status planned-label">计划中</span>
+          </div>
+          <p class="phase-subtitle">在扩大采用范围之前评估安全性</p>
+          <p>
+            对协议规范、参考实现和关键系统组件开展系统化安全测试，
+            并在适当阶段引入独立审查。
+          </p>
+          <ul>
+            <li>开展协议级威胁建模。</li>
+            <li>测试密码学输入验证和签名处理。</li>
+            <li>审查交易验证与区块最终性假设。</li>
+            <li>评估 Claim Registry 和重复认领风险。</li>
+            <li>在适当范围内委托独立安全审计。</li>
+            <li>公开审计发现、修复状态和已知限制。</li>
+          </ul>
+          <div class="phase-note">
+            安全审计只针对特定范围和特定时间点进行评估，
+            不代表绝对安全，也不能消除未来出现的风险。
+          </div>
+        </div>
+      </article>
+
+      <article class="phase future-phase">
+        <div class="phase-marker">
+          <span class="marker"></span>
+          <span class="phase-index">PHASE 07</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-heading">
+            <h3>多链扩展与长期支付证据</h3>
+            <span class="status future-label">长期规划</span>
+          </div>
+          <p class="phase-subtitle">将支付证据标准扩展至更多网络</p>
+          <p>
+            在保持协议核心一致性的前提下，扩展对其他区块链生态的支持，
+            同时发展长期证据保存和密码算法迁移能力。
+          </p>
+          <ul>
+            <li>评估 EVM 兼容网络适配器。</li>
+            <li>建立针对不同网络的最终性与验证策略。</li>
+            <li>研究支付证据透明日志。</li>
+            <li>引入密码算法敏捷性与后量子迁移路径。</li>
+            <li>探索隐私保护支付验证。</li>
+            <li>提升跨网络支付证据可移植性。</li>
+          </ul>
+          <div class="phase-note">
+            后续扩展将取决于首期实现的安全性、成熟度和互操作能力。
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="priorities">
+      <div class="section-label">03 / 当前优先事项</div>
+      <h2>现阶段最重要的工作</h2>
+      <p>
+        当前首要目标是从架构设计迈向精确的技术规范与可复现的支付验证。
+      </p>
+      <div class="priority-grid">
+        <div class="priority-card">
+          <span>01</span>
+          <h3>规范精确性</h3>
+          <p>
+            消除协议字段、编码、签名和验证结果定义中的歧义。
+          </p>
+        </div>
+        <div class="priority-card">
+          <span>02</span>
+          <h3>参考实现</h3>
+          <p>
+            构建能够基于公开区块链证据复现验证结果的验证器。
+          </p>
+        </div>
+        <div class="priority-card">
+          <span>03</span>
+          <h3>认领完整性</h3>
+          <p>
+            建立转账唯一性、重复认领和冲突处理的明确规则。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer">
+      <div class="section-label">04 / 路线图管理原则</div>
+      <h2>透明的进度管理</h2>
+      <p>
+        路线图阶段可能根据技术研究结果、安全要求、可用资源和社区反馈进行调整。
+        项目实施顺序与具体范围也可能发生变化。
+      </p>
+      <p>
+        CloudChainPay 将明确区分已经完成的工作、正在进行的开发、
+        拟议设计和长期研究方向。
+        任何路线图里程碑都不应被理解为交付保证。
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .roadmap-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 30px 24px 110px;
+    color: #e8eef8;
+  }
+
+  .hero {
+    padding: 90px 0 75px;
+    border-bottom: 1px solid #26364d;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: #65b8ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h1 {
+    max-width: 850px;
+    margin: 24px 0;
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+  }
+
+  .lead {
+    max-width: 760px;
+    color: #aab9ce;
+    font-size: 18px;
+    line-height: 1.9;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .hero-meta span {
+    padding: 9px 13px;
+    border: 1px solid #31435c;
+    border-radius: 5px;
+    color: #aebed2;
+    font-size: 12px;
+  }
+
+  .intro,
+  .timeline,
+  .priorities,
+  .disclaimer {
+    padding: 75px 0;
+    border-bottom: 1px solid #26364d;
+  }
+
+  h2 {
+    margin: 18px 0 22px;
+    font-size: clamp(27px, 4vw, 38px);
+    letter-spacing: -1px;
+  }
+
+  .intro p,
+  .priorities > p,
+  .disclaimer p {
+    max-width: 850px;
+    color: #aab9ce;
+    font-size: 15px;
+    line-height: 2;
+  }
+
+  .timeline > h2 {
+    margin-bottom: 48px;
+  }
+
+  .phase {
+    display: grid;
+    grid-template-columns: 145px 1fr;
+    gap: 25px;
+    padding: 35px 0;
+    border-top: 1px solid #26364d;
+  }
+
+  .phase-marker {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+  }
+
+  .phase-marker::after {
+    position: absolute;
+    top: 12px;
+    left: 5px;
+    bottom: -70px;
+    width: 1px;
+    background: #31445d;
+    content: "";
+  }
+
+  .phase:last-child .phase-marker::after {
+    display: none;
+  }
+
+  .marker {
+    z-index: 1;
+    width: 11px;
+    height: 11px;
+    border: 2px solid #5ca9ed;
+    border-radius: 50%;
+    background: #0b1523;
+  }
+
+  .completed .marker {
+    border-color: #62c7a2;
+    background: #62c7a2;
+  }
+
+  .active .marker {
+    border-color: #e6bd73;
+    background: #e6bd73;
+    box-shadow: 0 0 12px #e6bd7355;
+  }
+
+  .phase-index {
+    color: #7290b0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .phase-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    color: #edf4ff;
+    font-size: 21px;
+    line-height: 1.6;
+  }
+
+  .status {
+    padding: 5px 9px;
+    border: 1px solid #355c81;
+    border-radius: 3px;
+    color: #82c5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .status.draft {
+    border-color: #416b60;
+    color: #8bd5b5;
+  }
+
+  .status.in-progress {
+    border-color: #76613c;
+    color: #e6c17c;
+  }
+
+  .status.planned-label {
+    border-color: #355c81;
+    color: #82c5ff;
+  }
+
+  .status.future-label {
+    border-color: #65518c;
+    color: #c5a9ff;
+  }
+
+  .phase-subtitle {
+    margin: 9px 0 18px;
+    color: #6daee8;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .phase-content > p:not(.phase-subtitle) {
+    color: #aab9ce;
+    font-size: 14px;
+    line-height: 1.95;
+  }
+
+  .phase ul {
+    padding-left: 20px;
+    color: #b8c6d8;
+    font-size: 14px;
+    line-height: 2;
+  }
+
+  .phase li {
+    padding: 3px 0;
+  }
+
+  .phase-note {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-left: 2px solid #398bc9;
+    background: #111f31;
+    color: #aebed2;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .priority-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 32px;
+  }
+
+  .priority-card {
+    padding: 23px;
+    border: 1px solid #2c4059;
+    border-radius: 7px;
+    background: #101d2d;
+  }
+
+  .priority-card > span {
+    color: #5ca9ed;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .priority-card h3 {
+    margin-top: 17px;
+    font-size: 18px;
+  }
+
+  .priority-card p {
+    margin-bottom: 0;
+    color: #aab9ce;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .disclaimer {
+    border-bottom: none;
+  }
+
+  @media (max-width: 760px) {
+    .phase {
+      grid-template-columns: 90px 1fr;
+      gap: 15px;
+    }
+
+    .priority-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .roadmap-page {
+      padding-right: 18px;
+      padding-left: 18px;
+    }
+
+    .hero {
+      padding: 65px 0 50px;
+    }
+
+    .phase {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .phase-marker {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .phase-marker::after {
+      display: none;
+    }
+  }
+</style>

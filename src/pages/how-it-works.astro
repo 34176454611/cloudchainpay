@@ -1,0 +1,849 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const steps = [
+  {
+    number: "01",
+    title: "Create a Payment Intent",
+    subtitle: "Define the commercial obligation",
+    description:
+      "The merchant creates a structured Payment Intent describing the payment obligation. It specifies the merchant identity, order reference, Payment ID, blockchain network, token, recipient, amount, expiration and applicable policy.",
+    evidence: "Structured payment terms",
+    output: "Merchant-signed Payment Intent"
+  },
+  {
+    number: "02",
+    title: "Authorize the Payment Terms",
+    subtitle: "Verify the merchant's commitment",
+    description:
+      "The Payment Intent is encoded according to the protocol rules, hashed and signed using the merchant's registered signing key. The payer can inspect and verify the terms before initiating a transfer.",
+    evidence: "Canonical encoding, hash and signature",
+    output: "Verifiable payment commitment"
+  },
+  {
+    number: "03",
+    title: "Transfer Assets On-chain",
+    subtitle: "Execute the actual blockchain transfer",
+    description:
+      "The payer transfers the specified digital asset on the selected blockchain network. The transaction becomes the source of evidence for the actual asset movement.",
+    evidence: "Transaction and token transfer data",
+    output: "On-chain transaction evidence"
+  },
+  {
+    number: "04",
+    title: "Bind the Transfer to the Order",
+    subtitle: "Establish the payment relationship",
+    description:
+      "A binding method associates the observed blockchain transfer with the corresponding Payment Intent. The verifier checks the recipient, asset, amount, network and transfer locator. Ambiguous matches must not be automatically claimed.",
+    evidence: "Payment ID and unique Transfer Locator",
+    output: "Verifiable payment-to-order binding"
+  },
+  {
+    number: "05",
+    title: "Generate a Payment Receipt",
+    subtitle: "Preserve the complete evidence",
+    description:
+      "The evidence package references the original payment commitment, signature, blockchain transaction, transfer locator and verification policy. The receipt is designed to be portable and independently reproducible.",
+    evidence: "Intent, signature and transaction evidence",
+    output: "Portable Payment Receipt"
+  },
+  {
+    number: "06",
+    title: "Verify Independently",
+    subtitle: "Reproduce the verification process",
+    description:
+      "An independent verifier checks the merchant signature, payment terms, blockchain transaction, transfer details, finality and claim status. Verification should not depend on the original platform remaining online.",
+    evidence: "Cryptographic and blockchain verification",
+    output: "VERIFIED, INDETERMINATE or CONFLICT"
+  }
+];
+
+const bindingMethods = [
+  {
+    name: "Address Binding",
+    tag: "Proposed for initial implementation",
+    description:
+      "A dedicated receiving address is associated with a specific payment order. The verifier checks whether the observed transfer matches the expected address and payment terms.",
+    advantage: "Clear order-to-transfer association",
+    limitation: "Requires address allocation and lifecycle management"
+  },
+  {
+    name: "Contract Binding",
+    tag: "Requires contract design and audit",
+    description:
+      "A payment contract records the Payment ID or equivalent order reference as part of the on-chain payment operation.",
+    advantage: "Explicit on-chain payment reference",
+    limitation: "Introduces smart contract implementation and security risks"
+  },
+  {
+    name: "Transfer Matching",
+    tag: "Compatibility mode",
+    description:
+      "A verifier attempts to associate an ordinary wallet transfer with an existing payment order using the available transaction evidence.",
+    advantage: "Compatible with ordinary transfers",
+    limitation: "Matching can be ambiguous; ambiguous transfers must not be automatically claimed"
+  }
+];
+---
+
+<BaseLayout
+  title="How It Works | CloudChainPay"
+  description="Understand the CloudChainPay payment verification lifecycle, payment binding methods and independent verification architecture."
+  lang="en"
+>
+  <main class="works-page">
+    <section class="hero">
+      <div class="eyebrow">CLOUDCHAINPAY / HOW IT WORKS</div>
+      <h1>From a blockchain transfer<br /><span>to verifiable payment evidence.</span></h1>
+      <p>
+        CloudChainPay defines a structured process for connecting a merchant's
+        payment commitment with an actual on-chain asset transfer.
+        The result is a portable evidence package that can be independently verified.
+      </p>
+      <div class="hero-tags">
+        <span>Payment Intent</span>
+        <span>Payment Binding</span>
+        <span>Payment Receipt</span>
+        <span>Independent Verification</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">01 / THE PAYMENT LIFECYCLE</div>
+      <div class="section-content">
+        <h2>Six stages of payment verification.</h2>
+        <p class="intro">
+          The protocol separates the merchant's commercial commitment,
+          the blockchain transfer and the verification of their relationship.
+          Each stage contributes a distinct part of the final evidence.
+        </p>
+
+        <div class="lifecycle">
+          {steps.map((step, index) => (
+            <article class="step">
+              <div class="step-index">
+                <span>{step.number}</span>
+                {index !== steps.length - 1 && <div class="step-line"></div>}
+              </div>
+              <div class="step-body">
+                <div class="step-subtitle">{step.subtitle}</div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <div class="step-details">
+                  <div>
+                    <small>EVIDENCE</small>
+                    <strong>{step.evidence}</strong>
+                  </div>
+                  <div>
+                    <small>OUTPUT</small>
+                    <strong>{step.output}</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">02 / EVIDENCE ARCHITECTURE</div>
+      <div class="section-content">
+        <h2>Three distinct layers of evidence.</h2>
+        <p class="intro">
+          A reliable payment record requires more than a transaction hash.
+          CloudChainPay separates what was requested, what happened on-chain
+          and how the two are connected.
+        </p>
+
+        <div class="evidence-grid">
+          <article>
+            <div class="evidence-number">01</div>
+            <div class="evidence-type">COMMERCIAL COMMITMENT</div>
+            <h3>What was requested?</h3>
+            <p>
+              A structured, merchant-signed Payment Intent defines
+              the expected payment terms.
+            </p>
+            <ul>
+              <li>Merchant identity</li>
+              <li>Order reference and Payment ID</li>
+              <li>Network and token</li>
+              <li>Recipient and amount</li>
+              <li>Expiration and policy</li>
+            </ul>
+          </article>
+          <article>
+            <div class="evidence-number">02</div>
+            <div class="evidence-type">BLOCKCHAIN EVIDENCE</div>
+            <h3>What actually happened?</h3>
+            <p>
+              Public blockchain data provides evidence of the actual
+              asset transfer.
+            </p>
+            <ul>
+              <li>Network identifier</li>
+              <li>Transaction hash</li>
+              <li>Token contract</li>
+              <li>Recipient and transferred amount</li>
+              <li>Block and finality information</li>
+            </ul>
+          </article>
+          <article>
+            <div class="evidence-number">03</div>
+            <div class="evidence-type">PAYMENT BINDING</div>
+            <h3>Why does it belong to this order?</h3>
+            <p>
+              A binding mechanism establishes the relationship between
+              the commercial commitment and the observed transfer.
+            </p>
+            <ul>
+              <li>Payment ID association</li>
+              <li>Transfer Locator</li>
+              <li>Claim status</li>
+              <li>Duplicate claim detection</li>
+              <li>Conflict handling</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="evidence-result">
+          <span>COMBINED EVIDENCE</span>
+          <strong>Portable Payment Receipt</strong>
+          <p>
+            A reproducible record connecting the merchant's commitment,
+            the actual blockchain transfer and the binding evidence.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">03 / PAYMENT BINDING</div>
+      <div class="section-content">
+        <h2>How is a transfer associated with an order?</h2>
+        <p class="intro">
+          Payment binding is a critical protocol component.
+          A blockchain transaction alone does not necessarily identify
+          the commercial order it is intended to settle.
+        </p>
+
+        <div class="binding-list">
+          {bindingMethods.map((method, index) => (
+            <article class="binding-card">
+              <div class="binding-top">
+                <span>METHOD 0{index + 1}</span>
+                <small>{method.tag}</small>
+              </div>
+              <h3>{method.name}</h3>
+              <p>{method.description}</p>
+              <div class="binding-properties">
+                <div>
+                  <small>ADVANTAGE</small>
+                  <strong>{method.advantage}</strong>
+                </div>
+                <div>
+                  <small>LIMITATION</small>
+                  <strong>{method.limitation}</strong>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="warning">
+          <strong>Ambiguity must never be treated as success.</strong>
+          <p>
+            If a transfer cannot be uniquely associated with an order,
+            the verifier must return an indeterminate or conflict result
+            rather than guessing which order should receive the payment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">04 / INDEPENDENT VERIFICATION</div>
+      <div class="section-content">
+        <h2>Verification without the original platform.</h2>
+        <p class="intro">
+          The long-term objective is to make a Payment Receipt independently
+          verifiable by different implementations, using public protocol
+          rules and blockchain evidence.
+        </p>
+
+        <div class="verification-flow">
+          <div class="verify-node">
+            <span>INPUT</span>
+            <strong>Payment Receipt</strong>
+            <small>Portable evidence package</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>CHECK 01</span>
+            <strong>Signature Verification</strong>
+            <small>Merchant key and signed terms</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>CHECK 02</span>
+            <strong>Blockchain Verification</strong>
+            <small>Transaction and transfer details</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-node">
+            <span>CHECK 03</span>
+            <strong>Binding and Claim Verification</strong>
+            <small>Order association and uniqueness</small>
+          </div>
+          <div class="verify-arrow"></div>
+          <div class="verify-results">
+            <div>
+              <strong class="verified">VERIFIED</strong>
+              <span>Evidence satisfies the verification policy.</span>
+            </div>
+            <div>
+              <strong class="indeterminate">INDETERMINATE</strong>
+              <span>Required evidence is missing or inconclusive.</span>
+            </div>
+            <div>
+              <strong class="conflict">CONFLICT</strong>
+              <span>Evidence contains a contradiction or claim conflict.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="independent-note">
+          <h3>What does independent verification mean?</h3>
+          <p>
+            It means that verification logic is not exclusively controlled
+            by the service that originally generated the receipt.
+            Different implementations should be able to reproduce the result
+            using the same evidence, protocol version and verification policy.
+          </p>
+          <p>
+            Online verification still requires access to trustworthy blockchain
+            data and relevant key and claim records. Offline verification
+            requires those supporting records to have been preserved in advance.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-label">05 / TRUST BOUNDARIES</div>
+      <div class="section-content">
+        <h2>What the protocol can and cannot establish.</h2>
+        <div class="trust-grid">
+          <article>
+            <h3>Designed to verify</h3>
+            <ul>
+              <li>Whether the merchant signed the payment terms.</li>
+              <li>Whether the observed transfer matches the specified asset and recipient.</li>
+              <li>Whether the transfer is associated with the referenced payment order.</li>
+              <li>Whether the evidence conflicts with an existing claim.</li>
+              <li>Whether the evidence satisfies a defined verification policy.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Not established by payment verification alone</h3>
+            <ul>
+              <li>Whether goods were delivered.</li>
+              <li>Whether services were performed.</li>
+              <li>Whether a commercial contract was fulfilled.</li>
+              <li>Whether a merchant is legally or commercially trustworthy.</li>
+              <li>Whether every external data source is honest or available.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="eyebrow">CLOUDCHAINPAY / PAYMENT EVIDENCE</div>
+      <h2>Verify the evidence.<br /><span>Do not rely on a single platform.</span></h2>
+      <p>
+        CloudChainPay aims to make digital asset payment evidence
+        portable, reproducible and independently verifiable.
+      </p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .works-page {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    color: #e7edf5;
+  }
+
+  .hero {
+    padding: 112px 0 86px;
+    border-bottom: 1px solid #263443;
+  }
+
+  .eyebrow,
+  .section-label {
+    color: #6db6e8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    margin: 25px 0;
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+  }
+
+  .hero h1 span,
+  .closing h2 span {
+    color: #75bde9;
+  }
+
+  .hero > p {
+    max-width: 760px;
+    color: #a9b8c8;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .hero-tags span {
+    padding: 9px 12px;
+    border: 1px solid #314356;
+    border-radius: 4px;
+    color: #b7c8d9;
+    font-size: 11px;
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 35px;
+    padding: 78px 0;
+    border-bottom: 1px solid #263443;
+  }
+
+  .section-label {
+    padding-top: 8px;
+  }
+
+  .section-content h2 {
+    margin: 0 0 20px;
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+  }
+
+  .intro {
+    color: #aab8c7;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .lifecycle {
+    margin-top: 42px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .step-index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .step-index span {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border: 1px solid #4b8ab5;
+    border-radius: 50%;
+    color: #83c6f1;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .step-line {
+    width: 1px;
+    flex: 1;
+    min-height: 35px;
+    background: #36546b;
+  }
+
+  .step-body {
+    padding: 4px 0 38px;
+  }
+
+  .step-subtitle {
+    color: #70b9e8;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .step h3 {
+    margin: 9px 0;
+    font-size: 21px;
+  }
+
+  .step-body > p {
+    color: #aab8c7;
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .step-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .step-details > div {
+    padding: 15px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .step-details small,
+  .binding-properties small {
+    display: block;
+    margin-bottom: 8px;
+    color: #6db6e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .step-details strong,
+  .binding-properties strong {
+    color: #c6d4e1;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .evidence-grid article {
+    padding: 22px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .evidence-number {
+    color: #65b6ed;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .evidence-type {
+    margin-top: 18px;
+    color: #77bce7;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .evidence-grid h3 {
+    margin: 12px 0;
+    font-size: 17px;
+  }
+
+  .evidence-grid p,
+  .evidence-grid li {
+    color: #aab8c7;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .evidence-grid ul {
+    padding-left: 17px;
+  }
+
+  .evidence-result {
+    margin-top: 15px;
+    padding: 25px;
+    border: 1px solid #4b82a5;
+    background: #132a3d;
+    text-align: center;
+  }
+
+  .evidence-result span {
+    color: #78bde8;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .evidence-result strong {
+    display: block;
+    margin: 12px 0;
+    font-size: 23px;
+  }
+
+  .evidence-result p {
+    margin: 0;
+    color: #aabed0;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .binding-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .binding-card {
+    padding: 24px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .binding-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .binding-top span {
+    color: #70b9e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .binding-top small {
+    color: #d5b879;
+    font-size: 10px;
+  }
+
+  .binding-card h3 {
+    margin: 17px 0 10px;
+    font-size: 20px;
+  }
+
+  .binding-card > p {
+    color: #aab8c7;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .binding-properties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #304355;
+  }
+
+  .warning {
+    margin-top: 22px;
+    padding: 22px;
+    border-left: 3px solid #d5b879;
+    background: #292719;
+  }
+
+  .warning strong {
+    color: #e8d49d;
+    font-size: 14px;
+  }
+
+  .warning p {
+    margin-bottom: 0;
+    color: #c7c0a9;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .verification-flow {
+    margin-top: 32px;
+    padding: 25px;
+    border: 1px solid #304355;
+    background: #0d1925;
+  }
+
+  .verify-node {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 20px;
+    border: 1px solid #41617c;
+    background: #172638;
+    text-align: center;
+  }
+
+  .verify-node > span {
+    color: #70b9e8;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .verify-node strong {
+    font-size: 15px;
+  }
+
+  .verify-node small {
+    color: #9eb0c1;
+    font-size: 11px;
+  }
+
+  .verify-arrow {
+    width: 1px;
+    height: 22px;
+    margin: 0 auto;
+    background: #65b6ed;
+  }
+
+  .verify-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .verify-results > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 17px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .verify-results strong {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .verify-results span {
+    color: #aab8c7;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .verified {
+    color: #80cba6;
+  }
+
+  .indeterminate {
+    color: #d5b879;
+  }
+
+  .conflict {
+    color: #e18d8d;
+  }
+
+  .independent-note {
+    margin-top: 25px;
+    padding: 23px;
+    border: 1px solid #304355;
+  }
+
+  .independent-note h3 {
+    margin-top: 0;
+    font-size: 17px;
+  }
+
+  .independent-note p {
+    color: #aab8c7;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .independent-note p:last-child {
+    margin-bottom: 0;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 28px;
+  }
+
+  .trust-grid article {
+    padding: 23px;
+    border: 1px solid #304355;
+    background: #111e2b;
+  }
+
+  .trust-grid h3 {
+    font-size: 16px;
+  }
+
+  .trust-grid ul {
+    padding-left: 18px;
+  }
+
+  .trust-grid li {
+    margin: 12px 0;
+    color: #aab8c7;
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  .closing {
+    padding: 90px 0 110px;
+    text-align: center;
+  }
+
+  .closing h2 {
+    margin: 24px auto;
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.3;
+    letter-spacing: -1px;
+  }
+
+  .closing p {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #aab8c7;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 760px) {
+    .works-page {
+      width: min(100% - 36px, 600px);
+    }
+
+    .hero {
+      padding: 75px 0 55px;
+    }
+
+    .section {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 55px 0;
+    }
+
+    .evidence-grid,
+    .trust-grid,
+    .verify-results {
+      grid-template-columns: 1fr;
+    }
+
+    .step-details,
+    .binding-properties {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
