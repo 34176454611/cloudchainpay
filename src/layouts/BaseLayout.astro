@@ -159,11 +159,12 @@ const languageHref = isZh ? "/" : "/zh/";
         const sync = () => {
           const dark = root.dataset.theme === "dark";
           button.setAttribute("aria-pressed", String(dark));
-          button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+          const zh = root.lang === "zh";
+          button.setAttribute("aria-label", dark ? (zh ? "切换白天模式" : "Switch to light mode") : (zh ? "切换夜间模式" : "Switch to dark mode"));
           const icon = button.querySelector(".theme-icon");
           const label = button.querySelector(".theme-label");
           if (icon) icon.textContent = dark ? "☀" : "☾";
-          if (label) label.textContent = dark ? "Light" : "Dark";
+          if (label) label.textContent = dark ? (zh ? "白天" : "Light") : (zh ? "夜间" : "Dark");
           const meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", dark ? "#070b12" : "#f7fafc");
         };
@@ -216,7 +217,7 @@ const languageHref = isZh ? "/" : "/zh/";
   .ecosystem-nav summary:hover, .ecosystem-nav[open] summary { color: #70e3d0; }
   .chevron { display: inline-block; margin-left: 4px; color: #70e3d0; transition: transform .2s; }
   .ecosystem-nav[open] .chevron { transform: rotate(180deg); }
-  .ecosystem-menu { display: none; position: absolute; top: 38px; left: -190px; display: grid; grid-template-columns: 245px minmax(480px, 650px); width: min(900px, 88vw); padding: 18px; gap: 18px; border: 1px solid #29404b; border-radius: 13px; background: rgba(8,17,27,.98); box-shadow: 0 24px 70px rgba(0,0,0,.48); backdrop-filter: blur(22px); }
+  .ecosystem-menu { display: none; position: absolute; top: 38px; left: -190px; grid-template-columns: 245px minmax(480px, 650px); width: min(900px, 88vw); padding: 18px; gap: 18px; border: 1px solid #29404b; border-radius: 13px; background: rgba(8,17,27,.98); box-shadow: 0 24px 70px rgba(0,0,0,.48); backdrop-filter: blur(22px); }
   .ecosystem-nav:hover > .ecosystem-menu, .ecosystem-nav:focus-within > .ecosystem-menu, .ecosystem-nav[open] > .ecosystem-menu { display: grid; }
   .menu-intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 20px; border: 1px solid rgba(96,224,205,.18); border-radius: 9px; background: radial-gradient(circle at 20% 10%, rgba(55,160,145,.18), transparent 65%), #0d1b27; }
   .menu-kicker { color: #67dfcd; font-size: 8px; letter-spacing: 1.5px; }
@@ -337,5 +338,110 @@ const languageHref = isZh ? "/" : "/zh/";
   @media (max-width:900px) { .theme-toggle { min-height:32px; padding:0 9px; } }
   @media (max-width:520px) { .theme-label { display:none; } }
   @media (prefers-reduced-motion:reduce) { .theme-toggle { transition:none; } }
+
+
+  /* Light theme for editorial, protocol, security, roadmap, research and analytics pages. */
+  :global(html[data-theme="light"] .about-page),
+  :global(html[data-theme="light"] .works-page),
+  :global(html[data-theme="light"] .security-page),
+  :global(html[data-theme="light"] .roadmap-page),
+  :global(html[data-theme="light"] .research-page),
+  :global(html[data-theme="light"] .analytics-page),
+  :global(html[data-theme="light"] .container) { color:#1b3045 !important; background-color:#f7fafc !important; }
+  :global(html[data-theme="light"] .section),
+  :global(html[data-theme="light"] .section-alt),
+  :global(html[data-theme="light"] .content),
+  :global(html[data-theme="light"] .section-content),
+  :global(html[data-theme="light"] .intro),
+  :global(html[data-theme="light"] .closing) { background-color:transparent !important; border-color:#e0e8ee !important; }
+  :global(html[data-theme="light"] .hero),
+  :global(html[data-theme="light"] .analytics-hero) { background:linear-gradient(180deg,#f7fafc,#eef5f7) !important; }
+  :global(html[data-theme="light"] .hero h1),
+  :global(html[data-theme="light"] .hero h2),
+  :global(html[data-theme="light"] .section h2),
+  :global(html[data-theme="light"] .section-heading),
+  :global(html[data-theme="light"] .statement),
+  :global(html[data-theme="light"] .phase-heading),
+  :global(html[data-theme="light"] .topic-heading) { color:#172c41 !important; }
+  :global(html[data-theme="light"] .hero p),
+  :global(html[data-theme="light"] .lead),
+  :global(html[data-theme="light"] .hero-lead),
+  :global(html[data-theme="light"] .hero-description),
+  :global(html[data-theme="light"] .hero-copy),
+  :global(html[data-theme="light"] .section p),
+  :global(html[data-theme="light"] .intro),
+  :global(html[data-theme="light"] .note),
+  :global(html[data-theme="light"] .disclaimer),
+  :global(html[data-theme="light"] .technical-note),
+  :global(html[data-theme="light"] .analytics-hero>p),
+  :global(html[data-theme="light"] .metric-card>span) { color:#5e7185 !important; }
+  :global(html[data-theme="light"] .section-label),
+  :global(html[data-theme="light"] .eyebrow),
+  :global(html[data-theme="light"] .section-index),
+  :global(html[data-theme="light"] .topic-number),
+  :global(html[data-theme="light"] .phase-index) { color:#078f80 !important; }
+  :global(html[data-theme="light"] .mission-grid),
+  :global(html[data-theme="light"] .boundary-grid),
+  :global(html[data-theme="light"] .layer-grid),
+  :global(html[data-theme="light"] .crypto-grid),
+  :global(html[data-theme="light"] .threat-grid),
+  :global(html[data-theme="light"] .priority-grid),
+  :global(html[data-theme="light"] .vision-grid),
+  :global(html[data-theme="light"] .metrics-grid),
+  :global(html[data-theme="light"] .evidence-grid),
+  :global(html[data-theme="light"] .trust-grid) { color:#20364b !important; }
+  :global(html[data-theme="light"] .principle),
+  :global(html[data-theme="light"] .layer-card),
+  :global(html[data-theme="light"] .crypto-card),
+  :global(html[data-theme="light"] .threat-card),
+  :global(html[data-theme="light"] .priority-card),
+  :global(html[data-theme="light"] .vision-card),
+  :global(html[data-theme="light"] .metric-card),
+  :global(html[data-theme="light"] .step),
+  :global(html[data-theme="light"] .binding-card),
+  :global(html[data-theme="light"] .problem-card),
+  :global(html[data-theme="light"] .security-card),
+  :global(html[data-theme="light"] .topic),
+  :global(html[data-theme="light"] .phase),
+  :global(html[data-theme="light"] .architecture-layer),
+  :global(html[data-theme="light"] .technical-panel),
+  :global(html[data-theme="light"] .code-panel),
+  :global(html[data-theme="light"] .receipt-top),
+  :global(html[data-theme="light"] .receipt-bottom),
+  :global(html[data-theme="light"] .result-header),
+  :global(html[data-theme="light"] .status-table-wrap) { color:#20364b !important; background:#fff !important; border-color:#dce5ec !important; box-shadow:0 7px 24px rgba(20,45,70,.04); }
+  :global(html[data-theme="light"] .metric-card strong),
+  :global(html[data-theme="light"] .metric-card b),
+  :global(html[data-theme="light"] .layer-card strong),
+  :global(html[data-theme="light"] .topic strong),
+  :global(html[data-theme="light"] .phase strong),
+  :global(html[data-theme="light"] .step strong) { color:#1b3348 !important; }
+  :global(html[data-theme="light"] .metric-card small),
+  :global(html[data-theme="light"] .metric-card p),
+  :global(html[data-theme="light"] .layer-card p),
+  :global(html[data-theme="light"] .topic p),
+  :global(html[data-theme="light"] .phase p),
+  :global(html[data-theme="light"] .step p),
+  :global(html[data-theme="light"] .status-line),
+  :global(html[data-theme="light"] .data-note),
+  :global(html[data-theme="light"] .source-details) { color:#617489 !important; }
+  :global(html[data-theme="light"] .status-table th),
+  :global(html[data-theme="light"] .status-table td) { color:#40566b !important; border-color:#e1e9ef !important; }
+  :global(html[data-theme="light"] .code-panel pre),
+  :global(html[data-theme="light"] pre),
+  :global(html[data-theme="light"] code) { color:#dce9f5; background:#152333; }
+  :global(html[data-theme="light"] .panel-header),
+  :global(html[data-theme="light"] .panel-header strong) { color:#294158 !important; }
+  :global(html[data-theme="light"] .status),
+  :global(html[data-theme="light"] .status-tag),
+  :global(html[data-theme="light"] .primitive-status) { color:#087f72 !important; background:#e7f7f3 !important; border-color:#c8e9e1 !important; }
+  :global(html[data-theme="light"] .section-footnote),
+  :global(html[data-theme="light"] .hero-meta),
+  :global(html[data-theme="light"] .meta-label),
+  :global(html[data-theme="light"] .meta-value) { color:#718398 !important; }
+  :global(html[data-theme="light"] .closing) { background:radial-gradient(ellipse at center top,rgba(45,175,158,.1),transparent 65%) !important; }
+  :global(html[data-theme="light"] .analytics-hero .status-line) { color:#4d687b !important; }
+  :global(html[data-theme="light"] .warning),
+  :global(html[data-theme="light"] .security-callout) { color:#74512b !important; background:#fff8eb !important; border-color:#f0dfbd !important; }
 
 </style>
