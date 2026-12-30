@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "platform": "平台",
+    "developers": "开发者",
+    "ecosystem": "生态系统",
+    "docs": "文档",
+    "getStarted": "开始使用"
+  },
+  "hero": {
+    "eyebrow": "开放式支付验证基础设施",
+    "title": "支付传递价值，\\n证明让它可验证。",
+    "description": "面向 Web3 构建的支付验证层，提供标准化支付意图、可移植收据与商户自主身份。",
+    "primary": "探索平台",
+    "secondary": "阅读开发文档",
+    "note": "默认非托管 · 面向多链架构"
+  },
+  "principles": {
+    "title": "以可验证证据为核心的支付基础设施",
+    "subtitle": "明确分离支付执行、支付验证与长期证据保存。",
+    "intent": "支付意图",
+    "intentDesc": "标准化支付指令，明确金额、资产、网络与有效期。",
+    "verify": "独立验证",
+    "verifyDesc": "针对受支持的公链验证支付证据，不依赖托管式仪表盘。",
+    "receipt": "可移植收据",
+    "receiptDesc": "结构化支付记录，不因单一服务提供方停止运营而失去价值。"
+  },
+  "ecosystem": {
+    "eyebrow": "生态系统",
+    "title": "一个验证层，多种构建方式。",
+    "api": "CloudChainPay API",
+    "apiDesc": "商户入驻、支付意图、验证流程与收据接口。",
+    "merchant": "商户门户",
+    "merchantDesc": "管理商户身份、API 密钥、支付与收据。",
+    "protocol": "开放协议",
+    "protocolDesc": "面向互操作支付证据的公开规范与验证规则。",
+    "developers": "开发者资源",
+    "developersDesc": "集成指南、API 参考与 SDK 资源。"
+  },
+  "cta": {
+    "title": "构建具备可验证证据的支付流程。",
+    "description": "从 API 开始，了解协议，并按照自己的节奏完成集成。",
+    "button": "开始构建"
+  },
+  "footer": {
+    "tagline": "面向 Web3 支付验证的开放基础设施。",
+    "product": "产品",
+    "resources": "资源",
+    "copyright": "© 2026 CloudChainPay。开放基础设施，验证始于设计。"
+  }
+}
