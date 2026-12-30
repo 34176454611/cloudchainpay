@@ -113,9 +113,9 @@ const products = [
     <div class="network-inner">
       <div class="network-heading"><div><div class="section-kicker">PUBLIC CHAIN DATA / LIVE RPC</div><h2>Network status.<br /><span>Verified at the source.</span></h2></div><p>Live block heights queried directly from public network endpoints. This monitor reports endpoint reachability only — it does not represent CloudChainPay payment volume or validator consensus.</p></div>
       <div class="network-grid">
-        <article class="network-card" data-network="ethereum"><div class="network-card-top"><span class="network-dot"></span><span>ETHEREUM MAINNET</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>Chain ID 1</span><span data-updated>Waiting for RPC</span></div></article>
-        <article class="network-card" data-network="bnb"><div class="network-card-top"><span class="network-dot"></span><span>BNB SMART CHAIN</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>Chain ID 56</span><span data-updated>Waiting for RPC</span></div></article>
-        <article class="network-card" data-network="tron"><div class="network-card-top"><span class="network-dot"></span><span>TRON MAINNET</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>TRON network</span><span data-updated>Waiting for API</span></div></article>
+        <article class="network-card" data-network="ethereum"><div class="network-card-top"><span class="network-dot"></span><span>ETHEREUM MAINNET</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>Chain ID 1 · PublicNode RPC</span><a href="https://etherscan.io/blocks" target="_blank" rel="noreferrer">Explorer ↗</a></div><div class="network-card-updated" data-updated>Waiting for RPC</div></article>
+        <article class="network-card" data-network="bnb"><div class="network-card-top"><span class="network-dot"></span><span>BNB SMART CHAIN</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>Chain ID 56 · PublicNode RPC</span><a href="https://bscscan.com/blocks" target="_blank" rel="noreferrer">Explorer ↗</a></div><div class="network-card-updated" data-updated>Waiting for RPC</div></article>
+        <article class="network-card" data-network="tron"><div class="network-card-top"><span class="network-dot"></span><span>TRON MAINNET</span><small data-state>CONNECTING</small></div><strong data-height>—</strong><span class="network-unit">Latest block height</span><div class="network-card-foot"><span>TRON Mainnet · TronGrid API</span><a href="https://tronscan.org/#/block" target="_blank" rel="noreferrer">Explorer ↗</a></div><div class="network-card-updated" data-updated>Waiting for API</div></article>
       </div>
       <div class="network-footer"><span><i></i> Direct public endpoint checks · refresh every 45 seconds</span><span id="network-refresh">Initializing live checks…</span></div>
     </div>
@@ -414,6 +414,9 @@ const products = [
   .network-unit { color: #8499a7; font-size: 10px; }
   .network-card-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 22px; padding-top: 13px; border-top: 1px solid #243541; color: #7f94a1; font-size: 9px; }
   .network-card-foot span:last-child { text-align: right; }
+  .network-card-foot a { color: #70d7c5; font-size: 9px; text-decoration: none; white-space: nowrap; }
+  .network-card-foot a:hover { color: #d5f5ee; }
+  .network-card-updated { margin-top: 9px; color: #7f94a1; font-size: 9px; text-align: right; }
   .network-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; color: #718794; font-size: 9px; }
   .network-footer > span:first-child { display: flex; align-items: center; gap: 8px; }
   @media(max-width:760px) { .network-section { padding: 65px 6%; } .network-heading { grid-template-columns: 1fr; gap: 17px; } .network-grid { grid-template-columns: 1fr; } .network-card { padding: 18px; } .network-card > strong { margin-top: 18px; } .network-card-foot { margin-top: 15px; } .network-footer { flex-direction: column; } }
