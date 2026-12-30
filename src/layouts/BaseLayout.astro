@@ -76,7 +76,7 @@ const languageHref = isZh ? "/" : "/zh/";
             </div>
             <div class="menu-products">
               {ecosystem.map((item) => (
-                <a class="menu-product" href={home + "#product-" + item.n}>
+                <a class="menu-product" href={home + "ecosystem/" + item.n + "/"}>
                   <span class="menu-number">{item.n}</span>
                   <span class="menu-product-copy"><strong>{item.name}</strong><small>{item.desc}</small></span>
                   <span class="menu-state">{item.state}</span>
