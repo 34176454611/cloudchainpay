@@ -10,6 +10,8 @@ CloudChainPay is designed to connect personal payments, merchant checkout, open 
 
 - English homepage: `/`
 - Chinese homepage: `/zh/`
+- Public network monitor: homepage section `#network-status`
+- Payment analytics: `/analytics/` and `/zh/analytics/`
 - Product ecosystem directory: homepage section `#ecosystem`
 - About, protocol, architecture, security, research, and roadmap pages
 - Links to public GitHub repositories and developer entry points
@@ -67,3 +69,8 @@ A target level is an architectural direction, not a statement of current deploym
 ## Deployment
 
 The site is built as a static Astro website. For Cloudflare Pages, use the repository's configured production branch, build command `npm run build`, and output directory `dist`. Confirm the Pages project settings before changing deployment configuration.
+
+
+## Public analytics data source
+
+The analytics pages read aggregate counters from the CloudChainPay API. Configure the Cloudflare Pages production environment variable `PUBLIC_API_BASE_URL` with the API's HTTPS origin (for example, `https://api.example.com`, without a trailing slash) after the API has been deployed and its public stats endpoint is reachable. The website requests `/api/v1/public/stats` and requires the API CORS allowlist to include `https://cloudchainpay.com`. Until this variable is configured, the pages intentionally show an awaiting-configuration state rather than fabricated metrics.
