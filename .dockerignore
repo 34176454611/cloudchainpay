@@ -1,0 +1,10 @@
+node_modules
+.next
+.open-next
+.wrangler
+.git
+.github
+.env
+.env.*
+.DS_Store
+npm-debug.log*
