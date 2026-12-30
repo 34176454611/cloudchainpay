@@ -94,7 +94,7 @@ const products = [
           <div class="product-subtitle">{product.zh}</div>
           <p>{product.desc}</p>
           <div class="product-meta"><span class="meta-label">STATUS</span><span>{product.status}</span></div>
-          <div class="product-bottom"><span class="level">{product.level}</span><a href={product.href}>Explore <b>↗</b></a></div>
+          <div class="product-bottom"><span class="level">{product.level}</span><a href={`/ecosystem/${product.n}/`}>Explore <b>↗</b></a></div>
         </article>
       ))}
     </div>
