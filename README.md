@@ -1,43 +1,69 @@
-# Astro Starter Kit: Minimal
+# CloudChainPay — Official Ecosystem Website
 
-```sh
-npm create astro@latest -- --template minimal
+The official CloudChainPay website and ecosystem entry point.
+
+**Positioning:** Open, non-custodial Web3 payment infrastructure.
+
+CloudChainPay is designed to connect personal payments, merchant checkout, open payment standards, and independently verifiable on-chain payment evidence. The website distinguishes architectural goals from capabilities that have been implemented and verified.
+
+## Website scope
+
+- English homepage: `/`
+- Chinese homepage: `/zh/`
+- Product ecosystem directory: homepage section `#ecosystem`
+- About, protocol, architecture, security, research, and roadmap pages
+- Links to public GitHub repositories and developer entry points
+
+## Technology
+
+- Astro 7
+- TypeScript-compatible Astro components
+- Static site output
+- Designed for deployment through Cloudflare Pages
+
+## Local development
+
+Requirements: Node.js `>=22.23.4`.
+
+```bash
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Build and preview:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The production build is generated in `dist/`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Product status and decentralization labels
 
-Any static assets, like images, can be placed in the `public/` directory.
+The website uses the following decentralization levels:
 
-## 🧞 Commands
+- **D** — independently operable and verifiable by third parties.
+- **P** — partially decentralized and still dependent on some official services.
+- **C** — centrally operated.
 
-All commands are run from the root of the project, from a terminal:
+A target level is an architectural direction, not a statement of current deployment. Product cards explicitly identify repositories or capabilities that still require implementation audits.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Core principles
 
-## 👀 Want to learn more?
+- No custody of user funds.
+- No requirement for a proprietary CloudChainPay wallet.
+- No CloudChainPay-issued platform token.
+- Payment status must be grounded in on-chain evidence, not merely a database flag.
+- Product capabilities must not be presented as live until verified.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Related repositories
+
+- [Payment Protocol](https://github.com/34176454611/cloudchainpay-protocol)
+- [Core API](https://github.com/34176454611/cloudchainpay-api)
+- [Merchant](https://github.com/34176454611/cloudchainpay-merchant)
+- [All repositories](https://github.com/34176454611)
+
+## Deployment
+
+The site is built as a static Astro website. For Cloudflare Pages, use the repository's configured production branch, build command `npm run build`, and output directory `dist`. Confirm the Pages project settings before changing deployment configuration.
