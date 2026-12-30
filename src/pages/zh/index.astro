@@ -93,7 +93,7 @@ const products = [
           <div class="product-subtitle">{product.zh}</div>
           <p>{product.desc}</p>
           <div class="product-meta"><span class="meta-label">当前状态</span><span>{product.status}</span></div>
-          <div class="product-bottom"><span class="level">{product.level}</span><a href={product.href}>查看 <b>↗</b></a></div>
+          <div class="product-bottom"><span class="level">{product.level}</span><a href={`/zh/ecosystem/${product.n}/`}>查看 <b>↗</b></a></div>
         </article>
       ))}
     </div>
