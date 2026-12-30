@@ -1,0 +1,50 @@
+{
+  "nav": {
+    "platform": "Platform",
+    "developers": "Developers",
+    "ecosystem": "Ecosystem",
+    "docs": "Documentation",
+    "getStarted": "Get started"
+  },
+  "hero": {
+    "eyebrow": "OPEN PAYMENT VERIFICATION INFRASTRUCTURE",
+    "title": "Payments move value.\\nProof makes it verifiable.",
+    "description": "A Web3-native payment verification layer for structured payment intents, portable receipts, and merchant-controlled identity.",
+    "primary": "Explore the platform",
+    "secondary": "Read the documentation",
+    "note": "Non-custodial by design · Multi-chain by architecture"
+  },
+  "principles": {
+    "title": "Payment infrastructure built around proof",
+    "subtitle": "Separate payment execution, verification, and long-term evidence.",
+    "intent": "Payment intents",
+    "intentDesc": "Standardized instructions with explicit amounts, assets, networks, and expiry.",
+    "verify": "Independent verification",
+    "verifyDesc": "Verify payment evidence against supported public networks without trusting a hosted dashboard.",
+    "receipt": "Portable receipts",
+    "receiptDesc": "Structured payment records designed to outlast any single service provider."
+  },
+  "ecosystem": {
+    "eyebrow": "THE ECOSYSTEM",
+    "title": "One verification layer. Multiple ways to build.",
+    "api": "CloudChainPay API",
+    "apiDesc": "Merchant onboarding, payment intents, verification workflows, and receipts.",
+    "merchant": "Merchant Portal",
+    "merchantDesc": "Manage merchant identity, API keys, payments, and receipts.",
+    "protocol": "Open Protocol",
+    "protocolDesc": "Public specifications and verification rules for interoperable payment evidence.",
+    "developers": "Developer Resources",
+    "developersDesc": "Integration guides, API references, and SDK resources."
+  },
+  "cta": {
+    "title": "Build payment flows with verifiable evidence.",
+    "description": "Start with the API, explore the protocol, and integrate at your own pace.",
+    "button": "Start building"
+  },
+  "footer": {
+    "tagline": "Open infrastructure for verifiable Web3 payments.",
+    "product": "Product",
+    "resources": "Resources",
+    "copyright": "© 2026 CloudChainPay. Open infrastructure, verifiable by design."
+  }
+}
