@@ -63,7 +63,10 @@ const languageHref = isZh ? (Astro.url.pathname.startsWith("/zh/") ? Astro.url.p
     <meta property="og:url" content={`https://cloudchainpay.com${Astro.url.pathname}`} />
     <meta property="og:locale" content={isZh ? "zh_CN" : "en_US"} />
     <meta property="og:site_name" content="CloudChainPay" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://cloudchainpay.com/og-image.svg" />
+    <meta property="og:image:alt" content="CloudChainPay — open, non-custodial Web3 payment infrastructure" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://cloudchainpay.com/og-image.svg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <title>{title}</title>
