@@ -78,6 +78,7 @@ const languageHref = isZh ? "/" : "/zh/";
   </head>
 
   <body>
+    <a class="skip-link" href="#main-content">{isZh ? "跳转到主要内容" : "Skip to main content"}</a>
     <header class="site-header">
       <a class="brand" href={home} aria-label="CloudChainPay home">
         <span class="brand-mark"><span></span><span></span><span></span></span>
@@ -115,7 +116,7 @@ const languageHref = isZh ? "/" : "/zh/";
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
 
@@ -201,6 +202,8 @@ const languageHref = isZh ? "/" : "/zh/";
   }
   :global(a) { color: inherit; text-decoration: none; }
   :global(button), :global(a) { -webkit-tap-highlight-color: transparent; }
+  .skip-link { position: fixed; z-index: 1000; top: 10px; left: 10px; transform: translateY(-160%); padding: 10px 14px; border: 1px solid #70e3d0; border-radius: 8px; background: #0d1b27; color: #fff; font-size: 13px; font-weight: 700; transition: transform .15s ease; }
+  .skip-link:focus { transform: translateY(0); }
   .site-header {
     position: sticky; top: 0; z-index: 100;
     min-height: 76px; padding: 0 max(5vw, calc((100vw - 1240px) / 2));
@@ -255,13 +258,25 @@ const languageHref = isZh ? "/" : "/zh/";
   .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 19px; border-top: 1px solid #1b2836; color: #66778c; font-size: 10px; }
   @media (max-width: 900px) {
     .site-header { flex-wrap: wrap; padding: 14px 5%; gap: 13px; }
-    .main-nav { order: 3; width: 100%; overflow: visible; padding: 4px 0 7px; }
+    .main-nav { order: 3; width: 100%; min-width: 0; overflow-x: auto; overflow-y: visible; padding: 4px 0 10px; gap: 20px; scrollbar-width: none; }
+    .main-nav::-webkit-scrollbar { display: none; }
+    .main-nav > a, .main-nav > details { flex: 0 0 auto; }
+    .ecosystem-nav summary { padding: 8px 0; }
     .ecosystem-menu { position: fixed; top: 115px; left: 5%; width: 90%; grid-template-columns: 1fr; max-height: 72vh; overflow-y: auto; }
     .menu-intro { display: none; }
-    .header-actions { margin-left: auto; }
+    .header-actions { margin-left: auto; gap: 10px; }
+    .header-actions a, .theme-toggle { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+    .language-switch { min-width: 42px; }
+    .theme-toggle { min-width: 72px; padding: 0 10px; }
     .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 520px) {
+    .site-header { gap: 8px; }
+    .brand-name { font-size: 14px; }
+    .header-actions { gap: 7px; }
+    .github-link { display: none !important; }
+    .main-nav { gap: 18px; }
+    .ecosystem-menu { width: 90%; max-height: 65vh; }
     .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
     .menu-products { grid-template-columns: 1fr; }
     .ecosystem-menu { top: 150px; }
@@ -269,6 +284,10 @@ const languageHref = isZh ? "/" : "/zh/";
     .footer-bottom { flex-direction: column; }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) { scroll-behavior: auto; }
+    :global(*), :global(*::before), :global(*::after) { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
   /* Global theme system: light is the default; dark preserves the original night palette. */
   .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:0 11px; border:1px solid #d5dee8; border-radius:8px; color:#344256; background:#fff; font:inherit; font-size:11px; font-weight:600; cursor:pointer; transition:background .2s,border-color .2s,color .2s,transform .2s; white-space:nowrap; }
   .theme-toggle:hover { border-color:#1caa98; color:#087e72; transform:translateY(-1px); }
