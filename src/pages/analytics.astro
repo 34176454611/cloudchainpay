@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const apiBase = import.meta.env.PUBLIC_API_BASE_URL ?? "";
+---
+<BaseLayout title="Payment Analytics | CloudChainPay" description="Public aggregate analytics for CloudChainPay payment infrastructure.">
+  <section class="analytics-hero">
+    <div class="eyebrow">CLOUDCHAINPAY / PUBLIC DATA</div>
+    <h1>Payment activity.<br /><span>Measured, not imagined.</span></h1>
+    <p>Public aggregate counters from the CloudChainPay API. No merchant names, payment identifiers, transaction hashes, or customer data are exposed.</p>
+    <div class="status-line"><i id="api-dot"></i><span id="api-status">Waiting for API configuration</span><span class="status-separator">·</span><span id="api-updated">No data received</span></div>
+  </section>
+  <section class="metrics-wrap">
+    <div class="metrics-grid">
+      <article class="metric-card"><span>VERIFIED MERCHANTS</span><strong id="metric-merchants">—</strong><small>Identity status = VERIFIED</small></article>
+      <article class="metric-card"><span>PAYMENT INTENTS</span><strong id="metric-intents">—</strong><small>Persisted payment requests</small></article>
+      <article class="metric-card"><span>VERIFICATION ATTEMPTS</span><strong id="metric-verifications">—</strong><small>Recorded verification attempts</small></article>
+      <article class="metric-card"><span>PAYMENT RECEIPTS</span><strong id="metric-receipts">—</strong><small>Issued receipt records</small></article>
+    </div>
+    <div class="data-note"><strong>Data integrity notice</strong><p>These figures are aggregate database counters returned by the CloudChainPay API. They are not network-wide transaction totals, proof of settlement, or a claim that every verification passed. Verification outcomes remain subject to the protocol's published trust and finality requirements.</p></div>
+  </section>
+  <section class="source-section">
+    <div><div class="eyebrow">SOURCE &amp; METHOD</div><h2>Transparent by default.</h2></div>
+    <div class="source-details"><p><strong>Source endpoint</strong><code id="source-endpoint">Not configured</code></p><p><strong>Refresh interval</strong><span>60 seconds</span></p><p><strong>Privacy model</strong><span>Aggregate counts only</span></p><p><strong>API schema</strong><span>Public stats v1</span></p></div>
+  </section>
+</BaseLayout>
+<script define:vars={{ apiBase }}>
+  const endpoint = document.querySelector("#source-endpoint");
+  const status = document.querySelector("#api-status");
+  const updated = document.querySelector("#api-updated");
+  const dot = document.querySelector("#api-dot");
+  const fields = {verified_merchants:"metric-merchants",payment_intents:"metric-intents",verification_attempts:"metric-verifications",receipts:"metric-receipts"};
+  const base = (apiBase || "").trim().replace(/\/+$/, "");
+  const url = base ? base + "/api/v1/public/stats" : "";
+  endpoint.textContent = url || "PUBLIC_API_BASE_URL is not configured";
+  const setState = (state,label) => { status.textContent=label; dot.className=state; };
+  async function loadMetrics(){
+    if(!url){setState("pending","Awaiting API configuration");return;}
+    try{
+      const response=await fetch(url,{headers:{Accept:"application/json"},signal:AbortSignal.timeout(9000),cache:"no-store"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const payload=await response.json();
+      if(payload.schema_version!=="1"||!payload.metrics||payload.privacy!=="aggregate_counts_only")throw new Error("Unsupported analytics schema");
+      for(const [key,id] of Object.entries(fields)){
+        const value=payload.metrics[key];
+        if(!Number.isSafeInteger(value)||value<0)throw new Error("Invalid metric: "+key);
+        document.getElementById(id).textContent=value.toLocaleString("en-US");
+      }
+      setState("online","API connected · live aggregate data");
+      updated.textContent="Updated "+new Date(payload.generated_at).toLocaleTimeString();
+    }catch(error){setState("offline","API unavailable · live data not loaded");updated.textContent="Last check "+new Date().toLocaleTimeString();}
+  }
+  loadMetrics();
+  window.setInterval(loadMetrics,60000);
+</script>
+<style>
+  .analytics-hero{padding:105px max(7vw,calc((100vw - 1160px)/2)) 65px;background:radial-gradient(ellipse at 75% 20%,rgba(59,154,139,.16),transparent 38%),#09121c;border-bottom:1px solid #223542}
+  .eyebrow{color:#69d9c6;font-size:10px;font-weight:700;letter-spacing:2px}
+  .analytics-hero h1{margin:18px 0;color:#eef5f7;font-size:clamp(40px,6vw,68px);line-height:1.06;letter-spacing:-2.7px}
+  .analytics-hero h1 span{color:#69d9c6}
+  .analytics-hero>p{max-width:620px;color:#94a8b5;font-size:14px;line-height:1.9}
+  .status-line{display:flex;align-items:center;gap:10px;margin-top:28px;color:#93a7b3;font-size:11px}
+  .status-line i{width:7px;height:7px;border-radius:50%;background:#83939d}
+  .status-line i.online{background:#69d9c6;box-shadow:0 0 10px #69d9c688}
+  .status-line i.offline{background:#d58e79}
+  .status-line i.pending{background:#c0a66b}
+  .status-separator{color:#4f6673}
+  .metrics-wrap{padding:58px max(7vw,calc((100vw - 1160px)/2)) 72px;background:#0b151f}
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .metric-card{padding:24px 21px;border:1px solid #263d49;border-radius:9px;background:linear-gradient(145deg,#12212c,#0c1822)}
+  .metric-card>span{display:block;color:#91a7b3;font-size:9px;font-weight:700;letter-spacing:1.2px}
+  .metric-card strong{display:block;margin:24px 0 5px;color:#eff6f8;font-size:clamp(30px,4vw,43px);font-weight:500;letter-spacing:-1.6px}
+  .metric-card small{color:#8196a3;font-size:10px}
+  .data-note{margin-top:20px;padding:19px 21px;border-left:2px solid #62cdbb;background:#101e28}
+  .data-note strong{color:#dce9ec;font-size:12px}
+  .data-note p{margin:7px 0 0;color:#91a6b2;font-size:11px;line-height:1.8}
+  .source-section{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;padding:70px max(7vw,calc((100vw - 1160px)/2));border-top:1px solid #20323e;background:#08111a}
+  .source-section h2{margin:12px 0;color:#edf4f6;font-size:32px;letter-spacing:-1px}
+  .source-details p{display:grid;grid-template-columns:150px 1fr;gap:18px;margin:0;padding:13px 0;border-bottom:1px solid #22343f;color:#9aadb8;font-size:11px}
+  .source-details strong{color:#dce8eb;font-weight:600}
+  .source-details code{overflow-wrap:anywhere;color:#6ed8c6}
+  @media(max-width:760px){.analytics-hero{padding:75px 6% 48px}.metrics-wrap{padding:42px 6% 55px}.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric-card{padding:17px 14px}.metric-card strong{margin-top:18px;font-size:30px}.source-section{grid-template-columns:1fr;gap:18px;padding:50px 6%}.source-details p{grid-template-columns:115px 1fr}.status-line{flex-wrap:wrap}}
+</style>
