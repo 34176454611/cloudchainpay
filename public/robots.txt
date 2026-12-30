@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://cloudchainpay.com/sitemap.xml
+Sitemap: https://cloudchainpay.com/sitemap-index.xml
