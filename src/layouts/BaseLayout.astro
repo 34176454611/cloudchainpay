@@ -15,19 +15,31 @@ const isZh = lang === "zh";
 const home = isZh ? "/zh/" : "/";
 const nav = isZh
   ? [
-      { label: "生态产品", href: "/zh/#ecosystem" },
       { label: "支付协议", href: "/zh/protocol/" },
       { label: "技术架构", href: "/zh/how-it-works/" },
       { label: "安全原则", href: "/zh/security/" },
       { label: "路线图", href: "/zh/roadmap/" },
     ]
   : [
-      { label: "Ecosystem", href: "/#ecosystem" },
       { label: "Protocol", href: "/protocol/" },
       { label: "Architecture", href: "/how-it-works/" },
       { label: "Security", href: "/security/" },
       { label: "Roadmap", href: "/roadmap/" },
     ];
+const ecosystem = [
+  { n: "01", name: isZh ? "P2P 支付" : "P2P Payments", desc: isZh ? "个人间点对点支付" : "Peer-to-peer payments", href: isZh ? "/zh/roadmap/#p2p-payments" : "/roadmap/#p2p-payments", state: isZh ? "规划中" : "Planned" },
+  { n: "02", name: isZh ? "商户支付" : "Merchant Payments", desc: isZh ? "商户收款、订单与 API" : "Checkout, orders and APIs", href: "https://github.com/34176454611/cloudchainpay-merchant", state: isZh ? "代码仓库" : "Repository" },
+  { n: "03", name: "Payment Protocol", desc: isZh ? "开放支付标准与数据格式" : "Open payment standard", href: "https://github.com/34176454611/cloudchainpay-protocol", state: isZh ? "代码仓库" : "Repository" },
+  { n: "04", name: isZh ? "钱包适配器" : "Wallet Adapter", desc: isZh ? "钱包连接、二维码与深度链接" : "Wallet and client compatibility", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "规划中" : "Planned" },
+  { n: "05", name: isZh ? "验证引擎" : "Verification Engine", desc: isZh ? "独立核验链上支付事实" : "Verify on-chain payment facts", href: "https://github.com/34176454611/cloudchainpay-api", state: "API" },
+  { n: "06", name: "Payment Proof", desc: isZh ? "可移植、可独立复核的支付凭证" : "Portable, independently verifiable proof", href: isZh ? "/zh/protocol/" : "/protocol/", state: isZh ? "协议方向" : "Protocol" },
+  { n: "07", name: isZh ? "验证者网络" : "Verifier Network", desc: isZh ? "独立运行的第三方验证者" : "Independently operated verifiers", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "研究中" : "Research" },
+  { n: "08", name: isZh ? "中继网络" : "Relay Network", desc: isZh ? "开放的支付请求发现与传播" : "Open request discovery and relay", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "研究中" : "Research" },
+  { n: "09", name: isZh ? "身份系统" : "Identity", desc: isZh ? "商户、验证者与密钥身份" : "Merchant and operator identities", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "规划中" : "Planned" },
+  { n: "10", name: isZh ? "开发者平台" : "Developer Platform", desc: isZh ? "SDK、文档与集成工具" : "SDKs, docs and integration tools", href: "https://github.com/34176454611", state: "GitHub" },
+  { n: "11", name: isZh ? "支付浏览器" : "Payment Explorer", desc: isZh ? "查询支付请求、交易与凭证" : "Explore requests, transactions and proofs", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "规划中" : "Planned" },
+  { n: "12", name: isZh ? "基础设施" : "Infrastructure", desc: isZh ? "可自托管的 API 与链适配服务" : "Self-hostable APIs and chain adapters", href: "https://github.com/34176454611/cloudchainpay-api", state: "API" },
+];
 const languageHref = isZh ? "/" : "/zh/";
 ---
 
@@ -137,6 +149,27 @@ const languageHref = isZh ? "/" : "/zh/";
   .brand-mark span:nth-child(2) { height: 16px; }
   .brand-mark span:nth-child(3) { height: 12px; opacity: .8; }
   .main-nav { display: flex; align-items: center; gap: clamp(14px, 2.1vw, 29px); }
+  .ecosystem-nav { position: relative; }
+  .ecosystem-nav summary { list-style: none; cursor: pointer; color: #9aaabd; font-size: 12px; font-weight: 650; white-space: nowrap; transition: color .2s; }
+  .ecosystem-nav summary::-webkit-details-marker { display: none; }
+  .ecosystem-nav summary:hover, .ecosystem-nav[open] summary { color: #70e3d0; }
+  .chevron { display: inline-block; margin-left: 4px; color: #70e3d0; transition: transform .2s; }
+  .ecosystem-nav[open] .chevron { transform: rotate(180deg); }
+  .ecosystem-menu { position: absolute; top: 38px; left: -190px; display: grid; grid-template-columns: 245px minmax(480px, 650px); width: min(900px, 88vw); padding: 18px; gap: 18px; border: 1px solid #29404b; border-radius: 13px; background: rgba(8,17,27,.98); box-shadow: 0 24px 70px rgba(0,0,0,.48); backdrop-filter: blur(22px); }
+  .ecosystem-nav:hover .ecosystem-menu, .ecosystem-nav:focus-within .ecosystem-menu, .ecosystem-nav[open] .ecosystem-menu { display: grid; }
+  .menu-intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 20px; border: 1px solid rgba(96,224,205,.18); border-radius: 9px; background: radial-gradient(circle at 20% 10%, rgba(55,160,145,.18), transparent 65%), #0d1b27; }
+  .menu-kicker { color: #67dfcd; font-size: 8px; letter-spacing: 1.5px; }
+  .menu-intro strong { margin-top: 16px; font-size: 19px; line-height: 1.35; }
+  .menu-intro p { color: #91a3b6; font-size: 10px; line-height: 1.8; }
+  .menu-intro > a { margin-top: 12px; color: #70e3d0; font-size: 10px; font-weight: 700; }
+  .menu-products { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; }
+  .menu-product { display: flex; align-items: center; min-width: 0; gap: 10px; padding: 10px 8px; border: 1px solid transparent; border-radius: 7px; transition: background .2s,border-color .2s; }
+  .menu-product:hover { border-color: #315b5d; background: rgba(49,105,101,.15); }
+  .menu-number { align-self: flex-start; padding-top: 2px; color: #62d9c8; font-size: 9px; }
+  .menu-product-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+  .menu-product-copy strong { color: #e0eaf4; font-size: 10px; }
+  .menu-product-copy small { overflow: hidden; color: #8193a7; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+  .menu-state { color: #71899b; font-size: 7px; white-space: nowrap; }
   .main-nav a, .header-actions a { color: #9aaabd; font-size: 12px; font-weight: 600; transition: color .2s ease; white-space: nowrap; }
   .main-nav a:hover, .header-actions a:hover { color: #70e3d0; }
   .header-actions { display: flex; align-items: center; gap: 17px; }
@@ -152,12 +185,16 @@ const languageHref = isZh ? "/" : "/zh/";
   .footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 19px; border-top: 1px solid #1b2836; color: #66778c; font-size: 10px; }
   @media (max-width: 900px) {
     .site-header { flex-wrap: wrap; padding: 14px 5%; gap: 13px; }
-    .main-nav { order: 3; width: 100%; overflow-x: auto; padding: 4px 0 7px; }
+    .main-nav { order: 3; width: 100%; overflow: visible; padding: 4px 0 7px; }
+    .ecosystem-menu { position: fixed; top: 115px; left: 5%; width: 90%; grid-template-columns: 1fr; max-height: 72vh; overflow-y: auto; }
+    .menu-intro { display: none; }
     .header-actions { margin-left: auto; }
     .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 520px) {
     .footer-top { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+    .menu-products { grid-template-columns: 1fr; }
+    .ecosystem-menu { top: 150px; }
     .footer-brand { grid-column: 1 / -1; }
     .footer-bottom { flex-direction: column; }
   }
