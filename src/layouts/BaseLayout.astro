@@ -44,7 +44,7 @@ const ecosystem = [
   { n: "11", name: isZh ? "支付浏览器" : "Payment Explorer", desc: isZh ? "查询支付请求、交易与凭证" : "Explore requests, transactions and proofs", href: isZh ? "/zh/roadmap/" : "/roadmap/", state: isZh ? "规划中" : "Planned" },
   { n: "12", name: isZh ? "基础设施" : "Infrastructure", desc: isZh ? "可自托管的 API 与链适配服务" : "Self-hostable APIs and chain adapters", href: "https://github.com/34176454611/cloudchainpay-api", state: "API" },
 ];
-const languageHref = isZh ? "/" : "/zh/";
+const languageHref = isZh ? (Astro.url.pathname.startsWith("/zh/") ? Astro.url.pathname.slice(3) : "/") : `/zh${Astro.url.pathname === "/" ? "/" : Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -364,7 +364,7 @@ const languageHref = isZh ? "/" : "/zh/";
   :global(html[data-theme="dark"] .site-footer) { background:#080e17 !important; border-color:#1b2836 !important; }
   @media (max-width:900px) { .theme-toggle { min-height:32px; padding:0 9px; } }
   @media (max-width:520px) { .theme-label { display:none; } }
-  @media (prefers-reduced-motion:reduce) { .theme-toggle { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { :global(html) { scroll-behavior:auto; } :global(*), :global(*::before), :global(*::after) { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
 
 
   /* Light theme for editorial, protocol, security, roadmap, research and analytics pages. */
