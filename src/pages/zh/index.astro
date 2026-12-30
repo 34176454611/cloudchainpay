@@ -2,17 +2,17 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const products = [
-  { n: "01", name: "P2P Payments", zh: "个人支付", desc: "无需注册即可创建支付请求，通过链接或二维码分享，由付款人使用兼容钱包完成链上转账。", status: "规划中 · 待代码审计", level: "P → D", href: "#ecosystem", type: "支付产品" },
+  { n: "01", name: "P2P Payments", zh: "个人支付", desc: "无需注册即可创建支付请求，通过链接或二维码分享，由付款人使用兼容钱包完成链上转账。", status: "规划中 · 待代码审计", level: "P → D", href: "/roadmap/", type: "支付产品" },
   { n: "02", name: "Merchant Payments", zh: "商户支付", desc: "通过 API 创建订单，用户直接向商户控制的钱包付款，并将链上证据与商户订单关联。", status: "已有独立仓库 · 功能待审计", level: "P → P/D", href: "https://github.com/34176454611/cloudchainpay-merchant", type: "支付产品" },
   { n: "03", name: "Payment Protocol", zh: "开放支付协议", desc: "定义 Payment Intent、支付请求 URI、签名、支付状态和可移植凭证的公开规范。", status: "已有独立仓库 · 规范待审查", level: "目标 D", href: "https://github.com/34176454611/cloudchainpay-protocol", type: "开放标准" },
-  { n: "04", name: "Wallet Adapter", zh: "钱包兼容层", desc: "兼容现有钱包连接、扫码、移动端跳转及复制地址等方式。钱包连接本身不作为付款成功依据。", status: "规划中", level: "P → D", href: "#ecosystem", type: "接入层" },
+  { n: "04", name: "Wallet Adapter", zh: "钱包兼容层", desc: "兼容现有钱包连接、扫码、移动端跳转及复制地址等方式。钱包连接本身不作为付款成功依据。", status: "规划中", level: "P → D", href: "/roadmap/", type: "接入层" },
   { n: "05", name: "Verification Engine", zh: "支付验证引擎", desc: "核对链、执行状态、收款地址、代币合约、实际金额、确认数、重复交易及链重组。", status: "已有 API 基础仓库 · 验证能力待审计", level: "P → D", href: "https://github.com/34176454611/cloudchainpay-api", type: "验证层" },
-  { n: "06", name: "Payment Proof", zh: "可移植支付凭证", desc: "形成可导出、可导入、可检查完整性并支持第三方独立复核的支付证据包。", status: "规划中", level: "目标 D", href: "#ecosystem", type: "证据层" },
-  { n: "07", name: "Verifier Network", zh: "独立验证器网络", desc: "未来允许不同运营方运行独立验证器，支持结果签名、交叉验证和争议处理。", status: "研究阶段 · 后续阶段", level: "P → D", href: "#roadmap", type: "去中心化基础设施" },
-  { n: "08", name: "Relay Network", zh: "支付请求中继网络", desc: "传播经过签名的支付请求并支持节点发现。中继不托管资金，也不裁决支付事实。", status: "研究阶段 · 后续阶段", level: "P → D", href: "#roadmap", type: "去中心化基础设施" },
-  { n: "09", name: "Identity", zh: "身份与密钥体系", desc: "为商户、验证器和中继运营者建立可移植身份及签名密钥生命周期管理。", status: "规划中", level: "目标 D", href: "#ecosystem", type: "身份层" },
+  { n: "06", name: "Payment Proof", zh: "可移植支付凭证", desc: "形成可导出、可导入、可检查完整性并支持第三方独立复核的支付证据包。", status: "规划中", level: "目标 D", href: "/roadmap/", type: "证据层" },
+  { n: "07", name: "Verifier Network", zh: "独立验证器网络", desc: "未来允许不同运营方运行独立验证器，支持结果签名、交叉验证和争议处理。", status: "研究阶段 · 后续阶段", level: "P → D", href: "/roadmap/", type: "去中心化基础设施" },
+  { n: "08", name: "Relay Network", zh: "支付请求中继网络", desc: "传播经过签名的支付请求并支持节点发现。中继不托管资金，也不裁决支付事实。", status: "研究阶段 · 后续阶段", level: "P → D", href: "/roadmap/", type: "去中心化基础设施" },
+  { n: "09", name: "Identity", zh: "身份与密钥体系", desc: "为商户、验证器和中继运营者建立可移植身份及签名密钥生命周期管理。", status: "规划中", level: "目标 D", href: "/roadmap/", type: "身份层" },
   { n: "10", name: "Developer Platform", zh: "开发者平台", desc: "提供 API 文档、SDK、集成示例、Webhook 测试和开发者自助接入资源。", status: "规划中", level: "P", href: "https://github.com/34176454611", type: "开发者工具" },
-  { n: "11", name: "Explorer", zh: "支付查询浏览器", desc: "查询支付请求、交易和凭证，同时确保独立验证不依赖 Explorer 本身。", status: "规划中", level: "P → D", href: "#ecosystem", type: "证据查询" },
+  { n: "11", name: "Explorer", zh: "支付查询浏览器", desc: "查询支付请求、交易和凭证，同时确保独立验证不依赖 Explorer 本身。", status: "规划中", level: "P → D", href: "/roadmap/", type: "证据查询" },
   { n: "12", name: "Infrastructure", zh: "基础设施", desc: "API、数据库、事件监听、RPC 适配器、任务队列、监控和可自托管部署工具。", status: "已有 API 仓库 · 基础设施待审计", level: "P", href: "https://github.com/34176454611/cloudchainpay-api", type: "核心基础设施" },
 ];
 ---
