@@ -108,11 +108,20 @@ const products = [
       <p>Applications can evolve independently while sharing open payment semantics and verifiable evidence formats.</p>
     </div>
     <div class="architecture-map">
-      <div class="arch-layer arch-app"><small>APPLICATIONS</small><div><span>P2P</span><span>Merchant Checkout</span><span>Third-party Apps</span></div></div>
+      <details class="arch-detail">
+        <summary><div class="arch-layer arch-app"><small>APPLICATIONS · CLICK TO EXPAND</small><div><span>P2P</span><span>Merchant Checkout</span><span>Third-party Apps</span></div></div></summary>
+        <p>Independent frontends create payment experiences. They can be replaced without changing the payment protocol or taking custody of funds.</p>
+      </details>
       <div class="arch-connector"><i></i><small>OPEN INTERFACES</small><i></i></div>
-      <div class="arch-layer arch-core"><small>PAYMENT & EVIDENCE LAYER</small><div><span>Payment Intent</span><span>Verification Engine</span><span>Payment Proof</span></div></div>
+      <details class="arch-detail">
+        <summary><div class="arch-layer arch-core"><small>PAYMENT & EVIDENCE LAYER · CLICK TO EXPAND</small><div><span>Payment Intent</span><span>Verification Engine</span><span>Payment Proof</span></div></div></summary>
+        <p>Open data structures bind payment obligations to transaction evidence. Verification checks public chain facts; portable proofs are designed to be independently re-checked.</p>
+      </details>
       <div class="arch-connector"><i></i><small>CHAIN ADAPTERS / VERIFIERS</small><i></i></div>
-      <div class="arch-layer arch-chain"><small>PUBLIC NETWORKS</small><div><span>EVM Networks</span><span>TRON</span><span>Additional Chains</span></div></div>
+      <details class="arch-detail">
+        <summary><div class="arch-layer arch-chain"><small>PUBLIC NETWORKS · CLICK TO EXPAND</small><div><span>EVM Networks</span><span>TRON</span><span>Additional Chains</span></div></div></summary>
+        <p>Network adapters interpret chain-specific transaction formats and finality rules. The diagram is conceptual; it does not claim that every network or verifier is currently deployed.</p>
+      </details>
     </div>
     <p class="architecture-note">Conceptual target architecture. Supported networks, deployed verifiers, and production capabilities will be published only after implementation and validation.</p>
   </section>
@@ -232,6 +241,12 @@ const products = [
   .ecosystem-note, .architecture-note { margin: 20px 0 0; color: #718398; font-size: 10px; line-height: 1.8; }
   .architecture-section { background: #090f18; }
   .architecture-map { max-width: 820px; margin: 42px auto 0; padding: 28px; border: 1px solid #263747; border-radius: 12px; background: #0b1520; }
+  .arch-detail { margin: 0; }
+  .arch-detail > summary { list-style: none; cursor: pointer; }
+  .arch-detail > summary::-webkit-details-marker { display: none; }
+  .arch-detail > summary:focus-visible { outline: 2px solid #67dfcd; outline-offset: 4px; border-radius: 8px; }
+  .arch-detail[open] > summary .arch-layer { border-color: #67dfcd; box-shadow: 0 0 28px rgba(103,223,205,.09); }
+  .arch-detail > p { margin: 12px 5px 0; padding: 14px 17px; border-left: 2px solid #67dfcd; background: rgba(22,48,58,.55); color: #9fb1c2; font-size: 11px; line-height: 1.8; }
   .arch-layer { padding: 22px; border: 1px solid #31515c; border-radius: 8px; text-align: center; }
   .arch-layer > small { display: block; margin-bottom: 16px; color: #6ddfce; font-size: 9px; letter-spacing: 1.6px; }
   .arch-layer > div { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
