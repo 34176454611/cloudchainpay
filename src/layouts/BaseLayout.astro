@@ -262,7 +262,7 @@ const languageHref = isZh ? "/" : "/zh/";
   }
 
   /* Global theme system: light is the default; dark preserves the original night palette. */
-  .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:0 11px; border:1px solid #d5dee8; border-radius:8px; color:#344256; background:#fff; font:600 11px/1 inherit; cursor:pointer; transition:background .2s,border-color .2s,color .2s,transform .2s; white-space:nowrap; }
+  .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:34px; padding:0 11px; border:1px solid #d5dee8; border-radius:8px; color:#344256; background:#fff; font:inherit; font-size:11px; font-weight:600; cursor:pointer; transition:background .2s,border-color .2s,color .2s,transform .2s; white-space:nowrap; }
   .theme-toggle:hover { border-color:#1caa98; color:#087e72; transform:translateY(-1px); }
   .theme-icon { font-size:15px; line-height:1; }
   .theme-label { font-size:11px; }
@@ -443,5 +443,42 @@ const languageHref = isZh ? "/" : "/zh/";
   :global(html[data-theme="light"] .analytics-hero .status-line) { color:#4d687b !important; }
   :global(html[data-theme="light"] .warning),
   :global(html[data-theme="light"] .security-callout) { color:#74512b !important; background:#fff8eb !important; border-color:#f0dfbd !important; }
+
+
+  :global(html[data-theme="light"] .visual-core) { background:radial-gradient(circle,#e3f7f3,#d8e9ee 72%) !important; border-color:#78cfc1 !important; box-shadow:0 0 55px rgba(33,160,145,.13),inset 0 0 25px rgba(33,160,145,.1) !important; }
+  :global(html[data-theme="light"] .visual-core strong) { color:#1b4350 !important; }
+  :global(html[data-theme="light"] .visual-core small) { color:#527b83 !important; }
+  :global(html[data-theme="light"] .visual-node) { background:rgba(255,255,255,.96) !important; border-color:#cbdfe4 !important; box-shadow:0 12px 30px rgba(31,65,83,.1) !important; }
+  :global(html[data-theme="light"] .visual-node b) { color:#1b3549 !important; }
+  :global(html[data-theme="light"] .visual-node small) { color:#647a8b !important; }
+  :global(html[data-theme="light"] .network-card.is-online) { border-color:#b8e2d8 !important; }
+  :global(html[data-theme="light"] .network-card.is-offline) { border-color:#ead5c8 !important; }
+  :global(html[data-theme="light"] .architecture-section .architecture-map),
+  :global(html[data-theme="light"] .architecture-map) { background:#fff !important; }
+  :global(html[data-theme="light"] .architecture-layer),
+  :global(html[data-theme="light"] .arch-layer) { background:#f7fbfc !important; }
+  :global(html[data-theme="light"] .step-body),
+  :global(html[data-theme="light"] .binding-properties),
+  :global(html[data-theme="light"] .binding-list),
+  :global(html[data-theme="light"] .verification-flow),
+  :global(html[data-theme="light"] .verification-layout),
+  :global(html[data-theme="light"] .intent-layout),
+  :global(html[data-theme="light"] .receipt-layout),
+  :global(html[data-theme="light"] .rpc-diagram),
+  :global(html[data-theme="light"] .rpc-source),
+  :global(html[data-theme="light"] .rpc-result),
+  :global(html[data-theme="light"] .rpc-provider) { color:#2b4054 !important; background:#fff !important; border-color:#dce5ec !important; }
+  :global(html[data-theme="light"] .step-details),
+  :global(html[data-theme="light"] .binding-subtitle),
+  :global(html[data-theme="light"] .evidence-type),
+  :global(html[data-theme="light"] .evidence-result),
+  :global(html[data-theme="light"] .receipt-field),
+  :global(html[data-theme="light"] .feature-list),
+  :global(html[data-theme="light"] .threat-detail),
+  :global(html[data-theme="light"] .boundary-list),
+  :global(html[data-theme="light"] .boundary-item) { color:#5f7387 !important; }
+  :global(html[data-theme="light"] .problem-card),
+  :global(html[data-theme="light"] .binding-card),
+  :global(html[data-theme="light"] .security-card) { background:#fff !important; border-color:#dce5ec !important; }
 
 </style>
