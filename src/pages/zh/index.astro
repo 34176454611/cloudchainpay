@@ -112,9 +112,9 @@ const products = [
     <div class="network-inner">
       <div class="network-heading"><div><div class="section-kicker">公开链上数据 / 实时 RPC</div><h2>公链网络状态。<br /><span>直接读取链上数据。</span></h2></div><p>直接向公开网络端点查询最新区块高度。此监控只反映端点连通性，不代表 CloudChainPay 的支付交易量，也不代表验证器共识状态。</p></div>
       <div class="network-grid">
-        <article class="network-card" data-network="ethereum"><div class="network-card-top"><span class="network-dot"></span><span>ETHEREUM 主网</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>Chain ID 1</span><span data-updated>等待 RPC 响应</span></div></article>
-        <article class="network-card" data-network="bnb"><div class="network-card-top"><span class="network-dot"></span><span>BNB SMART CHAIN</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>Chain ID 56</span><span data-updated>等待 RPC 响应</span></div></article>
-        <article class="network-card" data-network="tron"><div class="network-card-top"><span class="network-dot"></span><span>TRON 主网</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>TRON network</span><span data-updated>等待 API 响应</span></div></article>
+        <article class="network-card" data-network="ethereum"><div class="network-card-top"><span class="network-dot"></span><span>ETHEREUM 主网</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>Chain ID 1 · PublicNode RPC</span><a href="https://etherscan.io/blocks" target="_blank" rel="noreferrer">区块浏览器 ↗</a></div><div class="network-card-updated" data-updated>等待 RPC 响应</div></article>
+        <article class="network-card" data-network="bnb"><div class="network-card-top"><span class="network-dot"></span><span>BNB SMART CHAIN</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>Chain ID 56 · PublicNode RPC</span><a href="https://bscscan.com/blocks" target="_blank" rel="noreferrer">区块浏览器 ↗</a></div><div class="network-card-updated" data-updated>等待 RPC 响应</div></article>
+        <article class="network-card" data-network="tron"><div class="network-card-top"><span class="network-dot"></span><span>TRON 主网</span><small data-state>连接中</small></div><strong data-height>—</strong><span class="network-unit">最新区块高度</span><div class="network-card-foot"><span>TRON 主网 · TronGrid API</span><a href="https://tronscan.org/#/block" target="_blank" rel="noreferrer">区块浏览器 ↗</a></div><div class="network-card-updated" data-updated>等待 API 响应</div></article>
       </div>
       <div class="network-footer"><span><i></i> 直接查询公开端点 · 每 45 秒刷新</span><span id="network-refresh">正在初始化实时检测…</span></div>
     </div>
@@ -413,6 +413,9 @@ const products = [
   .network-unit { color: #8499a7; font-size: 10px; }
   .network-card-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 22px; padding-top: 13px; border-top: 1px solid #243541; color: #7f94a1; font-size: 9px; }
   .network-card-foot span:last-child { text-align: right; }
+  .network-card-foot a { color: #70d7c5; font-size: 9px; text-decoration: none; white-space: nowrap; }
+  .network-card-foot a:hover { color: #d5f5ee; }
+  .network-card-updated { margin-top: 9px; color: #7f94a1; font-size: 9px; text-align: right; }
   .network-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; color: #718794; font-size: 9px; }
   .network-footer > span:first-child { display: flex; align-items: center; gap: 8px; }
   @media(max-width:760px) { .network-section { padding: 65px 6%; } .network-heading { grid-template-columns: 1fr; gap: 17px; } .network-grid { grid-template-columns: 1fr; } .network-card { padding: 18px; } .network-card > strong { margin-top: 18px; } .network-card-foot { margin-top: 15px; } .network-footer { flex-direction: column; } }
