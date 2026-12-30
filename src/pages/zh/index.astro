@@ -286,4 +286,21 @@ const products = [
     .arch-layer > div span { padding: 8px; font-size: 9px; }
     .closing { padding: 85px 7%; }
   }
+
+  /* Motion system: illustrative flow, not fabricated live network telemetry. */
+  .visual-orbit { animation: orbit-breathe 8s ease-in-out infinite; }
+  .orbit-two { animation: orbit-breathe 8s ease-in-out -4s infinite, orbit-spin 42s linear infinite; }
+  .visual-core { animation: core-glow 5s ease-in-out infinite; }
+  .visual-node { animation: node-float 6s ease-in-out infinite; }
+  .node-right { animation-delay: -1.5s; }
+  .node-bottom { animation-delay: -3s; }
+  .node-left { animation-delay: -4.5s; }
+  .visual-line { opacity: .7; animation: line-pulse 3.8s ease-in-out infinite; }
+  .line-b { animation-delay: -1.9s; }
+  @keyframes orbit-breathe { 0%,100% { opacity: .45; } 50% { opacity: 1; } }
+  @keyframes orbit-spin { to { transform: rotate(360deg); } }
+  @keyframes core-glow { 0%,100% { box-shadow: 0 0 42px rgba(68,209,190,.1), inset 0 0 24px rgba(77,203,190,.08); } 50% { box-shadow: 0 0 78px rgba(68,209,190,.22), inset 0 0 34px rgba(77,203,190,.16); } }
+  @keyframes node-float { 0%,100% { filter: brightness(.92); } 50% { filter: brightness(1.18); } }
+  @keyframes line-pulse { 0%,100% { opacity: .22; } 50% { opacity: .9; } }
+  @media (prefers-reduced-motion: reduce) { .visual-orbit, .visual-core, .visual-node, .visual-line { animation: none !important; } }
 </style>
