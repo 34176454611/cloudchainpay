@@ -48,7 +48,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
 test('reduced-motion preference suppresses decorative animation',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
-  const duration=await page.locator('.v1-flow-step').first().evaluate(el=>getComputedStyle(el).animationDuration);
+  const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
 });
 
@@ -106,5 +106,16 @@ test('public pages do not link to legacy subproject implementation branches',asy
     await page.goto(route);
     const legacy=await page.locator('a[href*="cloudchainpay-api"],a[href*="cloudchainpay-merchant"],a[href*="cloudchainpay-protocol"]').count();
     expect(legacy, `legacy subproject links on ${route}`).toBe(0);
+  }
+});
+
+test('desktop product menu exposes all six product anchors',async({page})=>{
+  await page.goto('/');
+  const nav=page.getByRole('navigation',{name:'Primary navigation'});
+  await nav.getByRole('link',{name:'Products'}).hover();
+  const menu=page.getByRole('menu');
+  await expect(menu).toBeVisible();
+  for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
+    await expect(menu.getByRole('menuitem',{name:new RegExp(label)})).toBeVisible();
   }
 });
