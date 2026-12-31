@@ -18,7 +18,7 @@ export default async function Home(){
   stages:['Payment Intent','On-chain Evidence','Verification','Portable Receipt'],
   ecosystem:'产品体系',ecosystemTitle:'六个产品边界，一个开放支付验证栈。',
   ecosystemDesc:'战略核心是协议与独立验证；支付基础设施、商户体验和开发者工具负责把能力带入真实业务。',
-  products:[['Protocol','开放协议','定义 Intent、Evidence、Verification、Receipt 的数据结构与规则。','战略核心',BookOpen],['Independent Verifier','独立验证器','让第三方能够复核收据、签名、哈希和可用的链上证据。','战略核心',ShieldCheck],['Payment Infrastructure','支付基础设施','提供 API、链观察、验证编排、收据服务与通知。','运营服务',Network],['Merchant & Checkout','商户与收银台','提供商户接入、Portal、Hosted Checkout 与钱包交互。','商业产品',Wallet],['Developer Ecosystem','开发者生态','提供 REST API 契约、SDK、Webhook、示例与兼容性工具。','开放生态',Code2],['Official Website','官方网站','提供项目定位、公开文档、产品入口、安全边界与路线图。','信息入口',Globe2]],
+  products:[['开放协议','定义 Intent、Evidence、Verification、Receipt 的数据结构与规则。','战略核心',BookOpen],['独立验证器','让第三方能够复核收据、签名、哈希和可用的链上证据。','战略核心',ShieldCheck],['支付基础设施','提供 API、链观察、验证编排、收据服务与通知。','运营服务',Network],['商户与收银台','提供商户接入、Portal、Hosted Checkout 与钱包交互。','商业产品',Wallet],['开发者生态','提供 REST API 契约、SDK、Webhook、示例与兼容性工具。','开放生态',Code2],['官方网站','提供项目定位、公开文档、产品入口、安全边界与路线图。','信息入口',Globe2]],
   status:'架构说明',statusText:'产品目录描述目标产品边界，不代表所有组件已经发布。相关子项目仓库正在按新架构重新规划；本网站主仓库是当前官网的唯一代码入口。',
   build:'为开放支付验证而构建',buildDesc:'从主仓库公开文档开始，了解产品架构、去中心化边界和开发路线图。',
   docs:'查看架构文档',github:'GitHub 主仓库',footer:'面向 Web3 支付验证的开放基础设施。'
