@@ -1,12 +1,12 @@
 import {getLocale} from 'next-intl/server';
-import {ArrowRight,ArrowUpRight,BookOpen,CheckCircle2,Code2,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,Code2,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {PaymentPlayground} from '@/components/payment-playground';
 import {PaymentEvidenceNetwork} from '@/components/payment-evidence-network';
 import {Link} from '@/i18n/navigation';
 import {Button} from '@/components/ui/button';
 import {Badge} from '@/components/ui/badge';
-import {Card,CardContent,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
 
 export default async function Home(){
  const zh=(await getLocale())==='zh-CN';
