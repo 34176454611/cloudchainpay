@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Synchronize lockfile before dependency installation
+        run: npm install --package-lock-only --ignore-scripts
       - name: Install existing dependencies
         run: npm ci
       - name: Install official shadcn styling runtime
