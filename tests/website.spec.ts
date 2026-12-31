@@ -35,7 +35,7 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 
 test('homepage payment pipeline pins its visual and follows all five scroll stages',async({page})=>{
   await page.goto('/');
-  const pipeline=page.getByRole('region',{name:'END-TO-END PAYMENT PIPELINE'});
+  const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
   await expect(pipeline).toBeVisible();
   await expect(pipeline.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Evidence Collection'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
@@ -45,7 +45,7 @@ test('homepage payment pipeline pins its visual and follows all five scroll stag
   await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
   await page.goto('/zh-CN/');
-  const pipelineZh=page.getByRole('region',{name:'端到端支付流程'});
+  const pipelineZh=page.getByRole('region',{name:'从支付意图到可独立验证的收据'});
   await expect(pipelineZh.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','证据采集'],['verify','独立验证'],['receipt','可移植收据']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
