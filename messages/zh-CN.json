@@ -65,7 +65,9 @@
     "statusAvailable": "开发中",
     "statusPlanned": "规划中",
     "noteTitle": "以非托管为设计原则",
-    "note": "CloudChainPay 的设计目标是协调支付证据，而不是托管用户资产。实际验证范围取决于已支持的网络和已发布的验证器实现。"
+    "note": "CloudChainPay 的设计目标是协调支付证据，而不是托管用户资产。实际验证范围取决于已支持的网络和已发布的验证器实现。",
+    "metaTitle": "产品 | CloudChainPay",
+    "metaDescription": "了解 CloudChainPay API、商户门户与规划中的 P2P 支付组件。"
   },
   "protocolPage": {
     "eyebrow": "开放协议",
@@ -80,7 +82,10 @@
     "registryTitle": "Registry 的边界",
     "registryDesc": "Registry 用于锚定声明与标识符。它不是通用链上预言机，不托管资金，也不能取代外部链验证。",
     "statusTitle": "协议进度",
-    "statusDesc": "协议仓库包含早期规范与验证器开发工作。网络覆盖和生产级独立验证仍在演进，本页面不会将其描述为已经全面部署。"
+    "statusDesc": "协议仓库包含早期规范与验证器开发工作。网络覆盖和生产级独立验证仍在演进，本页面不会将其描述为已经全面部署。",
+    "metaTitle": "开放协议 | CloudChainPay",
+    "metaDescription": "了解 CloudChainPay 如何分离支付执行、链上证据与可移植收据。",
+    "repository": "协议仓库"
   },
   "developersPage": {
     "eyebrow": "开发者",
@@ -97,6 +102,8 @@
     "step2": "商户激活后创建 API 密钥。",
     "step3": "创建支付意图，并展示受支持的网络与资产信息。",
     "step4": "验证支付证据，并在支持的条件下生成可移植收据。",
-    "caution": "MVP 仍在开发中。集成前请以仓库中的当前接口行为和网络支持情况为准，不要假设所有验证功能都已达到生产可用状态。"
+    "caution": "MVP 仍在开发中。集成前请以仓库中的当前接口行为和网络支持情况为准，不要假设所有验证功能都已达到生产可用状态。",
+    "metaTitle": "开发者 | CloudChainPay",
+    "metaDescription": "浏览 CloudChainPay API、协议规范与商户集成代码仓库。"
   }
 }
