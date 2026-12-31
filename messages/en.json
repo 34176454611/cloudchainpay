@@ -18,7 +18,7 @@
     "title": "Payments move value.\nProof makes it verifiable.",
     "description": "A Web3-native payment verification layer for structured payment intents, portable receipts, and merchant-controlled identity.",
     "primary": "Explore the platform",
-    "secondary": "Read the documentation",
+    "secondary": "Explore the repository",
     "note": "Non-custodial by design · Multi-chain by architecture",
     "flowTitle": "Payment evidence flow",
     "flowSubtitle": "Public network · Independent verification",
