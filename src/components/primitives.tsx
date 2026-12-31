@@ -19,7 +19,7 @@ export function CardContent({className="",...props}:React.HTMLAttributes<HTMLDiv
 export function CardTitle({className="",...props}:React.HTMLAttributes<HTMLHeadingElement>){return <h3 className={join("text-lg font-semibold leading-none tracking-tight",className)} {...props}/>}
 export function CardDescription({className="",...props}:React.HTMLAttributes<HTMLParagraphElement>){return <p className={join("text-sm text-[var(--muted)]",className)} {...props}/>}
 export function Alert({className="",...props}:React.HTMLAttributes<HTMLDivElement>){return <div role="note" className={join("relative rounded-xl border border-[var(--line)] bg-[var(--accent-surface)] p-4",className)} {...props}/>}
-export function AlertTitle({className="",...props}:React.HTMLAttributes<HTMLHeadingElement>){return <h4 className={join("mb-1 font-semibold leading-none",className)} {...props}/>}
+export function AlertTitle({className="",...props}:React.HTMLAttributes<HTMLDivElement>){return <div className={join("mb-1 font-semibold leading-none",className)} {...props}/>}
 export function AlertDescription({className="",...props}:React.HTMLAttributes<HTMLDivElement>){return <div className={join("text-sm leading-6 text-[var(--muted)]",className)} {...props}/>}
 export function Input({className="",...props}:React.InputHTMLAttributes<HTMLInputElement>){return <input className={join("flex h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 py-2 text-sm outline-none placeholder:text-[var(--muted)] focus-visible:ring-2 focus-visible:ring-blue-500",className)} {...props}/>}
 export function Label({className="",...props}:React.LabelHTMLAttributes<HTMLLabelElement>){return <label className={join("text-sm font-medium",className)} {...props}/>}
