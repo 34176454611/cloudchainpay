@@ -1,7 +1,10 @@
+import type {Metadata} from 'next';
 import {getTranslations} from 'next-intl/server';
 import {ArrowUpRight,Blocks,Layers3,Users} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
+
+export async function generateMetadata():Promise<Metadata>{const t=await getTranslations('productsPage');return {title:t('metaTitle'),description:t('metaDescription')};}
 
 export default async function ProductsPage(){
  const t=await getTranslations('productsPage');
