@@ -30,6 +30,10 @@ jobs:
             sleep 3
           done
           test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website)" = "healthy"
+      - name: Install Chromium for browser acceptance tests
+        run: npx playwright install --with-deps chromium
+      - name: Browser, responsive, theme and accessibility tests
+        run: npm run test:e2e
       - name: Smoke test all public routes in both locales
         run: |
           set -eu
