@@ -1,6 +1,6 @@
 "use client";
 
-import React,{createContext,useContext,useState} from "react";
+import React from "react";
 import {clsx,type ClassValue} from "clsx";
 import {twMerge} from "tailwind-merge";
 
@@ -28,10 +28,3 @@ export function Accordion({className="",children,type,collapsible,...props}:Reac
 export function AccordionItem({className="",children,value,...props}:React.DetailsHTMLAttributes<HTMLDetailsElement>&{value?:string}){return <details data-value={value} className={join("group py-1",className)} {...props}>{children}</details>}
 export function AccordionTrigger({className="",children,...props}:React.HTMLAttributes<HTMLElement>){return <summary className={join("flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-medium marker:hidden [&::-webkit-details-marker]:hidden",className)} {...props}>{children}<span aria-hidden="true" className="text-[var(--muted)] transition-transform group-open:rotate-45">+</span></summary>}
 export function AccordionContent({className="",...props}:React.HTMLAttributes<HTMLDivElement>){return <div className={join("pb-4 text-sm leading-7 text-[var(--muted)]",className)} {...props}/>}
-type SelectCtx={value:string;setValue:(v:string)=>void;open:boolean;setOpen:(v:boolean)=>void};
-const SelectContext=createContext<SelectCtx|null>(null);
-export function Select({value="",onValueChange=()=>{},children}: {value?:string;onValueChange?:(v:string)=>void;children:React.ReactNode}){const [open,setOpen]=useState(false);return <SelectContext.Provider value={{value,setValue:onValueChange,open,setOpen}}><div className="relative">{children}</div></SelectContext.Provider>}
-export function SelectTrigger({className="",children,...props}:React.ButtonHTMLAttributes<HTMLButtonElement>){const c=useContext(SelectContext);return <button type="button" aria-haspopup="listbox" aria-expanded={!!c?.open} onClick={()=>c?.setOpen(!c.open)} className={join("flex h-10 w-full items-center justify-between rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 text-sm",className)} {...props}>{children}</button>}
-export function SelectValue({placeholder}: {placeholder?:string}){const c=useContext(SelectContext);return <span>{c?.value||placeholder||"Select"}</span>}
-export function SelectContent({className="",children}:React.HTMLAttributes<HTMLDivElement>){const c=useContext(SelectContext);if(!c?.open)return null;return <div role="listbox" className={join("absolute z-50 mt-2 max-h-64 w-full overflow-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] p-1 shadow-xl",className)}>{children}</div>}
-export function SelectItem({value,children,className=""}:{value:string;children:React.ReactNode;className?:string}){const c=useContext(SelectContext);return <button type="button" role="option" aria-selected={c?.value===value} onClick={()=>{c?.setValue(value);c?.setOpen(false)}} className={join("block w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-[var(--accent-surface)]",className)}>{children}</button>}
