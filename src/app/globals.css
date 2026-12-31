@@ -29,3 +29,6 @@ html{scroll-padding-top:88px}body{font-feature-settings:"ss01" on}:focus-visible
 
 /* Explicit contrast tokens: avoid hard-coded light/dark card utility interactions. */
 .text-emerald-600{color:#047857}.dark .text-emerald-400{color:#34d399}
+
+/* Ensure verified-state text remains readable on dark surfaces. */
+.dark .text-emerald-600{color:#6ee7b7}
