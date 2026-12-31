@@ -50,5 +50,52 @@
     "product": "产品",
     "resources": "资源",
     "copyright": "© 2026 CloudChainPay。开放基础设施，验证始于设计。"
+  },
+  "productsPage": {
+    "eyebrow": "产品",
+    "title": "从商户接入到支付证据的基础设施。",
+    "intro": "为商户与开发者提供模块化产品体系。每个组件职责明确，开放协议负责定义可移植的验证规则。",
+    "apiTitle": "CloudChainPay API",
+    "apiDesc": "面向商户的 API，覆盖商户入驻、支付意图、支付状态与收据流程。目前仍处于 MVP 开发阶段，尚不宣称已具备生产级可用性。",
+    "portalTitle": "商户门户",
+    "portalDesc": "独立的商户操作界面，用于管理身份、API 密钥、支付意图与收据。门户是操作界面，不托管商户资金。",
+    "p2pTitle": "P2P 支付",
+    "p2pDesc": "规划中的点对点支付体验，旨在帮助生态启动，同时尽可能保留用户之间直接结算的属性。该功能仍属于路线图，并未正式上线。",
+    "statusAvailable": "开发中",
+    "statusPlanned": "规划中",
+    "noteTitle": "以非托管为设计原则",
+    "note": "CloudChainPay 的设计目标是协调支付证据，而不是托管用户资产。实际验证范围取决于已支持的网络和已发布的验证器实现。"
+  },
+  "protocolPage": {
+    "eyebrow": "开放协议",
+    "title": "验证能力不应依赖平台长期存在。",
+    "intro": "CloudChainPay 将支付执行与支付证据分离。协议定义可移植的数据结构与规则，使收据能够超越单一托管服务而被独立检查。",
+    "intentTitle": "支付意图",
+    "intentDesc": "结构化支付请求，描述预期资产、网络、金额、商户与有效期。",
+    "evidenceTitle": "链上证据",
+    "evidenceDesc": "兼容的验证器实现会针对对应公链检查交易证据。Registry 记录的是声明与引用，本身并不能证明外部链上的转账已经发生。",
+    "receiptTitle": "可移植收据",
+    "receiptDesc": "可导出、保存并独立验证的结构化记录，前提是相关证据与验证器可用。",
+    "registryTitle": "Registry 的边界",
+    "registryDesc": "Registry 用于锚定声明与标识符。它不是通用链上预言机，不托管资金，也不能取代外部链验证。",
+    "statusTitle": "协议进度",
+    "statusDesc": "协议仓库包含早期规范与验证器开发工作。网络覆盖和生产级独立验证仍在演进，本页面不会将其描述为已经全面部署。"
+  },
+  "developersPage": {
+    "eyebrow": "开发者",
+    "title": "基于开放支付原语构建应用。",
+    "intro": "探索 API、协议规范与实现仓库。集成时应明确网络支持范围、验证假设与运行依赖。",
+    "apiTitle": "API 仓库",
+    "apiDesc": "查看 FastAPI MVP、接口契约与当前集成工作。",
+    "protocolTitle": "协议规范",
+    "protocolDesc": "查看支付意图与收据 Schema、Registry 设计决策及验证规则。",
+    "portalTitle": "商户门户",
+    "portalDesc": "了解独立商户前端及其与 API 的集成边界。",
+    "quickstartTitle": "集成流程",
+    "step1": "注册商户并完成域名身份挑战。",
+    "step2": "商户激活后创建 API 密钥。",
+    "step3": "创建支付意图，并展示受支持的网络与资产信息。",
+    "step4": "验证支付证据，并在支持的条件下生成可移植收据。",
+    "caution": "MVP 仍在开发中。集成前请以仓库中的当前接口行为和网络支持情况为准，不要假设所有验证功能都已达到生产可用状态。"
   }
 }
