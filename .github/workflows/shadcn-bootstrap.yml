@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install existing dependencies
         run: npm ci
+      - name: Install official shadcn styling runtime
+        run: npm install --save-dev shadcn@latest tw-animate-css@latest
       - name: Keep the existing Radix primitive base
         run: npx shadcn@latest migrate radix
       - name: Add official shadcn/ui components
