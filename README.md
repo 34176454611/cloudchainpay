@@ -40,3 +40,16 @@ This site is an ecosystem entry point. It must distinguish implemented repositor
 
 - [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, runtime, CI quality gates and content boundaries.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
+
+## Unified project specification
+
+The canonical cross-repository requirements and AI execution instructions are maintained in [docs/MASTER_PROJECT_SPEC.md](docs/MASTER_PROJECT_SPEC.md). This document is the source of truth for product boundaries, architecture, security requirements, repository responsibilities, delivery phases, and acceptance criteria.
+
+### Ecosystem repositories
+
+- [Website and ecosystem entry point](https://github.com/34176454611/cloudchainpay)
+- [Core API](https://github.com/34176454611/cloudchainpay-api) — merchant-facing REST API and payment orchestration.
+- [Protocol](https://github.com/34176454611/cloudchainpay-protocol) — open specifications, schemas, cryptographic rules, Registry design, and independent-verification requirements.
+- [Merchant Portal](https://github.com/34176454611/cloudchainpay-merchant) — merchant operations interface backed by the Core API.
+
+Each repository owns its implementation. Shared behavior must remain compatible with the canonical master specification and published API/schema contracts. Do not infer that a planned feature is implemented or released merely because it appears in the specification.
