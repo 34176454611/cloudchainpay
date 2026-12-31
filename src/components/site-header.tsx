@@ -1,1 +1,60 @@
-'use client'; import {Globe2,Menu,Moon,Sun} from 'lucide-react'; import {useLocale,useTranslations} from 'next-intl'; import {useTheme} from 'next-themes'; import {usePathname,useRouter} from '@/i18n/navigation'; import {useState} from 'react'; import {Link} from '@/i18n/navigation'; export function SiteHeader(){const t=useTranslations('nav');const locale=useLocale();const {theme,setTheme}=useTheme();const router=useRouter();const pathname=usePathname();const [open,setOpen]=useState(false);function switchLocale(){router.replace(pathname,{locale:locale==='en'?'zh-CN':'en'});}return <header className="sticky top-0 z-50 border-b backdrop-blur-xl" style={{background:'color-mix(in srgb,var(--bg) 88%,transparent)',borderColor:'var(--line)'}}><div className="container flex h-[76px] items-center justify-between gap-5"><Link href="/" className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span><span className="text-[17px] font-semibold tracking-tight">CloudChainPay</span></Link><nav className="hidden items-center gap-8 text-sm md:flex"><a href="#platform" className="muted hover:text-[var(--fg)]">{t('platform')}</a><a href="#ecosystem" className="muted hover:text-[var(--fg)]">{t('ecosystem')}</a><a href="#developers" className="muted hover:text-[var(--fg)]">{t('developers')}</a></nav><div className="flex items-center gap-2"><button onClick={switchLocale} aria-label="Switch language" className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm" style={{borderColor:'var(--line)'}}><Globe2 size={16}/>{locale==='en'?'简体中文':'English'}</button><button onClick={()=>setTheme(theme==='dark'?'light':'dark')} aria-label="Toggle theme" className="grid h-10 w-10 place-items-center rounded-lg border" style={{borderColor:'var(--line)'}}>{theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}</button><button onClick={()=>setOpen(!open)} aria-label="Toggle menu" className="grid h-10 w-10 place-items-center rounded-lg border md:hidden" style={{borderColor:'var(--line)'}}><Menu size={18}/></button></div></div>{open&&<nav className="container flex flex-col gap-4 pb-5 text-sm md:hidden"><a href="#platform" onClick={()=>setOpen(false)}>{t('platform')}</a><a href="#ecosystem" onClick={()=>setOpen(false)}>{t('ecosystem')}</a><a href="#developers" onClick={()=>setOpen(false)}>{t('developers')}</a></nav>}</header>;}
+'use client';
+
+import {Globe2,Menu,Moon,Sun,X} from 'lucide-react';
+import {useLocale,useTranslations} from 'next-intl';
+import {useTheme} from 'next-themes';
+import {usePathname,useRouter,Link} from '@/i18n/navigation';
+import {useState} from 'react';
+
+export function SiteHeader(){
+  const t=useTranslations('nav');
+  const locale=useLocale();
+  const {theme,setTheme}=useTheme();
+  const router=useRouter();
+  const pathname=usePathname();
+  const [open,setOpen]=useState(false);
+
+  function switchLocale(){
+    setOpen(false);
+    router.replace(pathname,{locale:locale==='en'?'zh-CN':'en'});
+  }
+
+  function toggleTheme(){
+    setTheme(theme==='dark'?'light':'dark');
+  }
+
+  const navigation=(
+    <>
+      <a href="#platform" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</a>
+      <a href="#ecosystem" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</a>
+      <a href="#developers" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</a>
+    </>
+  );
+
+  return (
+    <header className="sticky top-0 z-50 border-b backdrop-blur-xl" style={{background:'color-mix(in srgb,var(--bg) 88%,transparent)',borderColor:'var(--line)'}}>
+      <a href="#main-content" className="sr-only z-[60] rounded-md bg-blue-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
+        Skip to main content
+      </a>
+      <div className="container flex h-[76px] items-center justify-between gap-5">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="CloudChainPay home">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
+          <span className="text-[17px] font-semibold tracking-tight">CloudChainPay</span>
+        </Link>
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 text-sm md:flex">{navigation}</nav>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
+            <Globe2 size={16}/><span>{locale==='en'?'简体中文':'English'}</span>
+          </button>
+          <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
+            {theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}
+          </button>
+          <button type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden" style={{borderColor:'var(--line)'}}>
+            {open?<X size={18}/>:<Menu size={18}/>}
+          </button>
+        </div>
+      </div>
+      {open&&<nav id="mobile-navigation" aria-label="Mobile navigation" className="container flex flex-col gap-4 border-t py-5 text-sm md:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>}
+    </header>
+  );
+}
