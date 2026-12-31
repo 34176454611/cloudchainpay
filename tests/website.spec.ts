@@ -66,7 +66,7 @@ test('internal navigation targets only implemented public routes',async({page})=
       await page.goto(localePath);
       const invalid=await page.locator('a[href^="/"]').evaluateAll(anchors=>anchors.map(anchor=>{
         const path=new URL(anchor.getAttribute('href')||'/',window.location.href).pathname;
-        return path.replace(/^\\/zh-CN(?=\\/|$)/,'')||'/';
+        return path.replace(/^\/zh-CN(?=\/|$)/,'')||'/';
       }).filter(path=>!['/','/products','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml'].includes(path)));
       expect(invalid, `unexpected internal links on ${localePath}`).toEqual([]);
     }
