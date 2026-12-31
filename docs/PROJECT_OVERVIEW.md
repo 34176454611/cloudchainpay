@@ -7,14 +7,7 @@
 
 This repository contains the public CloudChainPay website. It is the ecosystem entry point for explaining the project, its products and subprojects, protocol concepts, developer resources, security posture and roadmap.
 
-It is a presentation and documentation layer, not the payment engine. Related implementation repositories remain separate:
-
-- `cloudchainpay`: public website (this repository).
-- `cloudchainpay-api`: merchant and payment API.
-- `cloudchainpay-protocol`: protocol specifications, schemas and verification-related contracts.
-- `cloudchainpay-merchant`: merchant-facing portal.
-
-The website may describe and link to these projects, but a page or roadmap item is not evidence that the corresponding capability is deployed or operational.
+It is a presentation and documentation layer, not the payment engine. The main repository is the canonical source for the public website and the current product architecture. Historical API, Protocol and Merchant repositories are legacy implementation references only; they are not the technical baseline for future rebuilds. The website must not present their old branches as current product entry points.
 
 ## 2. V1.0 information architecture
 
@@ -23,14 +16,14 @@ The public site provides English and Simplified Chinese versions of these sectio
 | Section | Responsibility |
 |---|---|
 | Home | Project positioning, value proposition and ecosystem entry point |
-| Products | Catalogue of 12 ecosystem products / subprojects |
+| Products | Catalogue of six product boundaries |
 | Protocol | Protocol concepts, architecture and implementation boundaries |
 | Developers | Technical entry points and developer resources |
 | About | Project background, goals and principles |
 | Security | Security posture, verification boundaries and responsible claims |
 | Roadmap | Planned development direction and status |
 
-The ecosystem catalogue distinguishes implementation status and decentralization posture. D/P/C labels are explanatory classifications, not security certifications or guarantees.
+The product catalogue distinguishes strategic core, operated services and public developer entry points. Decentralization descriptions explain trust boundaries; they are not security certifications or guarantees.
 
 ## 3. Design system and user experience
 
@@ -40,7 +33,7 @@ The ecosystem catalogue distinguishes implementation status and decentralization
 - Light theme is the default; a site-wide dark theme is also available.
 - Theme preference persists between visits.
 - Motion supports hierarchy and interaction while respecting reduced-motion preferences.
-- Navigation, visible keyboard focus, semantic page landmarks and mobile navigation are included in the acceptance scope.
+- Navigation includes a keyboard-accessible product mega menu, visible focus, semantic page landmarks and mobile navigation.
 - Localized metadata and a bilingual sitemap support search discovery.
 
 ## 4. Technology stack
@@ -50,7 +43,7 @@ The V1.0 implementation uses:
 - Next.js 15 App Router
 - React 19 and TypeScript 5
 - Tailwind CSS v4
-- shadcn/ui-style primitives and Radix UI Slot
+- shadcn/ui primitives (Button, Card, Badge) and Radix UI Slot
 - next-intl for locale routing and translation
 - next-themes for theme persistence
 - Lucide React for icons
