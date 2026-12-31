@@ -13,7 +13,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install
-      - name: Production dependency audit
+      - name: Dependency audit
         run: npm audit --audit-level=high
       - name: ESLint
         run: npm run lint
@@ -43,6 +43,8 @@ jobs:
             curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001/zh-CN${route}" -o /tmp/website-zh.html
             grep -qi 'CloudChainPay' /tmp/website-zh.html
           done
+          curl --silent --show-error --fail --location http://127.0.0.1:3001/sitemap.xml -o /tmp/website-sitemap.xml
+          grep -q 'zh-CN' /tmp/website-sitemap.xml
       - name: Stop Docker Compose stack
         if: always()
         run: docker compose down --remove-orphans
