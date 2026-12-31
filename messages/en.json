@@ -19,7 +19,13 @@
     "description": "A Web3-native payment verification layer for structured payment intents, portable receipts, and merchant-controlled identity.",
     "primary": "Explore the platform",
     "secondary": "Read the documentation",
-    "note": "Non-custodial by design · Multi-chain by architecture"
+    "note": "Non-custodial by design · Multi-chain by architecture",
+    "flowTitle": "Payment evidence flow",
+    "flowSubtitle": "Public network · Independent verification",
+    "flowStatus": "VERIFIABLE FLOW",
+    "flowIntent": "Structured request · Network aware",
+    "flowEvidence": "Public network · Independent verification",
+    "flowReceipt": "Verifiable record · Exportable proof"
   },
   "principles": {
     "title": "Payment infrastructure built around proof",
@@ -41,7 +47,11 @@
     "protocol": "Open Protocol",
     "protocolDesc": "Public specifications and verification rules for interoperable payment evidence.",
     "developers": "Developer Resources",
-    "developersDesc": "Integration guides, API references, and SDK resources."
+    "developersDesc": "Integration guides, API references, and SDK resources.",
+    "apiTag": "PAYMENT INFRASTRUCTURE",
+    "merchantTag": "MERCHANT EXPERIENCE",
+    "protocolTag": "OPEN STANDARD",
+    "developersTag": "BUILD WITH US"
   },
   "cta": {
     "title": "Build payment flows with verifiable evidence.",
