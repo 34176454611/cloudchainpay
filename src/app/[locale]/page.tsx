@@ -1,5 +1,5 @@
 import {getLocale} from 'next-intl/server';
-import {ArrowRight,ArrowUpRight,Blocks,BookOpen,CheckCircle2,Code2,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet,Workflow} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,CheckCircle2,Code2,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {Button} from '@/components/ui/button';
