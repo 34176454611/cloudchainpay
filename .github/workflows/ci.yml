@@ -28,10 +28,10 @@ jobs:
       - name: Wait for container health
         run: |
           for attempt in $(seq 1 40); do
-            if [ "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website 2>/dev/null)" = "healthy" ]; then break; fi
+            if [ "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website-preview 2>/dev/null)" = "healthy" ]; then break; fi
             sleep 3
           done
-          test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website)" = "healthy"
+          test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website-preview)" = "healthy"
       - name: Install Chromium for browser acceptance tests
         run: npx playwright install --with-deps chromium
       - name: Browser, responsive, theme and accessibility tests
@@ -40,7 +40,7 @@ jobs:
         run: |
           CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
           for locale in en zh; do
-            if [ "$locale" = "en" ]; then URL="http://127.0.0.1:3001/"; else URL="http://127.0.0.1:3001/zh-CN"; fi
+            if [ "$locale" = "en" ]; then URL="http://127.0.0.1:3002/"; else URL="http://127.0.0.1:3002/zh-CN"; fi
             for attempt in 1 2 3; do
               npx --yes lighthouse@12.8.2 "$URL" --chrome-path="$CHROME_PATH" --only-categories=performance,seo,best-practices --output=json --output-path="/tmp/lighthouse-$locale-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet
             done
@@ -66,12 +66,12 @@ jobs:
         run: |
           set -eu
           for route in / /products /docs /docs/payment-evidence-flow /protocol /developers /about /security /roadmap; do
-            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001${route}" -o /tmp/website-en.html
+            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3002${route}" -o /tmp/website-en.html
             grep -qi 'CloudChainPay' /tmp/website-en.html
-            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001/zh-CN${route}" -o /tmp/website-zh.html
+            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3002/zh-CN${route}" -o /tmp/website-zh.html
             grep -qi 'CloudChainPay' /tmp/website-zh.html
           done
-          curl --silent --show-error --fail --location http://127.0.0.1:3001/sitemap.xml -o /tmp/website-sitemap.xml
+          curl --silent --show-error --fail --location http://127.0.0.1:3002/sitemap.xml -o /tmp/website-sitemap.xml
           grep -q 'zh-CN' /tmp/website-sitemap.xml
       - name: Stop Docker Compose stack
         if: always()
