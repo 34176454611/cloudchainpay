@@ -1,9 +1,9 @@
 'use client';
 import {useState} from 'react';
 import {ArrowUpRight,BookOpen,Code2,Database,FileText,Search,ShieldCheck,Workflow} from 'lucide-react';
-import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
-import {Input} from '@/components/ui/input';
-import {Label} from '@/components/ui/label';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
+import {Input} from '@/components/primitives';
+import {Label} from '@/components/primitives';
 type Entry={id:string;category:string;title:string;description:string;href:string;status:string;icon:typeof BookOpen};
 export function DocsIndex({locale}:{locale:'en'|'zh-CN'}){
  const zh=locale==='zh-CN';
