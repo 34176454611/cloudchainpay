@@ -625,3 +625,15 @@ Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR �
 9. 审计完成后，按 Phase 1 优先级连续推进无需用户操作的工作。
 
 **最终目标：交付开放、非托管、可验证、可扩展、可商业化，并且不依赖 CloudChainPay 官方平台持续在线才能验证历史支付凭证的 Web3 支付基础设施。**
+
+## Website information architecture and documentation
+
+The public website's primary navigation is **Products → Docs → Developers → Protocol & Ecosystem → Security → Roadmap**. About is a supporting introduction route and does not displace the six primary entries.
+
+- **Docs** is the knowledge and technical specification center: product concepts, architecture, protocol, evidence, verification, security, operations and contribution guidance.
+- **Developers** is the integration/tooling center: API Reference, OpenAPI, SDKs, Quickstart, Webhooks, CLI, Sandbox and independent verifier resources. Each resource must carry a truthful implementation status.
+- The current API MVP is Python/FastAPI. Java 21+ / Spring Boot is the target production backend direction. Do not describe the target stack as already implemented.
+- An illustrative purchase flow documents Payment Intent → On-chain Transfer → Evidence Binding → Deterministic Verification → Portable Receipt → Independent Verification.
+- Registry is an optional claim-anchoring facility. It is not an external-chain oracle and must not be a mandatory dependency for Receipt creation or third-party verification by default.
+- Receipt signatures establish issuer attribution and content integrity under the relevant protocol rules; they do not independently establish the truth or finality of external-chain transactions.
+- Docs content must be bilingual, responsive, searchable within the published index, and sourced from versioned repository documents/contracts where possible. Do not claim full-text search or version switching until implemented.
