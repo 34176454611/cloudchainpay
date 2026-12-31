@@ -119,3 +119,34 @@ test('desktop product menu exposes all six product anchors',async({page})=>{
     await expect(menu.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   }
 });
+
+test('interactive payment playground handles edge-case evidence conservatively',async({page})=>{
+  await page.goto('/');
+  const scenario=page.locator('#scenario');
+  await expect(scenario).toBeVisible();
+  await scenario.selectOption('exact');
+  await expect(page.getByText('VERIFIED',{exact:true})).toBeVisible();
+  await scenario.selectOption('partial');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await scenario.selectOption('over');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await scenario.selectOption('duplicate');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await scenario.selectOption('split');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await scenario.selectOption('expired');
+  await expect(page.getByText('INVALID',{exact:true})).toBeVisible();
+  await scenario.selectOption('reorg');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await scenario.selectOption('binding');
+  await expect(page.getByText('INVALID',{exact:true})).toBeVisible();
+  await scenario.selectOption('conflict');
+  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+});
+
+test('playground is localized and discloses the non-production protocol boundary',async({page})=>{
+  await page.goto('/zh-CN/');
+  await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toBeVisible();
+  await expect(page.getByText('尚未冻结',{exact:true})).toBeVisible();
+  await expect(page.getByText(/不展示虚构的正式 JSON|当前主仓库已明确 Receipt/)).toBeVisible();
+});
