@@ -30,13 +30,15 @@ English is the default locale (/); Simplified Chinese uses /zh-CN/. Light mode i
 
 The GitHub Actions workflow runs `npm ci`, a zero-vulnerability dependency audit, zero-warning ESLint, strict TypeScript, the optional OpenNext compatibility build, Docker image build and health checks, Playwright browser acceptance for all public routes in both locales, persistent theme and mobile navigation checks, reduced-motion checks, axe WCAG checks in light and dark themes, two-sample averaged Lighthouse performance/SEO/best-practices budgets, localized HTTP smoke tests and bilingual sitemap verification. CI validates the Docker production runtime; it does not deploy production.
 
-The app includes Home, Products, Protocol, Developers, About, Security and Roadmap pages in English and Simplified Chinese. A generated bilingual sitemap is available at /sitemap.xml.
+The app includes Home, Products, Protocol, Developers, About, Security and Roadmap pages in English and Simplified Chinese. The product catalogue is organized into six target product boundaries; the desktop Products navigation exposes a mega menu for these areas. A generated bilingual sitemap is available at /sitemap.xml.
 
 ## Product and protocol claims
 
 This site is an ecosystem entry point. It must distinguish implemented repositories, development work, planned capabilities and research. Do not claim live payment verification, production readiness, or network coverage unless the relevant deployed API/protocol capability has been verified. Registry records claims and references; they do not independently prove external-chain transfers.
 
 ## Project documentation
+
+The website uses shadcn/ui primitives for shared interface elements. Custom brand visuals and Web3-specific diagrams remain purpose-built rather than constrained to a component library.
 
 - [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, runtime, CI quality gates and content boundaries.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
