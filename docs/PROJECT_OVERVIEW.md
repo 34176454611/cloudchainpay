@@ -74,7 +74,7 @@ The V1.0 implementation uses:
 - Next.js 15 App Router
 - React 19 and TypeScript 5
 - Tailwind CSS v4
-- Official shadcn/ui source components using the Radix primitive base and the new-york style; shared controls are maintained in `src/components/ui/`
+- CloudChainPay-owned React primitives and Tailwind CSS v4 design tokens; shared controls are maintained in `src/components/primitives.tsx`
 - next-intl for locale routing and translation
 - next-themes for theme persistence
 - Lucide React for icons
@@ -184,11 +184,9 @@ All website content must preserve these distinctions:
 
 ## 12. V1.0 UI system and payment-history requirements
 
-### Official shadcn/ui adoption
+### Native UI design system
 
-This website adopts the official shadcn/ui source-component model as its canonical shared UI system. The project uses the new-york style with the Radix primitive base. Common navigation, menus, sheets, tooltips, buttons, cards, badges, inputs, labels, selects, tabs, progress, alerts, accordions and notifications must use the corresponding components under `src/components/ui/`.
-
-A component may receive CloudChainPay-specific styling, but its keyboard behavior, focus management and accessibility contract must remain intact. Web3-specific diagrams, blockchain network topology and the animated evidence visualization may remain custom compositions. See [WEBSITE_UI_SYSTEM.md](WEBSITE_UI_SYSTEM.md) for the component inventory, usage map and maintenance rules.
+The website uses project-owned React components and Tailwind CSS v4 tokens. shadcn/ui, Radix UI, generated component sources and their runtime dependencies are not part of the website. Shared controls are implemented in `src/components/primitives.tsx`; navigation and notifications are implemented in project-owned components. Domain-specific payment evidence diagrams and the scroll-driven five-stage pipeline use custom React, SVG and CSS.
 
 ### Payment History Portability
 
