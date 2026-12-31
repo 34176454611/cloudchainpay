@@ -4,7 +4,7 @@ import {Globe2,Menu,Moon,Sun,X} from 'lucide-react';
 import {useLocale,useTranslations} from 'next-intl';
 import {useTheme} from 'next-themes';
 import {usePathname,useRouter,Link} from '@/i18n/navigation';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 
 export function SiteHeader(){
   const t=useTranslations('nav');
@@ -13,6 +13,8 @@ export function SiteHeader(){
   const router=useRouter();
   const pathname=usePathname();
   const [open,setOpen]=useState(false);
+
+  useEffect(()=>{if(!open)return;function onKeyDown(event:KeyboardEvent){if(event.key==='Escape')setOpen(false);}window.addEventListener('keydown',onKeyDown);return ()=>window.removeEventListener('keydown',onKeyDown);},[open]);
 
   function switchLocale(){
     setOpen(false);
