@@ -1,0 +1,58 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const routes=['/','/products','/protocol','/developers','/about','/security','/roadmap'];
+for(const route of routes){
+  test(`English route renders: ${route}`,async({page})=>{
+    await page.goto(route);
+    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page).toHaveTitle(/CloudChainPay/);
+  });
+  test(`Simplified Chinese route renders: ${route}`,async({page})=>{
+    await page.goto(`/zh-CN${route==='/'?'':route}`);
+    await expect(page.locator('main')).toBeVisible();
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page).toHaveTitle(/CloudChainPay/);
+  });
+}
+
+test('theme toggle switches between light and dark',async({page})=>{
+  await page.goto('/');
+  const toggle=page.getByRole('button',{name:'Toggle color theme'});
+  await toggle.click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await toggle.click();
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+});
+
+test('mobile navigation exposes all primary pages',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const menu=page.getByRole('button',{name:'Open navigation menu'});
+  await menu.click();
+  const nav=page.locator('#mobile-navigation');
+  await expect(nav).toBeVisible();
+  for(const label of ['Products','Protocol','Developers','About','Security','Roadmap']){
+    await expect(nav.getByRole('link',{name:label})).toBeVisible();
+  }
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+  expect(overflow).toBe(false);
+});
+
+test('reduced-motion preference suppresses decorative animation',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  const duration=await page.locator('.v1-network__core').evaluate(el=>getComputedStyle(el).animationDuration);
+  expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
+});
+
+test('public pages pass automated WCAG accessibility checks',async({page})=>{
+  for(const route of routes){
+    for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
+      await page.goto(localePath);
+      const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+      expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help})),`${localePath} accessibility violations`).toEqual([]);
+    }
+  }
+});
