@@ -35,7 +35,8 @@
     "verify": "Independent verification",
     "verifyDesc": "Verify payment evidence against supported public networks without trusting a hosted dashboard.",
     "receipt": "Portable receipts",
-    "receiptDesc": "Structured payment records designed to outlast any single service provider."
+    "receiptDesc": "Structured payment records designed to outlast any single service provider.",
+    "eyebrow": "CORE PRINCIPLES"
   },
   "ecosystem": {
     "eyebrow": "THE ECOSYSTEM",
