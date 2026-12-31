@@ -49,7 +49,7 @@ export function SiteHeader(){
         </Link>
         <nav aria-label={t('primaryNavigation')} className="hidden items-center gap-5 text-xs xl:flex">{navigation}</nav>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={switchLocale} aria-label={`${t('switchLanguage')} ${locale==='en'?'中文':'EN'}`} className="inline-flex h-10 items-center gap-2 rounded-lg border px-2 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
+          <button type="button" onClick={switchLocale} aria-label={`${t('switchLanguage')} ${locale==='en'?'简体中文':'English'}`} className="inline-flex h-10 items-center gap-2 rounded-lg border px-2 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             <Globe2 size={16}/><span className="sm:hidden">{locale==='en'?'中文':'EN'}</span><span className="hidden sm:inline">{locale==='en'?'简体中文':'English'}</span>
           </button>
           <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} aria-pressed={theme==='dark'} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
