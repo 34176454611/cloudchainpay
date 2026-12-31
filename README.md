@@ -43,3 +43,8 @@ The website uses shadcn/ui primitives for shared interface elements. Custom bran
 - [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, motion principles, runtime, CI quality gates and content boundaries.
 - [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.\n- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies and trust boundaries.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
+
+
+## Public navigation
+
+The primary website navigation is Products, Docs, Developers, Protocol & Ecosystem, Security and Roadmap. The About route remains available as a supporting introduction. Docs is the bilingual technical knowledge center; Developers is the integration resource catalogue.
