@@ -28,7 +28,7 @@ English is the default locale (/); Simplified Chinese uses /zh-CN/. Light mode i
 
 ## Quality gates
 
-The GitHub Actions workflow runs `npm ci`, a zero-vulnerability dependency audit, zero-warning ESLint, strict TypeScript, the optional OpenNext compatibility build, Docker image build and health checks, Playwright browser acceptance for all public routes in both locales, persistent theme and mobile navigation checks, reduced-motion checks, axe WCAG checks in light and dark themes, Lighthouse performance/SEO/best-practices budgets, localized HTTP smoke tests and bilingual sitemap verification. CI validates the Docker production runtime; it does not deploy production.
+The GitHub Actions workflow runs `npm ci`, a zero-vulnerability dependency audit, zero-warning ESLint, strict TypeScript, the optional OpenNext compatibility build, Docker image build and health checks, Playwright browser acceptance for all public routes in both locales, persistent theme and mobile navigation checks, reduced-motion checks, axe WCAG checks in light and dark themes, two-sample averaged Lighthouse performance/SEO/best-practices budgets, localized HTTP smoke tests and bilingual sitemap verification. CI validates the Docker production runtime; it does not deploy production.
 
 The app includes Home, Products, Protocol, Developers, About, Security and Roadmap pages in English and Simplified Chinese. A generated bilingual sitemap is available at /sitemap.xml.
 
