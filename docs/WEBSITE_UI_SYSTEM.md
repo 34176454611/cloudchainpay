@@ -24,10 +24,10 @@ Install or refresh the set with `npm run ui:sync`. Refresh the core primitives w
 | Global navigation | Navigation Menu, Dropdown Menu, Sheet, Button, Tooltip |
 | Homepage payment pipeline | Card, Badge, Button, Tabs, Progress, Sonner feedback for copied examples |
 | Payment history portability | Card, Badge, Alert |
-| Interactive verification playground | Label, Select, Badge |
+| Interactive verification playground | Card, Badge, Label, Select, Alert |
 | Documentation catalogue | Input, Label, Card |
-| Documentation trust-boundary FAQ | Accordion |
-| Global notifications | Sonner |
+| Documentation trust-boundary FAQ | Accordion, Card, Alert |
+| Protocol, security and roadmap pages | Card, Badge, Alert |\n| Global notifications | Sonner |
 
 Products and documentation cards also use the shared Card and Badge components. Status colors are expressed through variants and semantic utility classes; do not add one-off badge implementations.
 
