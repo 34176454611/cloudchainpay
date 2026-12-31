@@ -4,7 +4,7 @@ import {ArrowUpRight,CheckCircle2,FileCheck2,Network,ShieldCheck} from 'lucide-r
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 
-export async function generateMetadata():Promise<Metadata>{const t=await getTranslations('protocolPage');return {title:t('metaTitle'),description:t('metaDescription')};}
+export async function generateMetadata():Promise<Metadata>{const t=await getTranslations('protocolPage');const locale=(await import('next-intl/server')).getLocale;const currentLocale=await locale();const path=currentLocale==='en'?'/protocol':'/zh-CN/protocol';const title=t('metaTitle');const description=t('metaDescription');return {title,description,alternates:{canonical:path,languages:{en:'/protocol','zh-CN':'/zh-CN/protocol'}},openGraph:{title,description,url:path,locale:currentLocale==='zh-CN'?'zh_CN':'en_US',alternateLocale:currentLocale==='zh-CN'?['en_US']:['zh_CN']},twitter:{card:'summary_large_image',title,description}};}
 
 export default async function ProtocolPage(){
  const t=await getTranslations('protocolPage');
