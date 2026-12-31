@@ -38,3 +38,5 @@ html{scroll-padding-top:88px}body{font-feature-settings:"ss01" on}:focus-visible
 .dark .text-emerald-600{color:#6ee7b7!important}
 
 @media(prefers-reduced-motion:reduce){.pipeline-flow-line,.pipeline-active-ring{animation:none!important}}
+
+.pipeline-flow-line{animation:pipeline-flow 2.8s linear infinite}@keyframes pipeline-flow{to{stroke-dashoffset:-44}}.pipeline-active-ring{animation:pipeline-ring 2.4s ease-out infinite;transform-origin:center}@keyframes pipeline-ring{0%{opacity:.7;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}@media(prefers-reduced-motion:reduce){.pipeline-flow-line,.pipeline-active-ring{animation:none!important}}
