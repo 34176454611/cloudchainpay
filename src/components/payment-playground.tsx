@@ -29,6 +29,20 @@ export function PaymentPlayground({zh}:{zh:boolean}){
  const [id,setId]=useState("exact");
  const current=useMemo(()=>scenarios.find(s=>s.id===id)??scenarios[0],[id]);
  const outcome=classify(current);
+ const scenarioNames:Record<string,string>={exact:"精确付款",partial:"部分付款",over:"超额付款",duplicate:"重复交易认领",split:"多笔交易付款",expired:"过期后付款",confirming:"尚未达到最终性",reorg:"可能发生链重组",binding:"支付意图绑定不匹配",conflict:"证据来源不一致"};
+ const scenarioNotes:Record<string,string>={
+  exact:"一笔唯一且达到最终性的转账，金额与 Payment Intent 完全匹配。",
+  partial:"观察金额低于请求金额。不能生成成功收据；应保持待处理状态，并按商户策略处理后续付款。",
+  over:"金额超出 Intent。退款、记账或接受超额付款属于商户策略，演示不会自行推断。",
+  duplicate:"同一笔交易被重复认领。必须按链特定交易标识去重，不能重复累计。",
+  split:"两笔不同交易合计达到请求金额。只有正式协议配置明确允许聚合时，才可将其视为满足付款条件。",
+  expired:"交易发生在 Intent 有效期之后。替换 Intent 不得静默恢复旧 Intent。",
+  confirming:"交易已被观察到，但尚未达到配置的最终性阈值。需要等待更多证据。",
+  reorg:"观察到的区块可能已发生重组。必须重新查询规范链数据后再判断。",
+  binding:"证据与预期收款地址、资产、网络或 Intent 绑定不匹配。",
+  conflict:"独立数据源给出的结果存在冲突。冲突证据不能被判定为 VERIFIED。"
+ };
+ const checks=zh?["网络与资产","Intent 绑定","交易唯一性","有效期","最终性","证据一致性"]:["Network & asset","Intent binding","Unique transaction","Validity window","Finality","Evidence agreement"];
  const labels=zh?{title:"交互式支付验证实验室",intro:"切换证据情境，观察验证器如何处理付款金额、交易唯一性、有效期、最终性与 Intent 绑定。这里运行的是前端规则演示，不连接真实 RPC，也不是已冻结协议的合规验证器。",select:"选择测试情境",requested:"请求金额",observed:"观察金额",txs:"交易数量",status:"演示结论",why:"判断依据",steps:"验证管线",warning:"重要边界",warningText:"演示采用保守默认值：只有精确金额、单笔唯一交易、有效期内、最终性满足且绑定匹配时才显示 VERIFIED。部分付款、超额付款、多笔聚合、重复认领和数据冲突均不会自动判定成功。真实行为必须由正式协议版本与商户策略定义。",result:{VERIFIED:"满足演示条件",INVALID:"证据不匹配",INDETERMINATE:"需要更多证据"}}:{title:"Interactive payment verification lab",intro:"Switch evidence scenarios to see how amount, transaction uniqueness, expiry, finality and Intent binding affect the verifier. This is a client-side rule illustration: it does not query live RPCs and is not a conformance verifier for a frozen protocol.",select:"Choose a scenario",requested:"Requested amount",observed:"Observed amount",txs:"Transactions",status:"Illustrative result",why:"Reasoning",steps:"Verification pipeline",warning:"Protocol boundary",warningText:"The conservative demo only returns VERIFIED for an exact amount, one unique transaction, a valid time window, finality and matching binding. Partial, excess, aggregated, duplicate and conflicting evidence is not automatically accepted. Production behavior must be defined by a versioned protocol profile and merchant policy.",result:{VERIFIED:"Demo conditions satisfied",INVALID:"Evidence mismatch",INDETERMINATE:"More evidence required"}};
  const tone=outcome==="VERIFIED"?"text-emerald-600 dark:text-emerald-400":outcome==="INVALID"?"text-rose-600 dark:text-rose-400":"text-amber-700 dark:text-amber-300";
  const Icon=outcome==="VERIFIED"?CheckCircle2:outcome==="INVALID"?XCircle:AlertTriangle;
@@ -39,7 +53,7 @@ export function PaymentPlayground({zh}:{zh:boolean}){
    <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
     <label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</label>
     <select id="scenario" value={id} onChange={e=>setId(e.target.value)} className="mt-3 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-sm">
-     {scenarios.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
+     {scenarios.map(s=><option key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</option>)}
     </select>
     <div className="mt-7 grid grid-cols-2 gap-3">
      <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></div>
@@ -52,9 +66,9 @@ export function PaymentPlayground({zh}:{zh:boolean}){
    <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
     <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold tracking-[.16em] text-[var(--muted)]">{labels.status}</span><span className={"flex items-center gap-2 text-sm font-bold "+tone}><Icon size={18}/>{outcome}</span></div>
     <h3 className={"mt-4 text-2xl font-semibold "+tone}>{labels.result[outcome]}</h3>
-    <p className="muted mt-3 text-sm leading-7">{current.note}</p>
+    <p className="muted mt-3 text-sm leading-7">{zh?scenarioNotes[current.id]:current.note}</p>
     <div className="mt-7 border-t border-[var(--line)] pt-5"><h4 className="text-sm font-semibold">{labels.why}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
-     {[["Network & asset",current.binding],["Intent binding",current.binding],["Unique transaction",current.unique],["Validity window",current.beforeExpiry],["Finality",current.finalized&&!current.reorg],["Evidence agreement",!current.sourceConflict]].map(([name,ok])=><div key={name as string} className="flex items-center gap-2 text-sm"><span className={ok?"text-emerald-600":"text-amber-600"}>{ok?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/>}</span>{name as string}</div>)}
+     {[[checks[0],current.binding],[checks[1],current.binding],[checks[2],current.unique],[checks[3],current.beforeExpiry],[checks[4],current.finalized&&!current.reorg],[checks[5],!current.sourceConflict]].map(([name,ok])=><div key={name as string} className="flex items-center gap-2 text-sm"><span className={ok?"text-emerald-600":"text-amber-600"}>{ok?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/>}</span>{name as string}</div>)}
     </div></div>
    </div>
   </div>
