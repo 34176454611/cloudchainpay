@@ -26,8 +26,8 @@ jobs:
           test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website)" = "healthy"
       - name: Smoke test English and Simplified Chinese routes
         run: |
-          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:3001/en > /tmp/website-en.html
-          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:3001/zh-CN > /tmp/website-zh.html
+          curl --fail --location --retry 10 --retry-delay 2 http://127.0.0.1:3001/en > /tmp/website-en.html
+          curl --fail --location --retry 10 --retry-delay 2 http://127.0.0.1:3001/zh-CN > /tmp/website-zh.html
           grep -q 'CloudChainPay' /tmp/website-en.html
           grep -q 'CloudChainPay' /tmp/website-zh.html
       - name: Stop Docker Compose stack
