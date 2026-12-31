@@ -42,6 +42,9 @@
     "@playwright/test": "^1.57.0"
   },
   "overrides": {
-    "postcss": "8.5.23"
+    "postcss": "8.5.23",
+    "glob": "15.0.14",
+    "terser": "5.51.3",
+    "ws": "8.23.4"
   }
 }
