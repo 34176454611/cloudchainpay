@@ -2,6 +2,8 @@
 
 import {useMemo,useState} from "react";
 import {AlertTriangle,CheckCircle2,Database,FileCheck2,GitBranch,Network,ShieldCheck,XCircle} from "lucide-react";
+import {Label} from "@/components/ui/label";
+import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from "@/components/ui/select";
 
 type Outcome = "VERIFIED" | "INVALID" | "INDETERMINATE";
 type Scenario = {id:string;label:string;received:string;txs:number;unique:boolean;beforeExpiry:boolean;finalized:boolean;binding:boolean;reorg:boolean;sourceConflict:boolean;note:string};
@@ -51,10 +53,11 @@ export function PaymentPlayground({zh}:{zh:boolean}){
   <div className="max-w-3xl"><p className="v1-kicker">{zh?"可交互验证":"INTERACTIVE EXPLORATION"}</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{labels.title}</h2><p className="muted mt-5 leading-8">{labels.intro}</p></div>
   <div className="mt-10 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
    <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
-    <label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</label>
-    <select id="scenario" value={id} onChange={e=>setId(e.target.value)} className="mt-3 w-full rounded-xl border border-[var(--line)] bg-[var(--bg)] px-4 py-3 text-sm">
-     {scenarios.map(s=><option key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</option>)}
-    </select>
+    <Label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</Label>
+    <Select value={id} onValueChange={setId}>
+     <SelectTrigger id="scenario" className="mt-3 w-full"><SelectValue placeholder={labels.select}/></SelectTrigger>
+     <SelectContent>{scenarios.map(s=><SelectItem key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</SelectItem>)}</SelectContent>
+    </Select>
     <div className="mt-7 grid grid-cols-2 gap-3">
      <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></div>
      <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.observed}</span><strong className="mt-2 block text-2xl">{current.received}</strong></div>
