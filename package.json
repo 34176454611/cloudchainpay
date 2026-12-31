@@ -16,7 +16,8 @@
     "deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "ui:sync": "npx shadcn@latest add button card badge accordion alert alert-dialog avatar breadcrumb calendar checkbox command dialog dropdown-menu form input label menubar navigation-menu pagination popover progress radio-group scroll-area select separator sheet skeleton sonner switch table tabs textarea tooltip toggle toggle-group --yes --overwrite",
-    "ui:sync:core": "npx shadcn@latest add button card badge --yes --overwrite"
+    "ui:sync:core": "npx shadcn@latest add button card badge --yes --overwrite",
+    "ui:sync:styles": "npx shadcn@latest migrate radix"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.1.2",
