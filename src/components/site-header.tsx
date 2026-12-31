@@ -46,21 +46,21 @@ export function SiteHeader(){
    <nav aria-label={t("primaryNavigation")} className="hidden h-full items-center xl:flex">
     <NavigationMenu viewport={false}>
      <NavigationMenuList className="gap-1 text-xs">
-      <NavigationMenuItem><NavigationMenuTrigger className="h-9 bg-transparent px-3 text-xs hover:bg-accent">{t("platform")}</NavigationMenuTrigger><NavigationMenuContent className="left-1/2 -translate-x-1/2 rounded-2xl border border-border bg-popover shadow-2xl">{productMenu}</NavigationMenuContent></NavigationMenuItem>
+      <NavigationMenuItem><NavigationMenuTrigger className="h-9 bg-transparent px-3 text-xs hover:bg-accent motion-reduce:transition-none motion-reduce:transform-none">{t("platform")}</NavigationMenuTrigger><NavigationMenuContent className="left-1/2 -translate-x-1/2 rounded-2xl border border-border bg-popover shadow-2xl">{productMenu}</NavigationMenuContent></NavigationMenuItem>
       {links.map(item=><NavigationMenuItem key={item.href}><NavigationMenuLink asChild active={pathname===item.href||pathname.startsWith(item.href+"/")}><Link href={item.href} className="px-3 py-2 text-xs text-muted-foreground hover:text-foreground">{item.label}</Link></NavigationMenuLink></NavigationMenuItem>)}
      </NavigationMenuList>
     </NavigationMenu>
    </nav>
    <div className="flex shrink-0 items-center gap-1.5">
     <DropdownMenu>
-     <DropdownMenuTrigger asChild><Button type="button" variant="outline" size="sm" aria-label={t("switchLanguage")} className="gap-2 px-2.5"><Globe2 size={15}/><span className="hidden sm:inline">{zh?"English":"简体中文"}</span><span className="sm:hidden">{zh?"中文":"EN"}</span></Button></DropdownMenuTrigger>
+     <DropdownMenuTrigger asChild><Button type="button" variant="outline" size="sm" aria-label={t("switchLanguage")} className="gap-2 px-2.5 motion-reduce:transition-none"><Globe2 size={15}/><span className="hidden sm:inline">{zh?"English":"简体中文"}</span><span className="sm:hidden">{zh?"中文":"EN"}</span></Button></DropdownMenuTrigger>
      <DropdownMenuContent align="end">
       <DropdownMenuItem onSelect={()=>switchLocale("en")} aria-current={locale==="en"?"true":undefined}>English</DropdownMenuItem>
       <DropdownMenuItem onSelect={()=>switchLocale("zh-CN")} aria-current={zh?"true":undefined}>简体中文</DropdownMenuItem>
      </DropdownMenuContent>
     </DropdownMenu>
     <TooltipProvider>
-     <Tooltip><TooltipTrigger asChild><Button type="button" variant="outline" size="icon" aria-label={t("toggleTheme")} aria-pressed={theme==="dark"} onClick={()=>setTheme(theme==="dark"?"light":"dark")}><span className="sr-only">{t("toggleTheme")}</span>{theme==="dark"?<Sun size={16}/>:<Moon size={16}/>}</Button></TooltipTrigger><TooltipContent>{zh?(theme==="dark"?"切换到白天模式":"切换到黑夜模式"):(theme==="dark"?"Switch to light mode":"Switch to dark mode")}</TooltipContent></Tooltip>
+     <Tooltip><TooltipTrigger asChild><Button type="button" variant="outline" size="icon" aria-label={t("toggleTheme")} aria-pressed={theme==="dark"} className="motion-reduce:transition-none" onClick={()=>setTheme(theme==="dark"?"light":"dark")}><span className="sr-only">{t("toggleTheme")}</span>{theme==="dark"?<Sun size={16}/>:<Moon size={16}/>}</Button></TooltipTrigger><TooltipContent>{zh?(theme==="dark"?"切换到白天模式":"切换到黑夜模式"):(theme==="dark"?"Switch to light mode":"Switch to dark mode")}</TooltipContent></Tooltip>
     </TooltipProvider>
     <Sheet>
      <SheetTrigger asChild><Button type="button" variant="outline" size="icon" className="xl:hidden" aria-label={t("openMenu")} aria-controls="mobile-navigation"><Menu size={17}/></Button></SheetTrigger>
