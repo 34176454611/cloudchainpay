@@ -48,4 +48,6 @@ jobs:
             exit 0
           fi
           git commit -m "chore(shadcn): install official component set"
+          git fetch origin website/v1.0-shadcn-history-pipeline
+          git rebase origin/website/v1.0-shadcn-history-pipeline
           git push origin HEAD:website/v1.0-shadcn-history-pipeline
