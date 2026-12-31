@@ -4,11 +4,15 @@
     "developers": "开发者",
     "ecosystem": "生态系统",
     "docs": "文档",
-    "getStarted": "开始使用"
+    "getStarted": "开始使用",
+    "switchLanguage": "切换语言",
+    "toggleTheme": "切换明暗主题",
+    "openMenu": "打开导航菜单",
+    "closeMenu": "关闭导航菜单"
   },
   "hero": {
     "eyebrow": "开放式支付验证基础设施",
-    "title": "支付传递价值，\\n证明让它可验证。",
+    "title": "支付传递价值，\n证明让它可验证。",
     "description": "面向 Web3 构建的支付验证层，提供标准化支付意图、可移植收据与商户自主身份。",
     "primary": "探索平台",
     "secondary": "阅读开发文档",
