@@ -74,7 +74,7 @@ The V1.0 implementation uses:
 - Next.js 15 App Router
 - React 19 and TypeScript 5
 - Tailwind CSS v4
-- shadcn/ui primitives (Button, Card, Badge) and Radix UI Slot
+- Official shadcn/ui source components using the Radix primitive base and the new-york style; shared controls are maintained in `src/components/ui/`
 - next-intl for locale routing and translation
 - next-themes for theme persistence
 - Lucide React for icons
@@ -180,3 +180,20 @@ All website content must preserve these distinctions:
 | `.github/workflows/` | Automated CI and quality gates |
 | `src/` | Website routes, components, styles and localization |
 | `tests/` | Browser and accessibility acceptance tests |
+
+
+## 12. V1.0 UI system and payment-history requirements
+
+### Official shadcn/ui adoption
+
+This website adopts the official shadcn/ui source-component model as its canonical shared UI system. The project uses the new-york style with the Radix primitive base. Common navigation, menus, sheets, tooltips, buttons, cards, badges, inputs, labels, selects, tabs, progress, alerts, accordions and notifications must use the corresponding components under `src/components/ui/`.
+
+A component may receive CloudChainPay-specific styling, but its keyboard behavior, focus management and accessibility contract must remain intact. Web3-specific diagrams, blockchain network topology and the animated evidence visualization may remain custom compositions. See [WEBSITE_UI_SYSTEM.md](WEBSITE_UI_SYSTEM.md) for the component inventory, usage map and maintenance rules.
+
+### Payment History Portability
+
+Payment History Portability is a V1.0 core capability and a dedicated homepage section. The public website must explain export, import, backup/restore, offline Receipt integrity checks, independent chain lookup and self-hosted history. It must also state the boundary: public chain data can be queried independently, saved Receipts can be checked using retained public verification material, but private order/business metadata is recoverable only when the payer or merchant retained it.
+
+The website's five-stage interactive pipeline is an illustrative client-side explanation: Payment Intent → On-chain Transfer → Evidence Collection → Independent Verification → Portable Receipt. It must be labeled as a concept demonstration unless connected to an explicitly identified live data source. Receipt signature integrity and independent verification of chain facts must remain separate concepts.
+
+The V1.0 project acceptance includes a Platform Shutdown Test. The website documents the test and its limits; actual export/import, offline verifier and independent lookup implementations must be accepted in their owning API, Protocol and Developer Platform workstreams before being labeled released.
