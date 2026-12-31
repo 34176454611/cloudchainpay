@@ -122,7 +122,17 @@ All website content must preserve these distinctions:
 - Future website improvements must be documented as changes after the V1.0 baseline and must not silently redefine what V1.0 contains.
 - Keep website, API, protocol and merchant portal implementation repositories separate.
 
-## 9. Key repository files
+## 9. Ecosystem architecture references
+
+This website remains the existing V1.0 product and ecosystem entry point. The cross-project architecture and AI delivery order are governed by the main repository documents below; this does not replace or retroactively redefine the website V1.0 release baseline.
+
+- [Product architecture and decentralization principles](PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md)
+- [AI development roadmap](AI_DEVELOPMENT_ROADMAP.md)
+- [Master project specification](MASTER_PROJECT_SPEC.md)
+
+The website must reflect actual implementation status. It may evolve its product explanations and roadmap as the ecosystem develops, while preserving its current design system, bilingual experience, themes and independent deployment boundary.
+
+## 10. Key repository files
 
 | Path | Purpose |
 |---|---|
