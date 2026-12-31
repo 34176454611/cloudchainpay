@@ -27,7 +27,8 @@ Install or refresh the set with `npm run ui:sync`. Refresh the core primitives w
 | Interactive verification playground | Card, Badge, Label, Select, Alert |
 | Documentation catalogue | Input, Label, Card |
 | Documentation trust-boundary FAQ | Accordion, Card, Alert |
-| Protocol, security and roadmap pages | Card, Badge, Alert |\n| Global notifications | Sonner |
+| Protocol, security and roadmap pages | Card, Badge, Alert |
+| Global notifications | Sonner |
 
 Products and documentation cards also use the shared Card and Badge components. Status colors are expressed through variants and semantic utility classes; do not add one-off badge implementations.
 
