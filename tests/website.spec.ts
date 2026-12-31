@@ -81,7 +81,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   expect(overflow).toBe(false);
   await page.keyboard.press('Escape');
   await expect(nav).toBeHidden();
-  await expect(page.locator('button[aria-controls="mobile-navigation"]')).toBeFocused();
+  await expect(menu).toBeFocused();
 });
 
 test('reduced-motion preference suppresses decorative animation',async({page})=>{
@@ -205,6 +205,15 @@ test('Docs search filters the bilingual documentation catalogue',async({page})=>
   await page.goto('/zh-CN/docs');
   await page.getByRole('textbox',{name:'搜索文档'}).fill('Registry');
   await expect(page.getByRole('heading',{name:'开放协议与数据模型'})).toBeVisible();
+});
+
+
+test('documentation explains portable history and offline verification boundaries',async({page})=>{
+  await page.goto('/docs');
+  await expect(page.getByRole('heading',{name:'What remains verifiable if the platform goes away?'})).toBeVisible();
+  await expect(page.getByText(/Offline signature verification checks the issuer, signature and receipt integrity/)).toBeAttached();
+  await page.goto('/zh-CN/docs');
+  await expect(page.getByRole('heading',{name:'平台退出后，哪些能力仍然成立？'})).toBeVisible();
 });
 
 test('payment evidence flow documents Registry as optional and non-authoritative',async({page})=>{
