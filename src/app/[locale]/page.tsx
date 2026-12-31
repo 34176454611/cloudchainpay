@@ -14,7 +14,7 @@ export default async function Home(){
   eyebrow:'开放、非托管、可独立验证的 Web3 支付基础设施',
   title:'让支付发生在链上，让证据独立于平台。',
   desc:'CloudChainPay 将支付意图、链上结算、验证规则与可移植收据明确分离。商户可以接入支付服务，开发者可以复用开放协议，第三方可以在公开的规则与证据范围内独立检查支付。',
-  primary:'探索产品体系',secondary:'查看项目源码',principle:'核心原则',principleTitle:'支付执行可以由服务提供，支付真实性不能只靠服务商背书。',
+  primary:'探索产品体系',secondary:'阅读文档',principle:'核心原则',principleTitle:'支付执行可以由服务提供，支付真实性不能只靠服务商背书。',
   principleDesc:'资金控制权留在用户与商户手中；验证规则、证据结构和基础验证能力应保持开放。',
   flow:'从支付意图到独立验证',flowDesc:'一个清晰的证据链路：声明预期支付条件，观察公共网络，按规则验证，再生成可携带的收据。',
   stages:['Payment Intent','On-chain Evidence','Verification','Portable Receipt'],
@@ -28,7 +28,7 @@ export default async function Home(){
   eyebrow:'OPEN, NON-CUSTODIAL, INDEPENDENTLY VERIFIABLE WEB3 PAYMENT INFRASTRUCTURE',
   title:'Settle on-chain. Keep payment evidence verifiable beyond the platform.',
   desc:'CloudChainPay separates payment intents, on-chain settlement, verification rules and portable receipts. Merchants can integrate payment services, developers can reuse open protocol primitives, and third parties can independently inspect payments within published rule and evidence boundaries.',
-  primary:'Explore the product stack',secondary:'View source',principle:'CORE PRINCIPLES',principleTitle:'Payment services may be operated by providers. Payment truth must not depend on their endorsement alone.',
+  primary:'Explore the product stack',secondary:'Read Docs',principle:'CORE PRINCIPLES',principleTitle:'Payment services may be operated by providers. Payment truth must not depend on their endorsement alone.',
   principleDesc:'Users and merchants retain control of funds. Verification rules, evidence structures and foundational verification capabilities remain open.',
   flow:'From payment intent to independent verification',flowDesc:'A clear evidence path: declare expected payment conditions, observe the public network, verify against explicit rules, then issue a portable receipt.',
   stages:['Payment Intent','On-chain Evidence','Verification','Portable Receipt'],
@@ -55,7 +55,7 @@ export default async function Home(){
     <div className="max-w-3xl"><Badge variant="secondary" className="gap-2 border-blue-500/20 text-[var(--fg)]"><span className="h-2 w-2 rounded-full bg-emerald-500"/>{c.eyebrow}</Badge>
      <h1 className="mt-8 text-5xl font-semibold leading-[1.06] tracking-[-.055em] sm:text-6xl xl:text-[68px]">{c.title}</h1>
      <p className="muted mt-7 max-w-2xl text-base leading-8 sm:text-lg">{c.desc}</p>
-     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/products" style={{color:"#fff"}}>{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><a href="https://github.com/34176454611/cloudchainpay" target="_blank" rel="noreferrer">{c.secondary}<ArrowUpRight size={16}/></a></Button></div>
+     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/products" style={{color:"#fff"}}>{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><Link href="/docs">{c.secondary}<ArrowUpRight size={16}/></Link></Button></div>
      <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[var(--muted)]"><span>NON-CUSTODIAL</span><span>OPEN PROTOCOL</span><span>PORTABLE RECEIPTS</span></div>
     </div>
     <div className="relative mx-auto w-full max-w-[540px]"><PaymentEvidenceNetwork zh={zh}/></div>
@@ -71,6 +71,6 @@ export default async function Home(){
    <aside className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6"><div className="flex items-center gap-2 text-sm font-semibold"><Layers3 size={17} className="text-blue-600"/>{c.status}</div><p className="muted mt-2 text-sm leading-7">{c.statusText}</p></aside>
   </section>
  </main>
- <footer className="border-t py-10" style={{borderColor:'var(--line)'}}><div className="container flex flex-col justify-between gap-6 sm:flex-row sm:items-center"><div><Link href="/" className="flex items-center gap-3 text-lg font-semibold"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 font-bold text-white">C</span>CloudChainPay</Link><p className="muted mt-3 max-w-md text-sm leading-6">{c.footer}</p></div><div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--muted)]"><Link href="/products">{zh?'产品体系':'Products'}</Link><Link href="/protocol">{zh?'开放协议':'Protocol'}</Link><Link href="/developers">{zh?'开发者':'Developers'}</Link><Link href="/security">{zh?'安全':'Security'}</Link><Link href="/roadmap">{zh?'路线图':'Roadmap'}</Link></div></div><div className="container muted mt-8 border-t pt-5 text-xs" style={{borderColor:'var(--line)'}}>© 2026 CloudChainPay · {c.footer}</div></footer>
+ <footer className="border-t py-10" style={{borderColor:'var(--line)'}}><div className="container flex flex-col justify-between gap-6 sm:flex-row sm:items-center"><div><Link href="/" className="flex items-center gap-3 text-lg font-semibold"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 font-bold text-white">C</span>CloudChainPay</Link><p className="muted mt-3 max-w-md text-sm leading-6">{c.footer}</p></div><div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[var(--muted)]"><Link href="/products">{zh?'产品体系':'Products'}</Link><Link href="/docs">{zh?'文档':'Docs'}</Link><Link href="/protocol">{zh?'协议与生态':'Protocol & Ecosystem'}</Link><Link href="/developers">{zh?'开发者':'Developers'}</Link><Link href="/security">{zh?'安全':'Security'}</Link><Link href="/roadmap">{zh?'路线图':'Roadmap'}</Link><Link href="/about">{zh?'关于':'About'}</Link></div></div><div className="container muted mt-8 border-t pt-5 text-xs" style={{borderColor:'var(--line)'}}>© 2026 CloudChainPay · {c.footer}</div></footer>
  </>;
 }
