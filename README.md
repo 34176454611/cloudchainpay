@@ -1,6 +1,6 @@
 # CloudChainPay Website
 
-The CloudChainPay ecosystem entry point. Built with Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui primitives, next-intl, next-themes and Lucide.
+The CloudChainPay ecosystem entry point. Built with Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4, project-owned React components, next-intl, next-themes and Lucide.
 
 ## Docker-first local testing and production runtime
 
@@ -12,7 +12,7 @@ docker compose ps
 docker compose logs -f website
 ```
 
-Open http://localhost:3001. The container exposes port 3000 internally and publishes port 3001 on the host. Its health check probes the application. Stop the stack with:
+Open http://localhost:3002. The container exposes port 3000 internally and publishes port 3002 on the host. Its health check probes the application. Stop the stack with:
 
 ```bash
 docker compose down
