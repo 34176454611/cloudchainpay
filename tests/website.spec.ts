@@ -36,7 +36,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   const nav=page.locator('#mobile-navigation');
   await expect(nav).toBeVisible();
   for(const label of ['Products','Protocol','Developers','About','Security','Roadmap']){
-    await expect(nav.getByRole('link',{name:label})).toBeVisible();
+    await expect(nav.getByRole('link',{name:label,exact:true})).toBeVisible();
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   expect(overflow).toBe(false);
