@@ -25,7 +25,16 @@
     "flowStatus": "可验证流程",
     "flowIntent": "结构化请求 · 网络明确",
     "flowEvidence": "公共网络 · 独立验证",
-    "flowReceipt": "可验证记录 · 可导出凭证"
+    "flowReceipt": "可验证记录 · 可导出凭证",
+    "visualLabel": "CloudChainPay 支付验证网络动态图示",
+    "visualLive": "网络状态 · 流程演示",
+    "visualMerchant": "商户身份",
+    "visualNetwork": "链上网络",
+    "visualIntent": "支付意图",
+    "visualReceipt": "可验证收据",
+    "visualVerified": "验证路径已就绪",
+    "visualVerifiedNote": "结构化证据 · 可独立核验",
+    "visualCaption": "从支付请求到可移植证据"
   },
   "principles": {
     "title": "以可验证证据为核心的支付基础设施",
