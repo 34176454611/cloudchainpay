@@ -1,6 +1,6 @@
 'use client';
 
-import {useEffect,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {ArrowDownToLine,ArrowRight,CheckCircle2,Code2,Pause,Play,RefreshCw,ShieldCheck,Wallet,Workflow} from 'lucide-react';
 import {Badge} from '@/components/ui/badge';
 import {Button} from '@/components/ui/button';
@@ -12,7 +12,7 @@ import {Alert,AlertDescription,AlertTitle} from '@/components/ui/alert';
 type Stage = {id:string;title:string;short:string;summary:string;input:string;checks:string[];output:string;code:string;log:string};
 
 export function PaymentPipeline({zh}:{zh:boolean}){
- const stages:Stage[]=zh?[
+ const stages=useMemo<Stage[]>(()=>zh?[
   {id:'intent',title:'支付意图',short:'Intent',summary:'先声明这笔支付应该满足什么条件。',input:'商户、订单、网络、资产、精确金额、收款地址和有效期。',checks:['字段完整且格式正确','金额精度与资产标识明确','订单绑定与有效期明确'],output:'结构化 Payment Intent；它不是付款证明。',code:'{\n  "type": "PaymentIntent",\n  "merchant": "merchant.example",\n  "chain": "base",\n  "asset": "USDC",\n  "amount": "19.00",\n  "order_id": "order_demo_1042",\n  "expires_at": "2030-01-01T00:00:00Z"\n}',log:'POST /payment-intents\n→ Intent created\n→ awaiting on-chain transfer'},
   {id:'transfer',title:'链上转账',short:'Transfer',summary:'付款方通过自己的钱包直接向商户地址转账。',input:'钱包签名并广播的链上交易；资金不经过 CloudChainPay 托管。',checks:['网络与收款地址匹配','资产合约或原生资产正确','实际转账金额可从链上解析'],output:'公共区块链上的交易哈希与转账事件。',code:'{\n  "chain": "base",\n  "tx_hash": "0x…illustrative",\n  "from": "0x…payer",\n  "to": "0x…merchant",\n  "asset": "USDC",\n  "amount": "19.00"\n}',log:'Wallet broadcast\n→ transaction observed\n→ waiting for block inclusion'},
   {id:'evidence',title:'证据采集',short:'Evidence',summary:'从公共网络收集可复核的交易证据。',input:'交易回执、区块哈希、事件日志、Token 合约和数据来源。',checks:['交易执行成功且区块规范','核对 Transfer 事件与合约','记录确认深度和来源信息'],output:'带来源与区块位置的原始证据集合。',code:'{\n  "receipt_status": "success",\n  "block_hash": "0x…",\n  "log": {\n    "event": "Transfer",\n    "token": "0x…canonical-token",\n    "to": "0x…merchant",\n    "amount": "19000000"\n  }\n}',log:'Observer / Adapter\n→ receipt parsed\n→ evidence bundle assembled'},
@@ -24,11 +24,10 @@ export function PaymentPipeline({zh}:{zh:boolean}){
   {id:'evidence',title:'Evidence Collection',short:'Evidence',summary:'Collect independently inspectable transaction evidence from public networks.',input:'Transaction receipt, block hash, event logs, token contract and source provenance.',checks:['Execution succeeded in a canonical block','Transfer event and token contract are checked','Confirmations, finality and source provenance are recorded'],output:'A raw evidence bundle with source and block location.',code:'{\n  "receipt_status": "success",\n  "block_hash": "0x…",\n  "log": {\n    "event": "Transfer",\n    "token": "0x…canonical-token",\n    "to": "0x…merchant",\n    "amount": "19000000"\n  }\n}',log:'Observer / Adapter\n→ receipt parsed\n→ evidence bundle assembled'},
   {id:'verify',title:'Independent Verification',short:'Verify',summary:'Compare chain evidence against the Payment Intent, field by field.',input:'Intent, evidence bundle, versioned rules, finality policy and independent data sources.',checks:['Network, asset, recipient and amount match','Order binding, uniqueness and expiry hold','Reorgs and source conflicts are handled conservatively'],output:'VERIFIED, INVALID or INDETERMINATE.',code:'{\n  "status": "VERIFIED",\n  "checks": {\n    "network": true,\n    "asset": true,\n    "recipient": true,\n    "amount": true,\n    "intent_binding": true,\n    "finality": true\n  }\n}',log:'Independent verifier\n→ rules evaluated\n→ result: VERIFIED (demo)'},
   {id:'receipt',title:'Portable Receipt',short:'Receipt',summary:'Create a payment record that can be retained, transferred and re-checked.',input:'Intent reference, evidence references, verification result, protocol version and integrity material.',checks:['Receipt content and version are explicit','Signature follows the frozen protocol rules','Chain evidence can be independently retrieved'],output:'An exportable receipt for independent third-party review.',code:'{\n  "type": "PortablePaymentReceipt",\n  "protocol_version": "draft",\n  "verification": "VERIFIED",\n  "evidence_ref": "chain:base/tx:0x…",\n  "signature": "defined-by-frozen-protocol"\n}',log:'Receipt exported\n→ offline integrity check\n→ independent chain re-check'}
- ];
+ ],[zh]);
  const [active,setActive]=useState('intent');
  const [playing,setPlaying]=useState(true);
- const current=stages.find(s=>s.id===active)??stages[0];
- useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,zh]);
+ useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,stages]);
  const index=stages.findIndex(s=>s.id===active);
  return <section className="container py-24 sm:py-28" aria-label={zh?"支付流程":"END-TO-END PAYMENT PIPELINE"} aria-labelledby="payment-pipeline-title">
   <div className="max-w-3xl"><p className="v1-kicker">{zh?'端到端支付流程':'END-TO-END PAYMENT PIPELINE'}</p><h2 id="payment-pipeline-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'从支付意图到可独立验证的收据':'From payment intent to an independently verifiable receipt.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'五个连续阶段，展示支付条件、链上转账、证据采集、独立验证和可移植收据如何衔接。':'Five connected stages show how payment conditions, on-chain transfer, evidence collection, independent verification and portable receipts fit together.'}</p></div>
