@@ -3,16 +3,33 @@ on:
   pull_request:
   push:
     branches: [main, rebuild/nextjs]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm install
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Commit generated npm lockfile when missing
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          git fetch origin "$GITHUB_HEAD_REF"
+          git reset --hard FETCH_HEAD
+          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then exit 0; fi
+          test -s package-lock.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          git commit -m 'build: add npm dependency lockfile'
+          git push origin "HEAD:$GITHUB_HEAD_REF"
       - name: Dependency audit
         run: npm audit --audit-level=high
       - name: ESLint
