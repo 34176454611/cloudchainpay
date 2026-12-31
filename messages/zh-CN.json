@@ -9,7 +9,9 @@
     "toggleTheme": "切换明暗主题",
     "openMenu": "打开导航菜单",
     "closeMenu": "关闭导航菜单",
-    "skipToMain": "跳转到主要内容"
+    "skipToMain": "跳转到主要内容",
+    "primaryNavigation": "主导航",
+    "home": "CloudChainPay 首页"
   },
   "hero": {
     "eyebrow": "开放式支付验证基础设施",
