@@ -86,7 +86,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   await expect(menu).toBeFocused();
 });
 
-test('reduced-motion preference suppresses decorative animation and auto-play',async({page})=>{
+test('reduced-motion preference suppresses decorative and pipeline motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
@@ -159,7 +159,7 @@ test('public pages do not link to legacy subproject implementation branches',asy
 test('desktop product menu exposes the three user-facing products',async({page})=>{
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Primary navigation'});
-  await nav.getByRole('button',{name:/Products/}).hover();
+  await nav.getByRole('button',{name:/Products/}).click();
   const menu=page.getByRole('group',{name:'Product menu'});
   await expect(menu).toBeVisible();
   for(const label of ['P2P Payment','Merchant Payments','Payment Explorer']){
