@@ -33,6 +33,8 @@ jobs:
           cache: npm
       - name: Install existing dependencies
         run: npm ci
+      - name: Keep the existing Radix primitive base
+        run: npx shadcn@latest migrate radix
       - name: Add official shadcn/ui components
         run: >-
           npx shadcn@latest add
