@@ -67,7 +67,18 @@ export function PaymentPlayground({zh}:{zh:boolean}){
     <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold tracking-[.16em] text-[var(--muted)]">{labels.status}</span><span className={"flex items-center gap-2 text-sm font-bold "+tone}><Icon size={18}/>{outcome}</span></div>
     <h3 className={"mt-4 text-2xl font-semibold "+tone}>{labels.result[outcome]}</h3>
     <p className="muted mt-3 text-sm leading-7">{zh?scenarioNotes[current.id]:current.note}</p>
-    <div className="mt-7 border-t border-[var(--line)] pt-5"><h4 className="text-sm font-semibold">{labels.why}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
+    <div className="mt-7 rounded-xl bg-[color-mix(in_srgb,var(--blue-soft)_45%,transparent)] p-4 sm:p-5" aria-live="polite">
+    <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold tracking-[.15em] text-[var(--muted)]">{zh?"实时验证路径":"LIVE VERIFICATION PATH"}</span><span className="text-[10px] font-semibold text-[var(--blue)]">{outcome}</span></div>
+    <div className="mt-5 grid grid-cols-5 gap-2">
+     {stage.map((name,i)=>{const active=i===0?true:i===1?current.txs>0:i===2?!current.sourceConflict:i===3?outcome!=="INDETERMINATE":outcome==="VERIFIED";const done=i<4&&active;return <div key={name} className="relative min-w-0">
+      <div className={"relative z-10 mx-auto grid h-9 w-9 place-items-center rounded-full border transition-all duration-700 "+(active?"border-blue-500/50 bg-blue-500/10 text-blue-600 dark:text-blue-300":"border-[var(--line)] bg-[var(--surface)] text-[var(--muted)]")}>{i===0?<FileCheck2 size={15}/>:i===1?<Network size={15}/>:i===2?<Database size={15}/>:i===3?<ShieldCheck size={15}/>:<GitBranch size={15}/>}</div>
+      <p className={"mt-3 text-center text-[9px] leading-4 "+(active?"font-semibold text-[var(--fg)]":"text-[var(--muted)]")}>{name}</p>
+      {i<4?<span className="absolute left-[calc(50%+18px)] right-[calc(-50%-2px)] top-[17px] h-px bg-[var(--line)]"><i className={"block h-full origin-left bg-blue-500 transition-transform duration-700 "+(done?"scale-x-100":"scale-x-0")}/></span>:null}
+     </div>})}
+    </div>
+    <p className="muted mt-4 text-[10px] leading-5">{zh?"切换左侧情境，验证路径与结论同步变化。该演示使用模拟证据，不连接实时 RPC。":"Change the scenario to update the evidence path and outcome. This uses simulated evidence and does not query live RPCs."}</p>
+   </div>
+  <div className="mt-7 border-t border-[var(--line)] pt-5"><h4 className="text-sm font-semibold">{labels.why}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
      {[[checks[0],current.binding],[checks[1],current.binding],[checks[2],current.unique],[checks[3],current.beforeExpiry],[checks[4],current.finalized&&!current.reorg],[checks[5],!current.sourceConflict]].map(([name,ok])=><div key={name as string} className="flex items-center gap-2 text-sm"><span className={ok?"text-emerald-600":"text-amber-600"}>{ok?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/>}</span>{name as string}</div>)}
     </div></div>
    </div>
