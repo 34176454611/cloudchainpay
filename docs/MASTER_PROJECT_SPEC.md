@@ -161,7 +161,7 @@ CloudChainPay 正式规划保留 **12 个生态组成部分**，编号固定为 
 - 测试：Playwright E2E、axe 或等效无障碍检查、lint、typecheck、build。
 
 ## 已知技术基线（须重新核实）
-Next.js 15、React 19、TypeScript 5、Tailwind CSS v4、next-intl、next-themes、Lucide、Playwright、axe。官网 V1.0 仓库曾整理为单根提交 `1cc324784ac5090df1ea0fb9ec858a9175e1d822`。已知 `src/components/ui/` 当时仅包含 Button，不得宣称已全面采用 shadcn/ui。
+Next.js 15、React 19、TypeScript 5、Tailwind CSS v4、官方 shadcn/ui new-york 组件源码（Radix primitive base）、next-intl、next-themes、Lucide、Playwright 和 axe。官网 V1.0 必须统一采用 shadcn/ui；所有通用交互优先使用官方组件源码，不接受仅引入 Button/Card/Badge 的半套集成。特殊 Web3 数据可视化可以自定义，但必须复用官方基础交互组件。
 
 ## 验收
 所有链接和按钮有效；中英文、浅/深色、移动端通过测试；公开功能无需登录；产品状态与真实实现一致；Docker 构建和 CI 通过。未经授权不得部署正式域名。
@@ -637,3 +637,27 @@ The public website's primary navigation is **Products → Docs → Developers �
 - Registry is an optional claim-anchoring facility. It is not an external-chain oracle and must not be a mandatory dependency for Receipt creation or third-party verification by default.
 - Receipt signatures establish issuer attribution and content integrity under the relevant protocol rules; they do not independently establish the truth or finality of external-chain transactions.
 - Docs content must be bilingual, responsive, searchable within the published index, and sourced from versioned repository documents/contracts where possible. Do not claim full-text search or version switching until implemented.
+
+
+---
+
+# 14. V1.0 强制能力：Payment History Portability
+
+Payment History Portability 是 CloudChainPay V1.0 的一级核心能力，不是可选的未来增强，也不是第 13 个生态组件。它横跨 Payment Protocol、Payment Proof、Verification Engine、Developer Platform 和 Infrastructure，由 P2P Payment、Merchant Payments 等产品共同使用。
+
+必须实现并验收以下能力：
+
+1. 用户/商户可导出 Payment Intent、Receipt、验证结果、链上证据引用和自己持有的订单关联数据。
+2. 使用公开、版本化、语言无关的数据格式，支持兼容客户端导入、校验、冲突报告和迁移。
+3. 支持自主备份与恢复，不要求官方账户或 API 在线。
+4. 支持离线验证 Receipt 的 Schema、签名与内容完整性；明确离线验签不等于证明链上付款真实发生。
+5. 支持通过独立 RPC、全节点或公共链数据源重新查询并验证历史交易。
+6. 提供自托管历史记录/索引服务的接口与运行文档。
+7. 导出文件不得包含私钥、助记词、API Secret 或其他认证秘密。
+8. 订单关联、商品信息和私有业务元数据只有在付款方或商户自行保存/导出后才承诺可恢复；不得承诺从公共链自动恢复未备份的私有数据。
+
+### Platform Shutdown Test（V1.0 验收）
+
+模拟 CloudChainPay 官网、官方 API、数据库和托管服务全部不可用。付款方、收款方和第三方仍必须能对已保存的数据进行导入、恢复、收据完整性验证，并通过独立链数据源重新核验交易。缺失或冲突证据必须保持 INDETERMINATE。测试范围仅覆盖用户/商户实际保留的数据，不包括未备份的私有数据库内容。
+
+详细数据模型、职责映射和验收边界见 `docs/PRODUCT_ARCHITECTURE.md` 的 Payment History Portability 章节。

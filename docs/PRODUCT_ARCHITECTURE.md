@@ -205,3 +205,57 @@ A Registry may publish or anchor merchant claims, identifiers, authorization ref
 - Define uniqueness scope and replay protection for transaction/log evidence.
 - Do not assume a signature algorithm (including Ed25519) until the protocol signature suite and domain separation are formally approved.
 - Make offline Receipt integrity checks distinct from live chain-state verification; an offline verifier cannot infer current finality without trusted chain evidence.
+
+
+## 11. Payment History Portability — V1.0 core capability
+
+Payment History Portability is a cross-cutting V1.0 capability, not a new thirteenth ecosystem component and not merely a Receipt download button. It spans 03 Payment Protocol, 05 Verification Engine, 06 Payment Proof, 10 Developer Platform and 12 Infrastructure, and is consumed by P2P Payment, Merchant Payments and Payment Explorer.
+
+### Objective
+
+If the CloudChainPay website, hosted API, operator database and official servers all become unavailable, payers and merchants must still be able to recover the records they retained, inspect public chain transactions, verify saved Receipt integrity and independently re-run the applicable on-chain checks.
+
+The platform must not be the sole owner, storage location or permanent verification dependency for payment history.
+
+### Required capabilities
+
+1. **Export** — export Payment Intents, Receipts, verification statements, evidence references, network/transaction identifiers and retained merchant/order bindings in a documented open format.
+2. **Import** — import an export package into another compatible client or self-hosted service; validate schema/version, checksums, signatures and duplicate/conflicting records.
+3. **Backup & restore** — allow payers and merchants to back up and restore their own records without an active CloudChainPay account.
+4. **Offline Receipt integrity verification** — validate Receipt schema, canonical representation, signature and content integrity using retained public keys/specifications. Offline signature verification does not prove current chain state or external-chain facts.
+5. **Independent chain lookup** — retrieve and re-check referenced transactions using an independently selected RPC provider, full node or public chain data source.
+6. **Self-hosted history** — provide documented interfaces and formats that permit a merchant or third party to run a replaceable history index/query service.
+7. **Open data specification** — publish versioned schemas, field semantics, canonicalization/signature rules and migration guidance; do not require proprietary account IDs or official API lookups to interpret an export.
+8. **No secret export** — never include private keys, seed phrases, API secrets or signing credentials in a payment-history package.
+
+### Data ownership and recovery boundary
+
+- Public chain transaction data remains queryable subject to the availability and continuity of the relevant blockchain and independent data sources.
+- A saved Receipt can be checked for integrity and issuer signature when the required public key and verification specification are retained.
+- To establish on-chain payment truth, the verifier must independently retrieve or inspect the referenced chain evidence and apply the versioned network/finality rules.
+- Order IDs, product descriptions, customer metadata, merchant notes and other private business relationships are not automatically stored on public blockchains. They are recoverable only when the payer or merchant retained/exported the corresponding data.
+- A self-hosted index can reconstruct public chain activity, but cannot recreate private database records that were never exported or backed up.
+- An offline signature check and an independent chain-state verification are separate operations and must be represented separately in the UI and API.
+
+### V1.0 acceptance — Platform Shutdown Test
+
+Simulate complete unavailability of the official website, API, database and all CloudChainPay-hosted services. Verify that:
+
+- A payer can restore a previously exported payment-history package in a compatible client.
+- A merchant can restore exported payment records and the retained order-to-payment bindings.
+- A third party can validate saved Receipt structure, signature and integrity without calling the official API.
+- A verifier can retrieve the referenced transaction from an independent chain data source and re-run the applicable verification rules.
+- The import process preserves original identifiers, timestamps, evidence provenance and protocol/rule versions, and reports conflicts rather than silently overwriting records.
+- No private key, seed phrase or API secret is needed to inspect or verify exported history.
+- Missing, conflicting or unavailable chain evidence remains INDETERMINATE; the platform shutdown test must not convert uncertainty into VERIFIED.
+
+The test proves portability only for data actually retained by the user or merchant. It must not claim recovery of unbacked private data.
+
+### Delivery mapping
+
+- Protocol / Payment Proof: versioned portable export schema, Receipt integrity rules, public-key retention/discovery and migration policy.
+- Core API: export/import endpoints or stable export jobs, idempotent imports, integrity reports and explicit ownership/authorization checks.
+- Merchant Portal: merchant history export, backup and restore workflows.
+- Developer Platform: offline verifier, schemas, SDK/CLI support and independent lookup guidance.
+- Website / Docs / Security: explain the shutdown boundary and distinguish offline Receipt integrity from independent chain verification.
+- Infrastructure: self-hosting and data migration documentation; no single hosted indexer is mandatory for interpreting retained records.
