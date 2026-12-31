@@ -176,12 +176,12 @@ test('playground is localized and discloses the non-production protocol boundary
 test('Docs search filters the bilingual documentation catalogue',async({page})=>{
   await page.goto('/docs');
   const search=page.getByRole('textbox',{name:'Search documentation'});
-  await search.fill('Receipt');
-  await expect(page.getByRole('heading',{name:'End-to-end payment evidence flow'})).toBeVisible();
+  await search.fill('Registry');
+  await expect(page.getByRole('heading',{name:'Open protocol & data model'})).toBeVisible();
   await expect(page.getByText('Showing 1 of 9 topics')).toBeVisible();
   await page.goto('/zh-CN/docs');
-  await page.getByRole('textbox',{name:'搜索文档'}).fill('Receipt');
-  await expect(page.getByRole('heading',{name:'端到端支付证据链'})).toBeVisible();
+  await page.getByRole('textbox',{name:'搜索文档'}).fill('Registry');
+  await expect(page.getByRole('heading',{name:'开放协议与数据模型'})).toBeVisible();
 });
 
 test('payment evidence flow documents Registry as optional and non-authoritative',async({page})=>{
