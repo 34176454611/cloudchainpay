@@ -4,8 +4,8 @@ import {ArrowUpRight,BookOpen,ShieldCheck} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {DocsIndex} from '@/components/docs-index';
-import {Accordion,AccordionContent,AccordionItem,AccordionTrigger} from '@/components/ui/accordion';
-import {Button} from '@/components/ui/button';
+import {Accordion,AccordionContent,AccordionItem,AccordionTrigger} from '@/components/primitives';
+import {Button} from '@/components/primitives';
 export async function generateMetadata():Promise<Metadata>{
  const zh=(await getLocale())==='zh-CN',title=zh?'文档中心':'Documentation',description=zh?'CloudChainPay 产品、协议、验证、API、安全与部署文档。':'CloudChainPay product, protocol, verification, API, security and operations documentation.';
  return {title,description,alternates:{canonical:zh?'/zh-CN/docs':'/docs',languages:{en:'/docs','zh-CN':'/zh-CN/docs'}},openGraph:{title,description},twitter:{card:'summary_large_image',title,description}};
