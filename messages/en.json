@@ -98,7 +98,7 @@
     "registryTitle": "Registry boundaries",
     "registryDesc": "The registry anchors claims and identifiers. It is not a universal chain oracle, does not custody funds, and does not replace external-chain verification.",
     "statusTitle": "Protocol status",
-    "statusDesc": "The protocol repository contains an early specification and verifier work. Network coverage and production-grade independent verification are still evolving; this page does not represent them as fully deployed.",
+    "statusDesc": "The protocol repository contains specifications and reference engineering, but the Registry is not deployed. The API currently returns INDETERMINATE for production payment verification while candidate profiles remain unfrozen and RPC source independence/finality gates are unresolved. Domain-control proof is not full merchant identity verification.",
     "metaTitle": "Open Protocol",
     "metaDescription": "Learn how CloudChainPay separates payment execution, on-chain evidence and portable receipts.",
     "repository": "Protocol repository"
@@ -108,18 +108,25 @@
     "title": "Build with open payment primitives.",
     "intro": "Explore the API, protocol specifications and implementation repositories. Integrations should be explicit about network support, verification assumptions and operational dependencies.",
     "apiTitle": "API repository",
-    "apiDesc": "Review the FastAPI MVP, endpoint contracts and current integration work.",
+    "apiDesc": "FastAPI MVP for merchant identity, payment intents, chain observations and portable receipts. Active implementation is on the develop branch.",
     "protocolTitle": "Protocol specifications",
     "protocolDesc": "Inspect payment intent and receipt schemas, registry decisions and verifier rules.",
     "portalTitle": "Merchant Portal",
-    "portalDesc": "Explore the independent merchant frontend and its integration boundary with the API.",
+    "portalDesc": "Vue 3 and Spring Boot merchant portal. Active MVP work is on develop; the portal delegates payment state and verification to the core API.",
     "quickstartTitle": "Integration sequence",
     "step1": "Register a merchant and complete its domain identity challenge.",
     "step2": "Create an API key after merchant activation.",
     "step3": "Create a payment intent and present the supported network and asset details.",
     "step4": "Verify payment evidence and issue a portable receipt when supported.",
-    "caution": "The MVP is under active development. Confirm current endpoint behavior and supported networks in the repositories before integrating; do not assume all verification features are production-ready.",
+    "caution": "The API currently returns INDETERMINATE for production payment verification while candidate profiles, RPC source independence and finality policies remain unresolved. Domain-control verification is not full merchant identity verification. Check the active develop branches and implementation-status documents before integrating.",
     "metaTitle": "Developers",
-    "metaDescription": "Explore CloudChainPay API, protocol specifications and merchant integration repositories."
+    "metaDescription": "Explore CloudChainPay API, protocol specifications and merchant integration repositories.",
+    "docsTitle": "Integration guides and specifications",
+    "integrationGuide": "Merchant integration guide",
+    "statusGuide": "API implementation status",
+    "securityGuide": "API security boundaries",
+    "protocolSchemas": "Protocol schemas",
+    "localApiTitle": "Local OpenAPI reference",
+    "localApiDesc": "After starting the API Docker Compose stack, inspect the generated OpenAPI reference locally at"
   }
 }
