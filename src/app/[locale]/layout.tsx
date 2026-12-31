@@ -20,7 +20,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
     :'Open infrastructure for verifiable Web3 payments, structured payment intents, portable receipts, and merchant-controlled identity.';
   return {
     metadataBase:new URL('https://cloudchainpay.com'),
-    title:{default:title,template:'%s | CloudChainPay'},
+    title:{default:isChinese?'可验证的 Web3 支付 | CloudChainPay':'Verifiable Web3 Payments | CloudChainPay',template:'%s | CloudChainPay'},
     description,
     alternates:{canonical:isChinese?'/zh-CN/':'/',languages:{en:'/', 'zh-CN':'/zh-CN/'}},
     openGraph:{type:'website',siteName:'CloudChainPay',title,description,url:isChinese?'/zh-CN/':'/',locale:isChinese?'zh_CN':'en_US',alternateLocale:isChinese?['en_US']:['zh_CN']},
