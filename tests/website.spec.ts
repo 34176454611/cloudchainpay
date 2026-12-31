@@ -36,7 +36,7 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 test('homepage removes redundant playground and product catalogue and synchronizes pipeline stages',async({page})=>{
   await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
-  await expect(page.getByRole('heading',{name:'Interactive payment verification lab'})).toHaveCount(0);
+  await expect(page.locator('#scenario')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Three user-facing products. One open payment verification stack.'})).toHaveCount(0);
   const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
   const visual=pipeline.locator('.pipeline-sticky');
@@ -52,7 +52,7 @@ test('homepage removes redundant playground and product catalogue and synchroniz
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   expect(overflow).toBe(false);
   await page.goto('/zh-CN/');
-  await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toHaveCount(0);
+  await expect(page.locator('#scenario')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'三个面向用户的产品，共用一个开放支付验证底座。'})).toHaveCount(0);
   const pipelineZh=page.getByRole('region',{name:'从支付意图到可独立验证的收据'});
   for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','证据采集'],['verify','独立验证'],['receipt','可移植收据']]){
