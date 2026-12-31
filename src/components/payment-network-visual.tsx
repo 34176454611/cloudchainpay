@@ -1,7 +1,7 @@
 'use client';
 
 import {useTranslations} from 'next-intl';
-import {ArrowDownLeft,ArrowUpRight,Check,CheckCircle2,FileCheck2,Globe2,ShieldCheck} from 'lucide-react';
+import {ArrowUpRight,Check,CheckCircle2,FileCheck2,Globe2,ShieldCheck} from 'lucide-react';
 
 export function PaymentNetworkVisual(){
   const t=useTranslations('hero');
