@@ -155,7 +155,7 @@ test('public pages do not link to legacy subproject implementation branches',asy
 test('desktop product menu exposes the three user-facing products',async({page})=>{
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Primary navigation'});
-  await nav.getByRole('link',{name:'Products'}).hover();
+  await nav.getByRole('button',{name:/Products/}).hover();
   const menu=page.getByRole('group',{name:'Product menu'});
   await expect(menu).toBeVisible();
   for(const label of ['P2P Payment','Merchant Payments','Payment Explorer']){
@@ -167,23 +167,24 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await page.goto('/');
   const scenario=page.locator('#scenario');
   await expect(scenario).toBeVisible();
-  await scenario.selectOption('exact');
+  const chooseScenario=async(label:string)=>{await scenario.click();await page.getByRole('option',{name:label}).click();};
+  await chooseScenario('Exact payment');
   await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('partial');
+  await chooseScenario('Partial payment');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('over');
+  await chooseScenario('Overpayment');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('duplicate');
+  await chooseScenario('Duplicate transaction claim');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('split');
+  await chooseScenario('Multiple transfers');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('expired');
+  await chooseScenario('Transfer after expiry');
   await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('reorg');
+  await chooseScenario('Possible chain reorganisation');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('binding');
+  await chooseScenario('Intent binding mismatch');
   await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await scenario.selectOption('conflict');
+  await chooseScenario('Evidence sources disagree');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
 });
 
