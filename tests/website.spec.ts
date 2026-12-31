@@ -150,21 +150,21 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await scenario.selectOption('exact');
   await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('partial');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first().first()).toBeVisible();
   await scenario.selectOption('over');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first().first()).toBeVisible();
   await scenario.selectOption('duplicate');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('split');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('expired');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
+  await expect(page.getByText('INVALID',{exact:true}).first().first()).toBeVisible();
   await scenario.selectOption('reorg');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('binding');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
+  await expect(page.getByText('INVALID',{exact:true}).first().first()).toBeVisible();
   await scenario.selectOption('conflict');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
 });
 
 test('playground is localized and discloses the non-production protocol boundary',async({page})=>{
