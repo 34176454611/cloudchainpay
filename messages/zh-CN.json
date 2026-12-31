@@ -19,7 +19,13 @@
     "description": "面向 Web3 构建的支付验证层，提供标准化支付意图、可移植收据与商户自主身份。",
     "primary": "探索平台",
     "secondary": "阅读开发文档",
-    "note": "默认非托管 · 面向多链架构"
+    "note": "默认非托管 · 面向多链架构",
+    "flowTitle": "支付证据流程",
+    "flowSubtitle": "公共网络 · 独立验证",
+    "flowStatus": "可验证流程",
+    "flowIntent": "结构化请求 · 网络明确",
+    "flowEvidence": "公共网络 · 独立验证",
+    "flowReceipt": "可验证记录 · 可导出凭证"
   },
   "principles": {
     "title": "以可验证证据为核心的支付基础设施",
@@ -41,7 +47,11 @@
     "protocol": "开放协议",
     "protocolDesc": "面向互操作支付证据的公开规范与验证规则。",
     "developers": "开发者资源",
-    "developersDesc": "集成指南、API 参考与 SDK 资源。"
+    "developersDesc": "集成指南、API 参考与 SDK 资源。",
+    "apiTag": "支付基础设施",
+    "merchantTag": "商户体验",
+    "protocolTag": "开放标准",
+    "developersTag": "开发者生态"
   },
   "cta": {
     "title": "构建具备可验证证据的支付流程。",
