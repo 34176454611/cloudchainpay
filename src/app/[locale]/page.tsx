@@ -1,5 +1,5 @@
 import {getLocale} from 'next-intl/server';
-import {ArrowRight,ArrowUpRight,BookOpen,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,BookOpen,Database,FileCheck2,Globe2,Layers3,Network,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {PaymentPlayground} from '@/components/payment-playground';
 import {PaymentEvidenceNetwork} from '@/components/payment-evidence-network';
@@ -16,7 +16,7 @@ export default async function Home(){
   title:'让支付发生在链上，让证据独立于平台。',
   desc:'CloudChainPay 将支付意图、链上结算、验证规则与可移植收据明确分离。商户可以接入支付服务，开发者可以复用开放协议，第三方可以在公开的规则与证据范围内独立检查支付。',
   primary:'探索产品体系',secondary:'阅读文档',principle:'核心原则',principleTitle:'支付执行可以由服务提供，支付真实性不能只靠服务商背书。',
-  principleDesc:'资金控制权留在用户与商户手中；验证规则、证据结构和基础验证能力应保持开放。',
+  principleDesc:'资金控制权留在用户与商户手中；验证规则、证据结构和基础验证能力保持开放；支付历史可由用户自行保存和迁移。',
   flow:'支付证据模型与信任边界',flowDesc:'四个核心证据环节，说明支付意图、链上证据、独立验证和可移植收据分别承担什么责任。',
   stages:[
    {title:'支付意图',role:'定义“应该发生什么”，而不是证明付款已经发生。',input:'商户标识、收款地址、目标网络、资产合约或币种、精确金额、有效期，以及订单/随机数等唯一绑定信息。',rules:'检查字段完整性、网络与资产标识、金额精度、收款方格式、有效期和 Intent 唯一性；明确哪些字段由商户声明，哪些字段需要签名或注册记录支持。',output:'一份可被付款方、观察器和验证器共同引用的结构化支付意图。',boundary:'Intent 是待满足的条件声明，不是链上付款证明；商户填写错误或恶意声明不会因创建 Intent 而变成事实。'},
@@ -53,11 +53,13 @@ export default async function Home(){
  const principles=zh?[
   ['非托管','不接管用户私钥，不托管商户或用户资金。',Wallet],
   ['可独立验证','不把官方 API 或仪表盘作为唯一事实来源。',ShieldCheck],
-  ['开放设计','协议、证据结构和基础验证规则可被第三方实现。',FileCheck2]
+  ['开放设计','协议、证据结构和基础验证规则可被第三方实现。',FileCheck2],
+  ['历史自主权','付款方和收款方可以保存、导出、迁移自己的支付历史。',Database]
  ]:[
   ['Non-custodial','No control of user private keys and no custody of merchant or customer funds.',Wallet],
   ['Independently verifiable','The official API or dashboard is never the only source of truth.',ShieldCheck],
-  ['Open by design','Protocol, evidence structures and foundational verification rules can be implemented by third parties.',FileCheck2]
+  ['Open by design','Protocol, evidence structures and foundational verification rules can be implemented by third parties.',FileCheck2],
+  ['User-owned history','Payers and merchants can retain, export and migrate their own payment history.',Database]
  ];
  return <><SiteHeader/><main id="main-content" tabIndex={-1}>
   <section className="relative isolate overflow-hidden border-b" style={{borderColor:'var(--line)',background:'radial-gradient(ellipse at 78% 38%,rgba(59,130,246,.10),transparent 42%),linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--surface) 75%,var(--bg)))'}}>
@@ -72,7 +74,7 @@ export default async function Home(){
     <div className="relative mx-auto w-full max-w-[540px]"><PaymentEvidenceNetwork zh={zh}/></div>
    </div>
   </section>
-  <section className="container py-24 sm:py-28"><div className="max-w-3xl"><p className="v1-kicker">{c.principle}</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{c.principleTitle}</h2><p className="muted mt-5 text-base leading-8">{c.principleDesc}</p></div><div className="mt-12 grid gap-4 md:grid-cols-3">{principles.map(([title,desc,Icon],i)=>{const I=Icon as typeof Wallet;return <Card key={title as string} className="transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg"><CardHeader><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><I size={22}/></span><span className="text-xs text-[var(--muted)]">0{i+1}</span></div><CardTitle className="pt-4 text-xl">{title as string}</CardTitle><CardDescription>{desc as string}</CardDescription></CardHeader></Card>})}</div></section>
+  <section className="container py-24 sm:py-28"><div className="max-w-3xl"><p className="v1-kicker">{c.principle}</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{c.principleTitle}</h2><p className="muted mt-5 text-base leading-8">{c.principleDesc}</p></div><div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{principles.map(([title,desc,Icon],i)=>{const I=Icon as typeof Wallet;return <Card key={title as string} className="transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-lg"><CardHeader><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-300"><I size={22}/></span><span className="text-xs text-[var(--muted)]">0{i+1}</span></div><CardTitle className="pt-4 text-xl">{title as string}</CardTitle><CardDescription>{desc as string}</CardDescription></CardHeader></Card>})}</div></section>
   <PaymentPipeline zh={zh}/>
   <PaymentHistoryPortability zh={zh}/>
   <section className="border-y py-24 sm:py-28" style={{borderColor:'var(--line)',background:'color-mix(in srgb,var(--surface) 55%,var(--bg))'}}><div className="container"><div className="max-w-3xl"><p className="v1-kicker">{zh?'验证链路':'VERIFICATION FLOW'}</p><h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-5xl">{c.flow}</h2><p className="muted mt-5 leading-8">{c.flowDesc}</p></div><div className="mt-12 grid gap-4 lg:grid-cols-2">{c.stages.map((stage,i)=><article key={stage.title}><Card className="relative h-full p-6 sm:p-7"><div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs font-semibold text-blue-600 dark:text-blue-300">{zh?'阶段':'STEP'} 0{i+1}</span><Badge variant="secondary">{zh?'证据链环节':'EVIDENCE STAGE'}</Badge></div><h3 className="mt-4 text-xl font-semibold">{stage.title}</h3><p className="muted mt-2 text-sm leading-7">{stage.role}</p><dl className="mt-5 grid gap-4"><div><dt className="text-xs font-bold text-[var(--fg)]">{zh?'输入':'INPUT'}</dt><dd className="muted mt-1 text-sm leading-6">{stage.input}</dd></div><div><dt className="text-xs font-bold text-[var(--fg)]">{zh?'验证规则':'VALIDATION RULES'}</dt><dd className="muted mt-1 text-sm leading-6">{stage.rules}</dd></div><div><dt className="text-xs font-bold text-[var(--fg)]">{zh?'输出':'OUTPUT'}</dt><dd className="muted mt-1 text-sm leading-6">{stage.output}</dd></div><div className="rounded-xl bg-blue-500/[.06] p-4"><dt className="text-xs font-bold text-blue-700 dark:text-blue-300">{zh?'信任边界':'TRUST BOUNDARY'}</dt><dd className="muted mt-1 text-sm leading-6">{stage.boundary}</dd></div></dl></Card></article>)}</div></div></section>
