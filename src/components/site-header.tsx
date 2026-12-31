@@ -34,7 +34,7 @@ export function SiteHeader(){
   return (
     <header className="sticky top-0 z-50 border-b backdrop-blur-xl" style={{background:'color-mix(in srgb,var(--bg) 88%,transparent)',borderColor:'var(--line)'}}>
       <a href="#main-content" className="sr-only z-[60] rounded-md bg-blue-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
-        Skip to main content
+        {t('skipToMain')}
       </a>
       <div className="container flex h-[76px] items-center justify-between gap-5">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="CloudChainPay home">
