@@ -1,0 +1,78 @@
+name: Website CI
+on:
+  pull_request:
+  push:
+    branches: [main, rebuild/nextjs]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm ci
+      - name: Dependency audit
+        run: npm audit
+      - name: ESLint
+        run: npm run lint
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Optional OpenNext Cloudflare compatibility build (no deployment)
+        run: npx opennextjs-cloudflare build
+      - name: Build and start Docker Compose stack
+        run: docker compose up -d --build
+      - name: Wait for container health
+        run: |
+          for attempt in $(seq 1 40); do
+            if [ "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website 2>/dev/null)" = "healthy" ]; then break; fi
+            sleep 3
+          done
+          test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website)" = "healthy"
+      - name: Install Chromium for browser acceptance tests
+        run: npx playwright install --with-deps chromium
+      - name: Browser, responsive, theme and accessibility tests
+        run: npm run test:e2e
+      - name: Lighthouse performance, SEO and best-practices audit
+        run: |
+          CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          for locale in en zh; do
+            if [ "$locale" = "en" ]; then URL="http://127.0.0.1:3001/"; else URL="http://127.0.0.1:3001/zh-CN"; fi
+            for attempt in 1 2 3; do
+              npx --yes lighthouse@12.8.2 "$URL" --chrome-path="$CHROME_PATH" --only-categories=performance,seo,best-practices --output=json --output-path="/tmp/lighthouse-$locale-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet
+            done
+          done
+          node <<'NODE'
+          const fs = require('node:fs');
+          const thresholds = { performance: 0.75, seo: 0.90, 'best-practices': 0.90 };
+          const median = values => [...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
+          for (const locale of ['en', 'zh']) {
+            const reports = [1, 2, 3].map(attempt => JSON.parse(fs.readFileSync(`/tmp/lighthouse-${locale}-${attempt}.json`, 'utf8')));
+            const scores = Object.fromEntries(Object.keys(thresholds).map(key => [key, reports.map(report => report.categories[key].score)]));
+            const medians = Object.fromEntries(Object.entries(scores).map(([key, values]) => [key, median(values)]));
+            console.log(locale, { individual: scores, median: medians });
+            for (const [key, minimum] of Object.entries(thresholds)) {
+              if (medians[key] === null || medians[key] < minimum) {
+                console.error(`${locale}: median ${key} score ${medians[key]} is below ${minimum}`);
+                process.exitCode = 1;
+              }
+            }
+          }
+          NODE
+      - name: Smoke test all public routes in both locales
+        run: |
+          set -eu
+          for route in / /products /protocol /developers /about /security /roadmap; do
+            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001${route}" -o /tmp/website-en.html
+            grep -qi 'CloudChainPay' /tmp/website-en.html
+            curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001/zh-CN${route}" -o /tmp/website-zh.html
+            grep -qi 'CloudChainPay' /tmp/website-zh.html
+          done
+          curl --silent --show-error --fail --location http://127.0.0.1:3001/sitemap.xml -o /tmp/website-sitemap.xml
+          grep -q 'zh-CN' /tmp/website-sitemap.xml
+      - name: Stop Docker Compose stack
+        if: always()
+        run: docker compose down --remove-orphans
