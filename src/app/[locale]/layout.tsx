@@ -13,7 +13,7 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
   const {locale}=await params;
   if(!hasLocale(routing.locales,locale))notFound();
   const isChinese=locale==='zh-CN';
-  const title=isChinese?'CloudChainPay — 可验证的 Web3 支付':'CloudChainPay — Verifiable Web3 Payments';
+  const title=isChinese?'可验证的 Web3 支付':'Verifiable Web3 Payments';
   const description=isChinese
     ?'面向 Web3 支付的开放验证基础设施，支持结构化支付意图、可移植收据与商户自主身份。'
     :'Open infrastructure for verifiable Web3 payments, structured payment intents, portable receipts, and merchant-controlled identity.';
