@@ -60,7 +60,7 @@ export function SiteHeader(){
           </button>
         </div>
       </div>
-      <nav id="mobile-navigation" aria-label={t('primaryNavigation')} hidden={!open} className="container flex flex-col gap-4 border-t py-5 text-sm xl:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>
+      <nav id="mobile-navigation" aria-label={t('primaryNavigation')} hidden={!open} className={`container ${open?'flex':'hidden'} flex-col gap-4 border-t py-5 text-sm xl:hidden`} style={{borderColor:'var(--line)'}}>{navigation}</nav>
     </header>
   );
 }
