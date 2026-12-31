@@ -170,7 +170,7 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await page.goto('/');
   const scenario=page.locator('#scenario');
   await expect(scenario).toBeVisible();
-  const chooseScenario=async(label:string)=>{await scenario.click();await page.getByRole('option',{name:label}).click();};
+  const chooseScenario=async(label:string)=>{await scenario.selectOption({label});};
   await chooseScenario('Exact payment');
   await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
   await chooseScenario('Partial payment');
