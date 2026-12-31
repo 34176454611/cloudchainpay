@@ -28,7 +28,7 @@ export default async function ProductsPage(){
   eyebrow:'产品架构',title:'六个清晰边界，构成开放支付验证体系。',
   intro:'CloudChainPay 不以仓库数量定义产品。每个产品边界都有明确职责，并区分开放协议能力、可独立运行的验证能力与可商业化运营的服务。',
   core:'战略核心',services:'支付与商户服务',ecosystem:'开发者与公共入口',
-  stage:{planned:'尚未开始实现',architecture:'架构已定义 / 契约未冻结',available:'已实现：当前官网'},
+  stage:{planned:'尚未开始实现',architecture:'架构草案 / 契约未冻结',available:'预览分支已实现 / 待本地验收'},
   dec:'去中心化边界',noteTitle:'产品状态与信任边界',
   note:'本目录描述目标产品架构，不表示所有子系统已经开发完成或投入生产。官方 API、Portal 与 Hosted Checkout 可以由服务商运营，但不能控制资金、垄断验证结论或成为历史 Receipt 的唯一验证入口。协议与基础验证规则应允许第三方独立实现。',
   docs:'查看架构总纲',roadmap:'查看开发路线图'
@@ -36,7 +36,7 @@ export default async function ProductsPage(){
   eyebrow:'PRODUCT ARCHITECTURE',title:'Six clear boundaries. One open payment verification system.',
   intro:'CloudChainPay is not defined by the number of repositories. Each product boundary has a distinct responsibility, separating open protocol capabilities, independently runnable verification and commercially operated services.',
   core:'Strategic core',services:'Payment and merchant services',ecosystem:'Developer and public entry points',
-  stage:{planned:'Not started',architecture:'Architecture documented / contract not frozen',available:'Implemented: current website'},
+  stage:{planned:'Not started',architecture:'Architecture draft / contract not frozen',available:'Implemented on preview branch / local acceptance pending'},
   dec:'Decentralization boundary',noteTitle:'Product status and trust boundaries',
   note:'This catalogue describes the target product architecture; it does not claim that every subsystem is implemented or production-ready. The official API, Portal and hosted checkout may be operated as services, but must not control funds, monopolize verification outcomes or become the only way to verify historical receipts. Protocol contracts and foundational verification rules must remain independently implementable.',
   docs:'Read the architecture overview',roadmap:'View development roadmap'
