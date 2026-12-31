@@ -53,13 +53,15 @@ test('reduced-motion preference suppresses decorative animation',async({page})=>
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
+  const failures=[];
   for(const route of routes){
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
-      expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),`${localePath} accessibility violations`).toEqual([]);
+      if(results.violations.length)failures.push({route:localePath,violations:results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))}))});
     }
   }
+  expect(failures,'light theme WCAG violations').toEqual([]);
 });
 
 test('internal navigation targets only implemented public routes',async({page})=>{
