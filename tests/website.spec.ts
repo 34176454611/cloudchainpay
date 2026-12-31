@@ -74,6 +74,7 @@ test('reduced-motion preference suppresses decorative animation',async({page})=>
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
   const failures=[];
   for(const route of routes){
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
@@ -100,6 +101,7 @@ test('internal navigation targets only implemented public routes',async({page})=
 });
 
 test('dark theme pages pass automated WCAG accessibility checks',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   await page.evaluate(()=>localStorage.setItem('theme','dark'));
   await page.reload();
