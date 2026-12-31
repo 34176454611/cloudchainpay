@@ -25,9 +25,9 @@ export function SiteHeader(){
 
   const navigation=(
     <>
-      <a href="#platform" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</a>
-      <a href="#ecosystem" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</a>
-      <a href="#developers" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</a>
+      <Link href="/products" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</Link>
+      <Link href="/protocol" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
+      <Link href="/developers" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
     </>
   );
 
