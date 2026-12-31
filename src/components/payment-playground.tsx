@@ -62,10 +62,10 @@ export function PaymentPlayground({zh}:{zh:boolean}){
      <SelectContent>{scenarios.map(s=><SelectItem key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</SelectItem>)}</SelectContent>
     </Select>
     <div className="mt-7 grid grid-cols-2 gap-3">
-     <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></div>
-     <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.observed}</span><strong className="mt-2 block text-2xl">{current.received}</strong></div>
-     <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{labels.txs}</span><strong className="mt-2 block text-2xl">{current.txs}</strong></div>
-     <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{zh?"唯一性":"Unique"}</span><strong className="mt-2 block text-sm">{current.unique?(zh?"通过":"Pass"):(zh?"冲突":"Conflict")}</strong></div>
+     <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></Card>
+     <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.observed}</span><strong className="mt-2 block text-2xl">{current.received}</strong></Card>
+     <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.txs}</span><strong className="mt-2 block text-2xl">{current.txs}</strong></Card>
+     <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{zh?"唯一性":"Unique"}</span><strong className="mt-2 block text-sm">{current.unique?(zh?"通过":"Pass"):(zh?"冲突":"Conflict")}</strong></Card>
     </div>
     <div className="mt-5 flex flex-wrap gap-2 text-[11px]"><Badge variant="outline">{current.beforeExpiry?(zh?"有效期内":"Within expiry"):(zh?"已过期":"Expired")}</Badge><Badge variant="outline">{current.finalized?(zh?"已最终确认":"Finalised"):(zh?"未最终确认":"Not finalised")}</Badge><Badge variant="outline">{current.binding?(zh?"绑定匹配":"Binding match"):(zh?"绑定不匹配":"Binding mismatch")}</Badge></div>
    </Card>
