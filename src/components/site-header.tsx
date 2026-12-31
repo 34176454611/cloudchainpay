@@ -26,8 +26,8 @@ export function SiteHeader(){
  function toggleTheme(){setTheme(theme==='dark'?'light':'dark');}
  const navigation=<>
   <Link href="/docs" aria-current={pathname.startsWith("/docs")?"page":undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t("docs")}</Link>
-  <Link href="/protocol" aria-current={pathname==='/protocol'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
   <Link href="/developers" aria-current={pathname==='/developers'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
+  <Link href="/protocol" aria-current={pathname==='/protocol'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
   <Link href="/security" aria-current={pathname==='/security'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('security')}</Link>
   <Link href="/roadmap" aria-current={pathname==='/roadmap'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('roadmap')}</Link>
  </>;
