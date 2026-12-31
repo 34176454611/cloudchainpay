@@ -27,8 +27,26 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
   await page.goto('/zh-CN/');
   const visualZh=page.getByRole('region',{name:'支付验证如何工作'});
   await expect(visualZh).toBeVisible();
-  for(const label of ['支付意图','公共区块链','独立验证','可移植 Receipt']){
+  for(const label of ['支付意图','公共区块链','独立验证','可移植收据']){
     await expect(visualZh.getByText(label,{exact:true})).toBeVisible();
+  }
+});
+
+
+test('homepage presents the five-stage payment pipeline and portable history',async({page})=>{
+  await page.goto('/');
+  const pipeline=page.getByRole('region',{name:'END-TO-END PAYMENT PIPELINE'});
+  await expect(pipeline).toBeVisible();
+  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
+    await expect(pipeline.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
+  }
+  await pipeline.getByRole('tab',{name:/Evidence/}).click();
+  await expect(pipeline.getByRole('heading',{name:'Evidence Collection'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
+  await page.goto('/zh-CN/');
+  await expect(page.getByRole('heading',{name:'你的支付历史，始终属于你。'})).toBeVisible();
+  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
+    await expect(page.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
   }
 });
 
