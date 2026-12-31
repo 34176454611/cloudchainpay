@@ -43,7 +43,7 @@ export function SiteHeader(){
         {t('skipToMain')}
       </a>
       <div className="container flex h-[76px] items-center justify-between gap-2">
-        <Link href="/" className="flex shrink-0 items-center gap-1 sm:gap-2" aria-label={t('home')}>
+        <Link href="/" className="flex shrink-0 items-center gap-1 sm:gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
           <span className="hidden min-[360px]:inline text-[15px] font-semibold tracking-tight sm:text-[17px]">CloudChainPay</span>
         </Link>
