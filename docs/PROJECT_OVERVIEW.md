@@ -9,33 +9,62 @@ This repository contains the public CloudChainPay website. It is the ecosystem e
 
 It is a presentation and documentation layer, not the payment engine. The main repository is the canonical source for the public website and the current product architecture. Historical API, Protocol and Merchant repositories are legacy implementation references only; they are not the technical baseline for future rebuilds. The website must not present their old branches as current product entry points.
 
-## 2. V1.0 information architecture
+## 2. Twelve ecosystem components and four-layer architecture
 
-The public site provides English and Simplified Chinese versions of these sections:
+CloudChainPay has 12 numbered ecosystem components, organized into four architectural layers. The 12 components are stable product/capability boundaries; the four layers are an organizational view; repositories and deployable services are implementation units. These must not be treated as interchangeable. Twelve components do not imply twelve repositories or microservices.
 
-| Section | Responsibility |
-|---|---|
-| Home | Project positioning, value proposition and ecosystem entry point |
-| Products | Catalogue of six product boundaries |
-| Protocol | Protocol concepts, architecture and implementation boundaries |
-| Developers | Technical entry points and developer resources |
-| About | Project background, goals and principles |
-| Security | Security posture, verification boundaries and responsible claims |
-| Roadmap | Planned development direction and status |
+| Layer | Components | Nature |
+|---|---|---|
+| Products | 01 P2P Payment; 02 Merchant Payments; 11 Payment Explorer | User-facing products for individuals, merchants and public discovery |
+| Developer | 10 Developer Platform | Developer-facing product and integration toolchain |
+| Protocol & Verification | 03 Payment Protocol; 05 Verification Engine; 06 Payment Proof; 09 Identity | Open contracts, deterministic verification, portable evidence and identity claims |
+| Network & Infrastructure | 04 Wallet Adapters; 07 Verification Network; 08 Relay Network; 12 Infrastructure | Wallet/client compatibility, independent operators, discovery/relay and self-hosted runtime |
 
-The product catalogue distinguishes strategic core, operated services and public developer entry points. Decentralization descriptions explain trust boundaries; they are not security certifications or guarantees.
+### 2.1 Product and developer boundaries
+
+Products are products: P2P Payment, Merchant Payments and Payment Explorer have distinct users, workflows and product acceptance criteria. They may share the Payment Intent model, protocol, chain adapters, Verification Engine and Payment Proof.
+
+Developer is developer: Developer Platform serves integrators and builders through API/OpenAPI references, SDKs, CLI, examples, webhook tooling, sandbox/test vectors and compatibility suites. It is not a sub-feature of Merchant Payments and is not the Merchant Portal.
+
+Protocol, Verification Engine, Payment Proof and Identity are foundational technical capabilities shared across products. Wallet adapters and runtime infrastructure are shared network/infrastructure capabilities. Components can share code without losing their independent responsibility boundaries.
+
+### 2.2 Current implementation status (as of 2026-12-31)
+
+These are evidence-based stages, not marketing labels. A repository, page, README or architecture draft does not prove product completion or production readiness.
+
+| No. | Component | Current stage | Repository / implementation mapping |
+|---|---|---|---|
+| 01 | P2P Payment | Planned | No separately accepted P2P product. Reuse shared protocol, verification and proof capabilities. |
+| 02 | Merchant Payments | Repository exists; partial implementation | `cloudchainpay-merchant` and `cloudchainpay-api`; merchant and payment workflows still require acceptance. |
+| 03 | Payment Protocol | Repository exists; specification/reference work in progress | `cloudchainpay-protocol`; schema and reference work exist, but protocol freeze and Registry production deployment are not established. |
+| 04 | Wallet Adapters | Planned | No accepted standalone adapter product; build reusable client/library modules first. |
+| 05 | Verification Engine | Partial API implementation | Primarily `cloudchainpay-api`; must be independently testable and reproducible. Production verification gates remain unresolved. |
+| 06 | Payment Proof | Partial protocol implementation | `cloudchainpay-protocol` formats/rules plus API issuance/export integration; independent verification and cross-language contract freeze remain acceptance work. |
+| 07 | Verification Network | Research | No production multi-operator network. |
+| 08 | Relay Network | Research | No deployed peer discovery/relay network. |
+| 09 | Identity | Planned | Domain-control challenge work exists in Core API, but complete merchant/operator identity and portable claim model are not accepted. Domain control is not KYC. |
+| 10 | Developer Platform | GitHub documentation and entry points exist; platform incomplete | Website Developers entry and GitHub docs exist; no complete released SDK suite, CLI, developer console or full API reference is evidenced. |
+| 11 | Payment Explorer | Planned | No accepted public explorer. Discovery/indexed data must be distinguished from independently verified facts. |
+| 12 | Infrastructure | Partial implementation | Dockerized API/runtime and early chain-observation work exist; production-grade adapters, resilient multi-provider operation and complete self-hosting docs remain unaccepted. |
+
+Status vocabulary: Planned, Research, GitHub/Documentation, Repository exists, Partial implementation, In development, Tested and Production verified. Every status change must record its date, evidence, tested revision/environment and remaining gaps.
+
+The detailed responsibilities, trust boundaries, dependencies, repository map and acceptance criteria are maintained in [PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md).
 
 ## 3. Design system and user experience
 
-- Visual direction: premium fintech combined with clear Web3 / infrastructure language; graphite and warm ivory surfaces with copper accents, reserving green for verified evidence. Do not imitate the palette of paidonchain.dev.
+- Visual direction: premium fintech combined with clear Web3/infrastructure language; graphite and warm ivory surfaces with copper accents, reserving green for verified evidence. Do not imitate the palette of paidonchain.dev.
+- Overall experience: visually concise and uncluttered, but not static or sterile. Use rich, carefully art-directed motion to create depth, continuity, responsiveness and a premium sense of craft.
+- Motion is a positive design requirement, not something to minimize by default. Use purposeful page/section transitions, scroll reveals, restrained layered parallax/depth, ambient gradient/light movement, animated payment/verification diagrams, micro-interactions, hover/focus feedback, loading/progress states and natural easing/spring behavior where they improve comprehension or feedback.
+- Motion must remain intentional: no gratuitous looping, excessive bounce, flashing, competing animations or movement that obscures content. Visual simplicity comes from clear hierarchy and composition, not from removing all movement.
+- Prefer compositor-friendly transform/opacity animation; avoid layout thrashing, content jumps and expensive main-thread effects. Aim for fluid motion near 60fps on target devices and validate with browser performance testing.
+- Implement a complete `prefers-reduced-motion` alternative: disable nonessential parallax, auto-loops and large spatial movement while preserving essential state communication, focus feedback and task completion. Reduced-motion support must not make the default experience static or visually underdeveloped.
 - Responsive layouts for desktop, tablet and mobile.
 - English is the default locale at `/`; Simplified Chinese is served at `/zh-CN/`.
-- Light theme is the default; a site-wide dark theme is also available.
-- Theme preference persists between visits.
-- Motion supports hierarchy and interaction while respecting reduced-motion preferences.
+- Light theme is the default; a site-wide dark theme is also available and persists between visits.
 - The homepage includes a client-side payment verification playground with exact, partial, excess, duplicate, split, expired, unfinalised, reorg, binding-mismatch and conflicting-source scenarios. It is explicitly illustrative and does not query RPCs or issue real receipts.
 - A conceptual architecture diagram distinguishes public chain/RPC sources, Observer/Adapter, Independent Verifier and portable Receipt; official API orchestration is not a trust anchor.
-- Navigation includes a keyboard-accessible product mega menu, visible focus, semantic page landmarks and mobile navigation.
+- Navigation includes keyboard-accessible product navigation, visible focus, semantic page landmarks and mobile navigation.
 - Localized metadata and a bilingual sitemap support search discovery.
 
 ## 4. Technology stack
@@ -99,16 +128,24 @@ Passing CI means the tested revision passed those automated gates. It is not a s
 
 ## 7. Current public product status (website branch)
 
-| Product | Evidence-backed status | Public wording |
-|---|---|---|
-| Official Website | Implemented in this repository; local Docker acceptance pending for this branch | Current website |
-| Protocol | Architecture documented in the draft architecture PR; protocol contracts not frozen | Architecture documented / contract not frozen |
-| Independent Verifier | No implementation or release evidence in the main repository | Not started |
-| Payment Infrastructure | Target architecture described; no new implementation baseline approved | Not started |
-| Merchant & Checkout | Target product boundary described; no new implementation baseline approved | Not started |
-| Developer Ecosystem | Introductory developer page only; no released SDK, OpenAPI reference, Quickstart, webhook examples or CLI | Not started |
+The public architecture register contains 12 ecosystem components. The detailed status register is in [PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md); the website must render the same component numbering and status vocabulary when its product catalogue is updated.
 
-The playground is a deterministic front-end illustration, not a protocol implementation. Its conservative demo rules are not normative. Receipt fields, canonicalization, hash/signature rules, signature domain separation, key rotation and cross-language vectors remain a protocol-freeze task; the website must not publish invented fields as a formal Receipt schema.
+Current evidence-backed summary:
+
+- 01 P2P Payment — Planned.
+- 02 Merchant Payments — repositories exist; partial implementation.
+- 03 Payment Protocol — repository exists; specification/reference work in progress.
+- 04 Wallet Adapters — Planned.
+- 05 Verification Engine — partial API implementation.
+- 06 Payment Proof — partial protocol implementation.
+- 07 Verification Network — Research.
+- 08 Relay Network — Research.
+- 09 Identity — Planned; domain-control challenge work is not a complete identity system.
+- 10 Developer Platform — GitHub documentation/entry points exist; platform incomplete.
+- 11 Payment Explorer — Planned.
+- 12 Infrastructure — partial implementation; production-grade adapters and complete self-hosting acceptance remain open.
+
+The website's presentation layer is not evidence that a backend product is implemented. A playground is a deterministic front-end illustration, not a protocol implementation. Receipt fields, canonicalization, hash/signature rules, signature domain separation, key rotation and cross-language vectors remain protocol-freeze requirements unless the protocol repository proves otherwise.
 
 ## 8. Product truth and technical boundaries
 
