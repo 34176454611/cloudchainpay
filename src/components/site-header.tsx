@@ -4,7 +4,7 @@ import {Globe2,Menu,Moon,Sun,X} from 'lucide-react';
 import {useLocale,useTranslations} from 'next-intl';
 import {useTheme} from 'next-themes';
 import {usePathname,useRouter,Link} from '@/i18n/navigation';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 
 export function SiteHeader(){
   const t=useTranslations('nav');
@@ -13,8 +13,9 @@ export function SiteHeader(){
   const router=useRouter();
   const pathname=usePathname();
   const [open,setOpen]=useState(false);
+  const menuButtonRef=useRef<HTMLButtonElement>(null);
 
-  useEffect(()=>{if(!open)return;function onKeyDown(event:KeyboardEvent){if(event.key==='Escape')setOpen(false);}window.addEventListener('keydown',onKeyDown);return ()=>window.removeEventListener('keydown',onKeyDown);},[open]);
+  useEffect(()=>{if(!open)return;function onKeyDown(event:KeyboardEvent){if(event.key==='Escape'){setOpen(false);menuButtonRef.current?.focus();}}window.addEventListener('keydown',onKeyDown);return ()=>window.removeEventListener('keydown',onKeyDown);},[open]);
 
   function switchLocale(){
     setOpen(false);
@@ -51,7 +52,7 @@ export function SiteHeader(){
           <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             {theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}
           </button>
-          <button type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden" style={{borderColor:'var(--line)'}}>
+          <button ref={menuButtonRef} type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden" style={{borderColor:'var(--line)'}}>
             {open?<X size={18}/>:<Menu size={18}/>}
           </button>
         </div>
