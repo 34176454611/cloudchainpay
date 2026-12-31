@@ -46,4 +46,5 @@ These custom compositions should reuse shadcn/ui primitives for surrounding cont
 - Use the shared semantic theme tokens rather than hard-coded light-only surfaces.
 - Keep all user-facing content localized in English and Simplified Chinese.
 - Use a component only where the interaction or information pattern requires it; do not add components merely to inflate an adoption count.
+- Do not introduce native `<button>`, `<input>`, `<select>`, `<textarea>`, `<details>` or raw table markup for shared UI patterns; use the corresponding shadcn/ui component. Semantic document elements such as `section`, `article`, `nav`, `dl` and `table` content structures remain appropriate when they are not reimplementing a component.
 - A custom brand treatment may adjust spacing, color, radius and animation, but must preserve the official component's behavior and accessibility contract.
