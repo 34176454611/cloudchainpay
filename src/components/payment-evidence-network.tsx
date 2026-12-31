@@ -5,12 +5,6 @@ import {Check, FileCheck2, Fingerprint, Network, ShieldCheck} from "lucide-react
 
 type Props = {zh: boolean};
 
-const chains = [
-  {name:"Ethereum",symbol:"ETH",tone:"eth",detail:"EVM · Public chain"},
-  {name:"TRON",symbol:"TRX",tone:"tron",detail:"TRON · Public chain"},
-  {name:"BNB Chain",symbol:"BNB",tone:"bnb",detail:"EVM · Public chain"}
-];
-
 export function PaymentEvidenceNetwork({zh}:Props){
   const [phase,setPhase] = useState(0);
   useEffect(()=>{
