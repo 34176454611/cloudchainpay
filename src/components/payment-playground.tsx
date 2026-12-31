@@ -6,7 +6,6 @@ import {Badge} from '@/components/primitives';
 import {Card} from '@/components/primitives';
 import {Alert,AlertDescription,AlertTitle} from '@/components/primitives';
 import {Label} from '@/components/primitives';
-import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/primitives';
 
 type Outcome = "VERIFIED" | "INVALID" | "INDETERMINATE";
 type Scenario = {id:string;label:string;received:string;txs:number;unique:boolean;beforeExpiry:boolean;finalized:boolean;binding:boolean;reorg:boolean;sourceConflict:boolean;note:string};
