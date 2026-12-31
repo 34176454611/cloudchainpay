@@ -40,7 +40,7 @@ test('homepage payment pipeline pins its visual and follows all five scroll stag
   await expect(pipeline.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Evidence Collection'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
-    await expect(pipeline.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(pipeline.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
   }
   await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
@@ -49,7 +49,7 @@ test('homepage payment pipeline pins its visual and follows all five scroll stag
   await expect(pipelineZh.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','证据采集'],['verify','独立验证'],['receipt','可移植收据']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
-    await expect(pipelineZh.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(pipelineZh.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
   }
 });
 test('hero network animation respects reduced motion',async({page})=>{
