@@ -25,6 +25,19 @@ export function PaymentPipeline({zh}:{zh:boolean}){
   {id:'verify',title:'Independent Verification',short:'Verify',summary:'Compare chain evidence against the Payment Intent, field by field.',input:'Intent, evidence bundle, versioned rules, finality policy and independent data sources.',checks:['Network, asset, recipient and amount match','Order binding, uniqueness and expiry hold','Reorgs and source conflicts are handled conservatively'],output:'VERIFIED, INVALID or INDETERMINATE.',code:'{\n  "status": "VERIFIED",\n  "checks": {\n    "network": true,\n    "asset": true,\n    "recipient": true,\n    "amount": true,\n    "intent_binding": true,\n    "finality": true\n  }\n}',log:'Independent verifier\n→ rules evaluated\n→ result: VERIFIED (demo)'},
   {id:'receipt',title:'Portable Receipt',short:'Receipt',summary:'Create a payment record that can be retained, transferred and re-checked.',input:'Intent reference, evidence references, verification result, protocol version and integrity material.',checks:['Receipt content and version are explicit','Signature follows the frozen protocol rules','Chain evidence can be independently retrieved'],output:'An exportable receipt for independent third-party review.',code:'{\n  "type": "PortablePaymentReceipt",\n  "protocol_version": "draft",\n  "verification": "VERIFIED",\n  "evidence_ref": "chain:base/tx:0x…",\n  "signature": "defined-by-frozen-protocol"\n}',log:'Receipt exported\n→ offline integrity check\n→ independent chain re-check'}
  ],[zh]);
+ const snippets=useMemo<Record<string,string>>(()=>zh?{
+  intent:'const intent = {\\n  merchant: merchantId,\\n  chain: "base",\\n  asset: "USDC",\\n  amount: "19.00",\\n  orderId\\n};',
+  transfer:'const txHash = await wallet.sendTransfer({\\n  to: intent.recipient,\\n  asset: intent.asset,\\n  amount: intent.amount\\n});',
+  evidence:'const evidence = await observer.getEvidence({\\n  chain: intent.chain,\\n  txHash\\n});',
+  verify:'const result = await independentVerifier.verify({\\n  intent,\\n  evidence,\\n  policyVersion\\n});\\nif (result.status !== "VERIFIED") {\\n  // Do not fulfill on uncertainty.\\n}',
+  receipt:'const receipt = createPortableReceipt({\\n  intent, evidence, result, protocolVersion\\n});\\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
+ }:{
+  intent:'const intent = {\\n  merchant: merchantId,\\n  chain: "base",\\n  asset: "USDC",\\n  amount: "19.00",\\n  orderId\\n};',
+  transfer:'const txHash = await wallet.sendTransfer({\\n  to: intent.recipient,\\n  asset: intent.asset,\\n  amount: intent.amount\\n});',
+  evidence:'const evidence = await observer.getEvidence({\\n  chain: intent.chain,\\n  txHash\\n});',
+  verify:'const result = await independentVerifier.verify({\\n  intent,\\n  evidence,\\n  policyVersion\\n});\\nif (result.status !== "VERIFIED") {\\n  // Never fulfill on uncertainty.\\n}',
+  receipt:'const receipt = createPortableReceipt({\\n  intent, evidence, result, protocolVersion\\n});\\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
+ },[zh]);
  const [active,setActive]=useState('intent');
  const [playing,setPlaying]=useState(true);
  useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,stages]);
@@ -54,7 +67,8 @@ export function PaymentPipeline({zh}:{zh:boolean}){
        </div>
        <div className="overflow-hidden rounded-xl border border-slate-800 bg-[#0b1220] text-slate-100">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3"><div className="flex items-center gap-2 text-xs font-semibold"><Code2 size={14}/>{zh?'技术数据 / JSON':'TECHNICAL DATA / JSON'}</div><Badge variant="outline" className="border-white/20 text-slate-300">{zh?'示例':'ILLUSTRATIVE'}</Badge></div>
-        <pre className="min-h-[250px] overflow-x-auto p-4 text-[11px] leading-6 text-sky-100 sm:p-5 sm:text-xs"><code>{stage.code}</code></pre>
+        <pre className="min-h-[220px] overflow-x-auto p-4 text-[11px] leading-6 text-sky-100 sm:p-5 sm:text-xs"><code>{stage.code}</code></pre>
+        <div className="border-t border-white/10 px-4 py-4"><p className="mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[.13em] text-blue-300"><Code2 size={13}/>{zh?'集成伪代码 · 非已发布 SDK/API':'INTEGRATION PSEUDOCODE · NOT A RELEASED SDK/API'}</p><pre className="overflow-x-auto whitespace-pre-wrap text-[11px] leading-5 text-slate-200">{snippets[stage.id]}</pre></div>
         <div className="border-t border-white/10 px-4 py-4"><p className="mb-2 flex items-center gap-2 text-[10px] font-bold tracking-[.13em] text-emerald-300"><Wallet size={13}/>{zh?'传输日志':'PROCESS LOG'}</p><pre className="whitespace-pre-wrap text-[11px] leading-5 text-slate-300">{stage.log}</pre></div>
        </div>
       </div>
