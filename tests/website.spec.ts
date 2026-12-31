@@ -78,6 +78,7 @@ test('public pages pass automated WCAG accessibility checks',async({page})=>{
   for(const route of routes){
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
+      await page.waitForTimeout(400);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       if(results.violations.length)failures.push({route:localePath,violations:results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))}))});
     }
@@ -108,6 +109,7 @@ test('dark theme pages pass automated WCAG accessibility checks',async({page})=>
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
       await expect(page.locator('html')).toHaveClass(/dark/);
+      await page.waitForTimeout(400);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       if(results.violations.length)failures.push({route:localePath,violations:results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))}))});
     }
@@ -150,7 +152,7 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await scenario.selectOption('partial');
   await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('over');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('duplicate');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
   await scenario.selectOption('split');
@@ -160,7 +162,7 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await scenario.selectOption('reorg');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
   await scenario.selectOption('binding');
-  await expect(page.getByText('INVALID',{exact:true})).toBeVisible();
+  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('conflict');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
 });
