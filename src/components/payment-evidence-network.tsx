@@ -30,7 +30,7 @@ export function PaymentEvidenceNetwork({zh}:{zh:boolean}){
   footer:"Verification does not depend on the CloudChainPay API staying online",active:"DEMO STAGE"
  };
  const icons=[Wallet,Blocks,CheckCircle2,FileCheck2];
- return <section className="ccp-hero-visual" aria-label={copy.eyebrow}>
+ return <section className="ccp-hero-visual" role="region" aria-label={copy.eyebrow}>
   <style>{`
    .ccp-hero-visual{position:relative;width:100%;max-width:540px;margin-inline:auto;color:var(--fg);isolation:isolate}
    .ccp-hv-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 19px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
