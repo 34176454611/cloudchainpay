@@ -15,7 +15,7 @@ The project includes the official shadcn/ui source components for:
 - Pagination, Popover, Progress, Radio Group, Scroll Area, Select, Separator, Sheet
 - Skeleton, Sonner, Switch, Table, Tabs, Textarea, Tooltip, Toggle and Toggle Group
 
-Install or refresh the set with `npm run ui:sync`. Refresh the core primitives with `npm run ui:sync:core`. Keep the lockfile committed after any dependency change.
+Add missing components with `npm run ui:add:components`, or add the core set with `npm run ui:add:core`. These commands do not use `--overwrite`; review and reconcile updates to existing customized components manually. Keep the lockfile committed after any dependency change.
 
 ## Current website usage
 
