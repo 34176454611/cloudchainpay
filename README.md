@@ -4,7 +4,7 @@ The CloudChainPay ecosystem entry point. Built with Next.js App Router, TypeScri
 
 ## Local testing and operation (Docker-first)
 
-Docker Compose is the supported default for local development, integration testing and repeatable runtime checks.
+Docker Compose is the supported default for local development, integration testing and repeatable runtime checks. Dependency resolution is committed in package-lock.json and both CI and Docker builds use npm ci.
 
 ```bash
 docker compose up --build -d
