@@ -55,21 +55,21 @@ export function PaymentPlayground({zh}:{zh:boolean}){
  return <section id="playground" className="container py-24 sm:py-28">
   <div className="max-w-3xl"><p className="v1-kicker">{zh?"可交互验证":"INTERACTIVE EXPLORATION"}</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{labels.title}</h2><p className="muted mt-5 leading-8">{labels.intro}</p></div>
   <div className="mt-10 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
-   <Card className="h-full p-6">
+   <Card className="h-full gap-0 p-6">
     <Label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</Label>
     <Select value={id} onValueChange={setId}>
      <SelectTrigger id="scenario" className="mt-3 w-full"><SelectValue placeholder={labels.select}/></SelectTrigger>
      <SelectContent>{scenarios.map(s=><SelectItem key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</SelectItem>)}</SelectContent>
     </Select>
     <div className="mt-7 grid grid-cols-2 gap-3">
-     <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></Card>
+     <Card className="gap-0 border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></Card>
      <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.observed}</span><strong className="mt-2 block text-2xl">{current.received}</strong></Card>
      <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.txs}</span><strong className="mt-2 block text-2xl">{current.txs}</strong></Card>
      <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{zh?"唯一性":"Unique"}</span><strong className="mt-2 block text-sm">{current.unique?(zh?"通过":"Pass"):(zh?"冲突":"Conflict")}</strong></Card>
     </div>
     <div className="mt-5 flex flex-wrap gap-2 text-[11px]"><Badge variant="outline">{current.beforeExpiry?(zh?"有效期内":"Within expiry"):(zh?"已过期":"Expired")}</Badge><Badge variant="outline">{current.finalized?(zh?"已最终确认":"Finalised"):(zh?"未最终确认":"Not finalised")}</Badge><Badge variant="outline">{current.binding?(zh?"绑定匹配":"Binding match"):(zh?"绑定不匹配":"Binding mismatch")}</Badge></div>
    </Card>
-   <Card className="h-full p-6 sm:p-8">
+   <Card className="h-full gap-0 p-6 sm:p-8">
     <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold tracking-[.16em] text-[var(--muted)]">{labels.status}</span><Badge variant="secondary" className={"flex items-center gap-2 px-3 py-1 "+tone}><Icon size={18}/>{zh?({VERIFIED:"已满足（VERIFIED）",INVALID:"证据不匹配（INVALID）",INDETERMINATE:"证据待确认（INDETERMINATE）"} as const)[outcome]:outcome}</Badge></div>
     <h3 className={"mt-4 text-2xl font-semibold "+tone}>{labels.result[outcome]}</h3>
     <p className="muted mt-3 text-sm leading-7">{zh?scenarioNotes[current.id]:current.note}</p>
@@ -89,11 +89,11 @@ export function PaymentPlayground({zh}:{zh:boolean}){
     </div></div>
    </Card>
   </div>
-  <div className="mt-6 grid gap-3 sm:grid-cols-5">{stage.map((s,i)=>{const icons=[FileCheck2,Network,Database,ShieldCheck,GitBranch];const I=icons[i];return <Card key={s} className="h-full p-4"><I size={18} className="text-[var(--accent)]"/><p className="mt-3 text-xs font-semibold">{s}</p><span className="muted mt-1 block text-[10px]">0{i+1}</span></Card>})}</div>
+  <div className="mt-6 grid gap-3 sm:grid-cols-5">{stage.map((s,i)=>{const icons=[FileCheck2,Network,Database,ShieldCheck,GitBranch];const I=icons[i];return <Card key={s} className="h-full gap-0 p-4"><I size={18} className="text-[var(--accent)]"/><p className="mt-3 text-xs font-semibold">{s}</p><span className="muted mt-1 block text-[10px]">0{i+1}</span></Card>})}</div>
   <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
    <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="v1-kicker">{zh?"技术架构 / 证据路径":"TECHNICAL ARCHITECTURE / EVIDENCE PATH"}</p><h3 className="mt-3 text-xl font-semibold">{zh?"数据源可替换，验证规则可独立复核":"Replaceable data sources. Independently reviewable rules."}</h3></div><Badge variant="outline">{zh?"概念架构":"CONCEPTUAL"}</Badge></div>
    <div className="mt-7 grid gap-3 md:grid-cols-4">
-    {[{n:zh?"公共链 / RPC":"Public chains / RPC",d:zh?"节点、区块、交易与日志":"Nodes, blocks, transactions and logs",i:Network},{n:zh?"观察器 / 链适配器":"Observer / Adapter",d:zh?"采集、解析、标注来源与最终性":"Collect, parse and label provenance / finality",i:Database},{n:zh?"独立验证器":"Independent verifier",d:zh?"校验支付意图绑定、规则与证据":"检查支付意图绑定、规则与证据",i:ShieldCheck},{n:zh?"可移植收据":"Portable Receipt",d:zh?"可导出、可独立复核":"Exportable and independently inspectable",i:FileCheck2}].map((n,i)=>{const I=n.i;return <Card key={n.n} className="relative h-full p-4"><I size={19} className="text-[var(--accent)]"/><h4 className="mt-3 text-sm font-semibold">{n.n}</h4><p className="muted mt-2 text-xs leading-5">{n.d}</p>{i<3?<span className="absolute -right-2 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--accent)] md:flex">›</span>:null}</Card>})}
+    {[{n:zh?"公共链 / RPC":"Public chains / RPC",d:zh?"节点、区块、交易与日志":"Nodes, blocks, transactions and logs",i:Network},{n:zh?"观察器 / 链适配器":"Observer / Adapter",d:zh?"采集、解析、标注来源与最终性":"Collect, parse and label provenance / finality",i:Database},{n:zh?"独立验证器":"Independent verifier",d:zh?"校验支付意图绑定、规则与证据":"检查支付意图绑定、规则与证据",i:ShieldCheck},{n:zh?"可移植收据":"Portable Receipt",d:zh?"可导出、可独立复核":"Exportable and independently inspectable",i:FileCheck2}].map((n,i)=>{const I=n.i;return <Card key={n.n} className="relative h-full gap-0 p-4"><I size={19} className="text-[var(--accent)]"/><h4 className="mt-3 text-sm font-semibold">{n.n}</h4><p className="muted mt-2 text-xs leading-5">{n.d}</p>{i<3?<span className="absolute -right-2 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[var(--accent)] md:flex">›</span>:null}</Card>})}
    </div>
    <div className="mt-4 rounded-xl bg-[var(--bg)] p-4"><p className="text-xs font-semibold">{zh?"官方服务的边界":"Official service boundary"}</p><p className="muted mt-2 text-xs leading-6">{zh?"官方 API 可以编排请求、缓存观察结果并签发服务声明，但不能成为独立验证的唯一数据源。验证器应允许接入独立 RPC 节点 / 观察器，并对来源冲突返回 INDETERMINATE。":"The official API may orchestrate requests, cache observations and issue service claims, but cannot be the sole source for independent verification. Verifiers should accept independent RPC / observer inputs and return INDETERMINATE when sources conflict."}</p></div>
   </section>
