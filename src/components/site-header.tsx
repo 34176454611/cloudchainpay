@@ -28,12 +28,12 @@ export function SiteHeader(){
 
   const navigation=(
     <>
-      <Link href="/products" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</Link>
-      <Link href="/protocol" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
-      <Link href="/developers" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
-      <Link href="/about" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('about')}</Link>
-      <Link href="/security" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('security')}</Link>
-      <Link href="/roadmap" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('roadmap')}</Link>
+      <Link href="/products" aria-current={pathname==='/products'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</Link>
+      <Link href="/protocol" aria-current={pathname==='/protocol'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
+      <Link href="/developers" aria-current={pathname==='/developers'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
+      <Link href="/about" aria-current={pathname==='/about'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('about')}</Link>
+      <Link href="/security" aria-current={pathname==='/security'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('security')}</Link>
+      <Link href="/roadmap" aria-current={pathname==='/roadmap'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('roadmap')}</Link>
     </>
   );
 
@@ -52,7 +52,7 @@ export function SiteHeader(){
           <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             <Globe2 size={16}/><span>{locale==='en'?'简体中文':'English'}</span>
           </button>
-          <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
+          <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} aria-pressed={theme==='dark'} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             {theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}
           </button>
           <button ref={menuButtonRef} type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:hidden" style={{borderColor:'var(--line)'}}>
