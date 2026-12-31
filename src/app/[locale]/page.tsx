@@ -50,10 +50,10 @@ export default async function Home(){
   <section className="relative isolate overflow-hidden border-b" style={{borderColor:'var(--line)',background:'radial-gradient(ellipse at 78% 38%,rgba(37,99,235,.16),transparent 42%),linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--surface) 75%,var(--bg)))'}}>
    <div className="pointer-events-none absolute inset-0 opacity-40" style={{backgroundImage:'linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px)',backgroundSize:'52px 52px',maskImage:'linear-gradient(to right,black,transparent 85%)'}}/>
    <div className="container relative grid min-h-[660px] items-center gap-14 py-24 lg:grid-cols-[1.05fr_.95fr]">
-    <div className="max-w-3xl"><Badge variant="secondary" className="gap-2 border-blue-500/20 text-blue-700 dark:text-blue-300"><span className="h-2 w-2 rounded-full bg-emerald-500"/>{c.eyebrow}</Badge>
+    <div className="max-w-3xl"><Badge variant="secondary" className="gap-2 border-blue-500/20 text-[var(--fg)]"><span className="h-2 w-2 rounded-full bg-emerald-500"/>{c.eyebrow}</Badge>
      <h1 className="mt-8 text-5xl font-semibold leading-[1.06] tracking-[-.055em] sm:text-6xl xl:text-[68px]">{c.title}</h1>
      <p className="muted mt-7 max-w-2xl text-base leading-8 sm:text-lg">{c.desc}</p>
-     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/products">{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><a href="https://github.com/34176454611/cloudchainpay" target="_blank" rel="noreferrer">{c.secondary}<ArrowUpRight size={16}/></a></Button></div>
+     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/products" style={{color:"#fff"}}>{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><a href="https://github.com/34176454611/cloudchainpay" target="_blank" rel="noreferrer">{c.secondary}<ArrowUpRight size={16}/></a></Button></div>
      <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[var(--muted)]"><span>NON-CUSTODIAL</span><span>OPEN PROTOCOL</span><span>PORTABLE RECEIPTS</span></div>
     </div>
     <div className="relative mx-auto w-full max-w-[540px]">
