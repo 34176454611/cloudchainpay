@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {getLocale} from 'next-intl/server';
-import {ArrowUpRight,BookOpen,Code2,FileCheck2,Globe2,Network,ShieldCheck,Wallet} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Code2,Globe2,Network,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {Badge} from '@/components/ui/badge';
