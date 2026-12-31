@@ -5,9 +5,9 @@ import {PaymentPlayground} from '@/components/payment-playground';
 import {PaymentEvidenceNetwork} from '@/components/payment-evidence-network';
 import {PaymentPipeline,PaymentHistoryPortability} from '@/components/payment-pipeline';
 import {Link} from '@/i18n/navigation';
-import {Button} from '@/components/ui/button';
-import {Badge} from '@/components/ui/badge';
-import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Button} from '@/components/primitives';
+import {Badge} from '@/components/primitives';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
 
 export default async function Home(){
  const zh=(await getLocale())==='zh-CN';
