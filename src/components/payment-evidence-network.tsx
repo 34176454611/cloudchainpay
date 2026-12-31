@@ -1,63 +1,70 @@
 "use client";
 
 import {useEffect,useState} from "react";
-import {ArrowDownLeft,ArrowUpRight,Check,Code2,FileCheck2,Fingerprint,Globe2,Network,ShieldCheck,Wallet} from "lucide-react";
+import {Blocks,CheckCircle2,FileCheck2,Wallet} from "lucide-react";
 
 export function PaymentEvidenceNetwork({zh}:{zh:boolean}){
  const [step,setStep]=useState(0);
- useEffect(()=>{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const t=window.setInterval(()=>setStep(s=>(s+1)%5),2400);return()=>window.clearInterval(t)},[]);
- const copy=zh?{eyebrow:"OPEN WEB3 PAYMENT VERIFICATION",merchant:"商户域名身份",intent:"支付意图",chains:"公共区块链网络",observe:"独立观察器",evidence:"链上证据",verify:"独立验证",receipt:"可移植 Receipt",third:"第三方复核",api:"开放 API · SDK · Checkout",protocol:"开放协议 · 无需许可",steps:["商户自主声明身份","创建结构化支付意图","从公共网络观察交易","按公开规则独立验证","生成可移植支付凭证"],sim:"概念示意 · 非实时链上数据"}:{eyebrow:"OPEN WEB3 PAYMENT VERIFICATION",merchant:"Merchant domain identity",intent:"Payment Intent",chains:"Public blockchain networks",observe:"Independent observers",evidence:"On-chain evidence",verify:"Independent verifier",receipt:"Portable Receipt",third:"Third-party review",api:"Open API · SDK · Checkout",protocol:"Open protocol · Permissionless",steps:["Merchant-controlled identity","Create structured payment intent","Observe public network activity","Verify against open rules","Issue portable payment evidence"],sim:"Conceptual model · Not live chain data"};
- return <div className="ccp-hero-visual" aria-label={copy.eyebrow}>
+ useEffect(()=>{
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const timer=window.setInterval(()=>setStep(value=>(value+1)%4),2800);
+  return()=>window.clearInterval(timer);
+ },[]);
+ const copy=zh?{
+  eyebrow:"支付验证如何工作",note:"核心流程 · 概念示意，非实时链上数据",
+  steps:[
+   {title:"支付意图",detail:"商户声明收款地址、资产与金额",meta:"MERCHANT-DEFINED"},
+   {title:"公共区块链",detail:"用户直接向商户地址转账，资金不经过平台",meta:"ON-CHAIN SETTLEMENT"},
+   {title:"独立验证",detail:"检查交易、金额、资产、收款方与确认状态",meta:"EVIDENCE-BASED"},
+   {title:"可移植 Receipt",detail:"生成可保存、转交并由第三方复核的凭证",meta:"PORTABLE PROOF"}
+  ],
+  footer:"验证不依赖 CloudChainPay 官方 API 持续在线",active:"当前演示阶段"
+ }:{
+  eyebrow:"HOW PAYMENT VERIFICATION WORKS",note:"CORE FLOW · CONCEPTUAL, NOT LIVE CHAIN DATA",
+  steps:[
+   {title:"Payment Intent",detail:"Merchant declares recipient, asset and amount",meta:"MERCHANT-DEFINED"},
+   {title:"Public blockchain",detail:"Customer pays the merchant address directly",meta:"ON-CHAIN SETTLEMENT"},
+   {title:"Independent verification",detail:"Check transaction, amount, asset, recipient and finality",meta:"EVIDENCE-BASED"},
+   {title:"Portable Receipt",detail:"Issue evidence that can be stored, shared and re-verified",meta:"PORTABLE PROOF"}
+  ],
+  footer:"Verification does not depend on the CloudChainPay API staying online",active:"DEMO STAGE"
+ };
+ const icons=[Wallet,Blocks,CheckCircle2,FileCheck2];
+ return <section className="ccp-hero-visual" aria-label={copy.eyebrow}>
   <style>{`
-   .ccp-hero-visual{position:relative;width:100%;min-height:570px;color:var(--fg);isolation:isolate}
-   .ccp-hero-visual:before{content:"";position:absolute;inset:7% -8% 8%;z-index:-1;background:radial-gradient(ellipse at 50% 48%,rgba(59,130,246,.12),transparent 62%);pointer-events:none}
-   .ccp-hv-top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:5px 0 20px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:9px;font-weight:750;letter-spacing:.16em;color:var(--muted)}
-   .ccp-hv-model{font-size:9px;letter-spacing:0;color:var(--muted);font-weight:500}
-   .ccp-hv-map{position:relative;height:430px;margin-top:10px}
-   .ccp-hv-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-   .ccp-hv-path{fill:none;stroke:color-mix(in srgb,#3b82f6 34%,var(--line));stroke-width:1.15;stroke-dasharray:2 7;opacity:.85}
-   .ccp-hv-flow{fill:none;stroke:#3b82f6;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:3 13;animation:ccp-flow 8s linear infinite}
-   .ccp-hv-flow.alt{stroke:#60a5fa;animation-delay:-3s}
-   .ccp-hv-flow.out{stroke:#2563eb;animation-delay:-5s}
-   .ccp-hv-node{position:absolute;display:flex;align-items:center;gap:9px;min-width:132px;max-width:164px}
-   .ccp-hv-icon{width:32px;height:32px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--surface) 84%,#dbeafe);color:#2563eb;border:1px solid color-mix(in srgb,#3b82f6 22%,var(--line));flex:none}
-   .dark .ccp-hv-icon{background:#12233d;color:#93c5fd;border-color:#29466f}
-   .ccp-hv-node b{display:block;font-size:10px;font-weight:700;line-height:1.35}
-   .ccp-hv-node small{display:block;color:var(--muted);font-size:8px;margin-top:3px;line-height:1.35}
-   .ccp-hv-merchant{left:1%;top:3%}.ccp-hv-intent{left:1%;top:27%}.ccp-hv-chains{left:1%;top:58%}.ccp-hv-observer{left:34%;top:3%}.ccp-hv-evidence{left:34%;top:75%}
-   .ccp-hv-verifier{right:0;top:35%}.ccp-hv-receipt{right:0;top:72%}.ccp-hv-third{right:0;top:5%}
-   .ccp-hv-core{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:116px;text-align:center}
-   .ccp-hv-core-mark{margin:auto;width:58px;height:58px;border-radius:20px;display:grid;place-items:center;color:#2563eb;background:linear-gradient(145deg,rgba(59,130,246,.16),rgba(96,165,250,.05));border:1px solid rgba(59,130,246,.32);box-shadow:0 0 0 9px rgba(59,130,246,.035)}
-   .dark .ccp-hv-core-mark{color:#93c5fd;background:#10233f}
-   .ccp-hv-core b{display:block;margin-top:13px;font-size:9px;letter-spacing:.12em}
-   .ccp-hv-core small{display:block;margin-top:4px;font-size:8px;color:var(--muted)}
-   .ccp-hv-chainline{display:flex;gap:5px;margin-top:7px}.ccp-hv-chainline i{width:5px;height:5px;border-radius:50%;background:#3b82f6;opacity:.8}
-   .ccp-hv-bottom{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);padding-top:14px}
-   .ccp-hv-stage{display:flex;align-items:center;gap:9px;font-size:10px;font-weight:650}
-   .ccp-hv-stage em{font-style:normal;color:#2563eb;font-variant-numeric:tabular-nums}
-   .ccp-hv-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;font-size:8px;color:var(--muted)}
-   .ccp-hv-tags span{padding:5px 8px;border-radius:99px;background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line)}
-   @keyframes ccp-flow{to{stroke-dashoffset:-128}}
-   @media(max-width:640px){.ccp-hero-visual{min-height:520px}.ccp-hv-map{height:390px}.ccp-hv-node{min-width:105px;max-width:120px;gap:6px}.ccp-hv-icon{width:27px;height:27px;border-radius:9px}.ccp-hv-node b{font-size:8px}.ccp-hv-node small{font-size:7px}.ccp-hv-merchant,.ccp-hv-intent,.ccp-hv-chains{left:0}.ccp-hv-observer,.ccp-hv-evidence{left:31%}.ccp-hv-verifier,.ccp-hv-receipt,.ccp-hv-third{right:0}.ccp-hv-core{width:90px}.ccp-hv-core-mark{width:46px;height:46px;border-radius:16px}.ccp-hv-core b{font-size:7px}.ccp-hv-tags{display:none}}
-   @media(prefers-reduced-motion:reduce){.ccp-hv-flow{animation:none}}
+   .ccp-hero-visual{position:relative;width:100%;max-width:540px;margin-inline:auto;color:var(--fg);isolation:isolate}
+   .ccp-hv-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 19px;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+   .ccp-hv-eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--muted)}
+   .ccp-hv-note{font-size:8px;letter-spacing:.04em;color:var(--muted);text-align:right}
+   .ccp-hv-flow{position:relative;display:grid;gap:5px;padding:17px 0 15px}
+   .ccp-hv-flow:before{content:"";position:absolute;left:21px;top:40px;bottom:40px;width:1px;background:linear-gradient(to bottom,rgba(59,130,246,.08),rgba(59,130,246,.48),rgba(59,130,246,.08))}
+   .ccp-hv-step{position:relative;display:grid;grid-template-columns:43px minmax(0,1fr);align-items:center;gap:13px;min-height:82px;padding:10px 13px 10px 0;border-radius:15px;transition:background .55s ease,transform .55s ease}
+   .ccp-hv-marker{position:relative;z-index:1;display:grid;place-items:center;width:43px;height:43px;border:1px solid color-mix(in srgb,var(--line) 80%,#3b82f6);border-radius:14px;background:var(--bg);color:var(--muted);transition:color .45s,border-color .45s,background .45s,box-shadow .45s}
+   .ccp-hv-step[data-active="true"] .ccp-hv-marker{color:#2563eb;border-color:rgba(59,130,246,.55);background:color-mix(in srgb,var(--surface) 75%,#dbeafe);box-shadow:0 0 0 5px rgba(59,130,246,.07)}
+   .dark .ccp-hv-step[data-active="true"] .ccp-hv-marker{color:#bfdbfe;background:#12233d}
+   .ccp-hv-step[data-done="true"] .ccp-hv-marker{color:#2563eb}
+   .ccp-hv-copy{min-width:0}
+   .ccp-hv-meta{display:block;margin-bottom:5px;color:var(--muted);font-size:8px;font-weight:750;letter-spacing:.13em}
+   .ccp-hv-copy b{display:block;font-size:14px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+   .ccp-hv-copy small{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5}
+   .ccp-hv-state{display:inline-flex;align-items:center;gap:7px;margin:4px 0 0 56px;color:var(--muted);font-size:8px;font-weight:700;letter-spacing:.12em}
+   .ccp-hv-state:before{content:"";width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.09)}
+   .ccp-hv-footer{display:flex;align-items:flex-start;gap:9px;padding-top:15px;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent);color:var(--muted);font-size:9px;line-height:1.6}
+   .ccp-hv-footer svg{flex:none;color:#2563eb;margin-top:1px}
+   @media(max-width:640px){.ccp-hv-heading{align-items:flex-start;flex-direction:column;gap:6px}.ccp-hv-note{text-align:left}.ccp-hv-step{min-height:76px;grid-template-columns:39px minmax(0,1fr);gap:11px}.ccp-hv-marker{width:39px;height:39px;border-radius:12px}.ccp-hv-flow:before{left:19px}.ccp-hv-copy b{font-size:13px}.ccp-hv-copy small{font-size:9px}}
+   @media(prefers-reduced-motion:reduce){.ccp-hv-step,.ccp-hv-marker{transition:none!important}}
   `}</style>
-  <div className="ccp-hv-top"><span>{copy.eyebrow}</span><span className="ccp-hv-model">{copy.sim}</span></div>
-  <div className="ccp-hv-map">
-   <svg className="ccp-hv-svg" viewBox="0 0 520 430" preserveAspectRatio="none" aria-hidden="true">
-    <path className="ccp-hv-path" d="M85 38 C150 38 165 135 260 207 S365 125 450 160"/><path className="ccp-hv-path" d="M85 145 C160 145 178 180 260 207 S370 280 450 315"/><path className="ccp-hv-path" d="M85 285 C150 285 180 235 260 207 S360 80 450 38"/><path className="ccp-hv-path" d="M260 55 L260 207 L260 330"/>
-    <path className="ccp-hv-flow" d="M85 38 C150 38 165 135 260 207"/><path className="ccp-hv-flow alt" d="M85 145 C160 145 178 180 260 207"/><path className="ccp-hv-flow" d="M85 285 C150 285 180 235 260 207"/><path className="ccp-hv-flow out" d="M260 207 C345 207 360 315 450 315"/>
-    <circle cx="260" cy="207" r="79" fill="none" stroke="rgba(59,130,246,.13)" strokeDasharray="2 8"/><circle cx="260" cy="207" r="58" fill="none" stroke="rgba(59,130,246,.17)"/>
-   </svg>
-   <div className="ccp-hv-node ccp-hv-merchant"><span className="ccp-hv-icon"><Globe2 size={16}/></span><span><b>{copy.merchant}</b><small>DNS · Merchant control</small></span></div>
-   <div className="ccp-hv-node ccp-hv-intent"><span className="ccp-hv-icon"><Wallet size={16}/></span><span><b>{copy.intent}</b><small>Amount · Asset · Recipient</small></span></div>
-   <div className="ccp-hv-node ccp-hv-chains"><span className="ccp-hv-icon"><Network size={16}/></span><span><b>{copy.chains}</b><small>Ethereum · TRON · BNB</small></span></div>
-   <div className="ccp-hv-node ccp-hv-observer"><span className="ccp-hv-icon"><ArrowDownLeft size={16}/></span><span><b>{copy.observe}</b><small>Independent RPC sources</small></span></div>
-   <div className="ccp-hv-node ccp-hv-evidence"><span className="ccp-hv-icon"><Fingerprint size={16}/></span><span><b>{copy.evidence}</b><small>Tx · Logs · Finality · Provenance</small></span></div>
-   <div className="ccp-hv-core"><span className="ccp-hv-core-mark"><ShieldCheck size={25}/></span><b>CLOUDCHAINPAY</b><small>{copy.protocol}</small><span className="ccp-hv-chainline"><i/><i/><i/></span></div>
-   <div className="ccp-hv-node ccp-hv-third"><span className="ccp-hv-icon"><Code2 size={16}/></span><span><b>{copy.third}</b><small>External implementations</small></span></div>
-   <div className="ccp-hv-node ccp-hv-verifier"><span className="ccp-hv-icon"><Check size={16}/></span><span><b>{copy.verify}</b><small>Rules · Binding · Finality</small></span></div>
-   <div className="ccp-hv-node ccp-hv-receipt"><span className="ccp-hv-icon"><FileCheck2 size={16}/></span><span><b>{copy.receipt}</b><small>Portable · Inspectable</small></span></div>
+  <div className="ccp-hv-heading"><span className="ccp-hv-eyebrow">{copy.eyebrow}</span><span className="ccp-hv-note">{copy.note}</span></div>
+  <div className="ccp-hv-flow">
+   {copy.steps.map((item,index)=>{
+    const Icon=icons[index];
+    return <div className="ccp-hv-step" data-active={step===index} data-done={step>index} key={item.title}>
+     <span className="ccp-hv-marker"><Icon size={19} strokeWidth={1.7}/></span>
+     <span className="ccp-hv-copy"><small className="ccp-hv-meta">{item.meta}</small><b>{item.title}</b><small>{item.detail}</small></span>
+    </div>;
+   })}
+   <span className="ccp-hv-state">{copy.active} · 0{step+1}/04</span>
   </div>
-  <div className="ccp-hv-bottom"><div className="ccp-hv-stage"><em>0{step+1}</em><span>{copy.steps[step]}</span><ArrowUpRight size={13}/></div><div className="ccp-hv-tags"><span>{copy.api}</span><span>Non-custodial</span></div></div>
- </div>
+  <div className="ccp-hv-footer"><CheckCircle2 size={14}/><span>{copy.footer}</span></div>
+ </section>;
 }
