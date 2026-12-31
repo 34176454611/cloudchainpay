@@ -72,7 +72,7 @@ export function PaymentPlayground({zh}:{zh:boolean}){
     <h3 className={"mt-4 text-2xl font-semibold "+tone}>{labels.result[outcome]}</h3>
     <p className="muted mt-3 text-sm leading-7">{zh?scenarioNotes[current.id]:current.note}</p>
     <div className="mt-7 rounded-xl bg-[color-mix(in_srgb,var(--blue-soft)_45%,transparent)] p-4 sm:p-5" aria-live="polite">
-    <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold tracking-[.15em] text-[var(--muted)]">{zh?"验证路径":"LIVE VERIFICATION PATH"}</span><span className="text-[10px] font-semibold text-[var(--blue)]">{zh?({VERIFIED:"满足条件",INVALID:"证据不匹配",INDETERMINATE:"待补充证据"} as const)[outcome]:outcome}</span></div>
+    <div className="flex items-center justify-between gap-3"><span className="text-[10px] font-bold tracking-[.15em] text-[var(--muted)]">{zh?"验证路径" :"SIMULATED VERIFICATION PATH"}</span><span className="text-[10px] font-semibold text-[var(--blue)]">{zh?({VERIFIED:"满足条件",INVALID:"证据不匹配",INDETERMINATE:"待补充证据"} as const)[outcome]:outcome}</span></div>
     <div className="mt-5 grid grid-cols-5 gap-2">
      {stage.map((name,i)=>{const active=i===0?true:i===1?current.txs>0:i===2?!current.sourceConflict:i===3?outcome!=="INDETERMINATE":outcome==="VERIFIED";const done=i<4&&active;return <div key={name} className="relative min-w-0">
       <div className={"relative z-10 mx-auto grid h-9 w-9 place-items-center rounded-full border transition-all duration-700 "+(active?"border-blue-500/50 bg-blue-500/10 text-blue-600 dark:text-blue-300":"border-[var(--line)] bg-[var(--surface)] text-[var(--muted)]")}>{i===0?<FileCheck2 size={15}/>:i===1?<Network size={15}/>:i===2?<Database size={15}/>:i===3?<ShieldCheck size={15}/>:<GitBranch size={15}/>}</div>
