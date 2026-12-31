@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "preview:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare upload"
+    "upload:cloudflare": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "ui:sync": "npx shadcn@latest add button card badge --yes --overwrite"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.1.2",
