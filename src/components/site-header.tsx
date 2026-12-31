@@ -31,6 +31,9 @@ export function SiteHeader(){
       <Link href="/products" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</Link>
       <Link href="/protocol" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
       <Link href="/developers" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
+      <Link href="/about" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('about')}</Link>
+      <Link href="/security" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('security')}</Link>
+      <Link href="/roadmap" onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('roadmap')}</Link>
     </>
   );
 
@@ -44,7 +47,7 @@ export function SiteHeader(){
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
           <span className="text-[17px] font-semibold tracking-tight">CloudChainPay</span>
         </Link>
-        <nav aria-label={t('primaryNavigation')} className="hidden items-center gap-8 text-sm md:flex">{navigation}</nav>
+        <nav aria-label={t('primaryNavigation')} className="hidden items-center gap-5 text-xs xl:flex">{navigation}</nav>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             <Globe2 size={16}/><span>{locale==='en'?'简体中文':'English'}</span>
@@ -52,12 +55,12 @@ export function SiteHeader(){
           <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             {theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}
           </button>
-          <button ref={menuButtonRef} type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 md:hidden" style={{borderColor:'var(--line)'}}>
+          <button ref={menuButtonRef} type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:hidden" style={{borderColor:'var(--line)'}}>
             {open?<X size={18}/>:<Menu size={18}/>}
           </button>
         </div>
       </div>
-      {open&&<nav id="mobile-navigation" aria-label={t('primaryNavigation')} className="container flex flex-col gap-4 border-t py-5 text-sm md:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>}
+      {open&&<nav id="mobile-navigation" aria-label={t('primaryNavigation')} className="container flex flex-col gap-4 border-t py-5 text-sm xl:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>}
     </header>
   );
 }
