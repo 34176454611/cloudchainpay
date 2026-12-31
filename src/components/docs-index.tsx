@@ -1,5 +1,5 @@
 'use client';
-import {useMemo,useState} from 'react';
+import {useState} from 'react';
 import {ArrowUpRight,BookOpen,Code2,FileText,Search,ShieldCheck,Workflow} from 'lucide-react';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
 type Entry={id:string;category:string;title:string;description:string;href:string;status:string;icon:typeof BookOpen};
@@ -27,7 +27,7 @@ export function DocsIndex({locale}:{locale:'en'|'zh-CN'}){
   {id:'contributing',category:'Contributing & governance',title:'Contributing, specifications & governance',description:'Read the project overview, architecture specification and public issue tracker.',href:'https://github.com/34176454611/cloudchainpay',status:'Project entry',icon:BookOpen}
  ];
  const [query,setQuery]=useState('');
- const filtered=useMemo(()=>entries.filter(x=>(x.category+' '+x.title+' '+x.description).toLowerCase().includes(query.trim().toLowerCase())),[entries,query]);
+ const filtered=entries.filter(x=>(x.category+' '+x.title+' '+x.description).toLowerCase().includes(query.trim().toLowerCase()));
  return <section className="mt-12">
   <label htmlFor="docs-search" className="sr-only">{zh?'搜索文档':'Search documentation'}</label>
   <div className="relative max-w-xl"><Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[var(--muted)]" size={18}/><input id="docs-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={zh?'搜索主题、协议、API 或关键词':'Search topics, protocol, API or keywords'} className="h-12 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] pl-11 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"/></div>
