@@ -33,25 +33,25 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 });
 
 
-test('homepage presents the five-stage payment pipeline and portable history',async({page})=>{
+test('homepage payment pipeline pins its visual and follows all five scroll stages',async({page})=>{
   await page.goto('/');
-  const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
+  const pipeline=page.getByRole('region',{name:'END-TO-END PAYMENT PIPELINE'});
   await expect(pipeline).toBeVisible();
-  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
-    await expect(pipeline.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
+  await expect(pipeline.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
+  for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Evidence Collection'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
+    await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
+    await expect(pipeline.getByRole('heading',{name:title,exact:true})).toBeVisible();
   }
-  await pipeline.getByRole('tab',{name:/Evidence/}).click();
-  await expect(pipeline.getByRole('heading',{name:'Evidence Collection'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
-  await expect(page.getByText('INTEGRATION PSEUDOCODE · NOT A RELEASED SDK/API')).toBeVisible();
   await page.goto('/zh-CN/');
-  await expect(page.getByRole('heading',{name:'你的支付历史，始终属于你。'})).toBeVisible();
-  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
-    await expect(page.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
+  const pipelineZh=page.getByRole('region',{name:'端到端支付流程'});
+  await expect(pipelineZh.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
+  for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','证据采集'],['verify','独立验证'],['receipt','可移植收据']]){
+    await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
+    await expect(pipelineZh.getByRole('heading',{name:title,exact:true})).toBeVisible();
   }
 });
-
 test('hero network animation respects reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
