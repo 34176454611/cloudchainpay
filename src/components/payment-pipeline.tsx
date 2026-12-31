@@ -39,8 +39,8 @@ export function PaymentPipeline({zh}:{zh:boolean}){
   receipt:'const receipt = createPortableReceipt({\n  intent, evidence, result, protocolVersion\n});\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
  },[zh]);
  const [active,setActive]=useState('intent');
- const [playing,setPlaying]=useState(true);
- useEffect(()=>{if(!playing)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,stages]);
+ const [playing,setPlaying]=useState(false);
+ useEffect(()=>{if(!playing||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,stages]);
  const index=stages.findIndex(s=>s.id===active);
  return <section className="container py-24 sm:py-28" aria-label={zh?"支付流程":"END-TO-END PAYMENT PIPELINE"} aria-labelledby="payment-pipeline-title">
   <div className="max-w-3xl"><p className="v1-kicker">{zh?'端到端支付流程':'END-TO-END PAYMENT PIPELINE'}</p><h2 id="payment-pipeline-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'从支付意图到可独立验证的收据':'From payment intent to an independently verifiable receipt.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'五个连续阶段，展示支付条件、链上转账、证据采集、独立验证和可移植收据如何衔接。':'Five connected stages show how payment conditions, on-chain transfer, evidence collection, independent verification and portable receipts fit together.'}</p></div>
@@ -49,7 +49,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
     <div><div className="flex items-center gap-2"><Workflow size={17}/><CardTitle className="text-base">{zh?'交互式支付管道':'Interactive payment pipeline'}</CardTitle><Badge variant="secondary">{zh?'概念演示':'Concept demo'}</Badge></div><CardDescription className="mt-2">{zh?'示例数据，不连接实时 RPC，不创建真实收据。':'Illustrative data only. No live RPC calls or real receipts are produced.'}</CardDescription></div>
     <div className="flex items-center gap-2">
      <Button type="button" size="sm" variant="outline" onClick={()=>setActive('intent')}><RefreshCw size={14}/>{zh?'重播':'Restart'}</Button>
-     <Button type="button" size="sm" onClick={()=>setPlaying(v=>!v)}>{playing?<Pause size={14}/>:<Play size={14}/>} {playing?(zh?'暂停':'Pause'):(zh?'自动播放':'Auto play')}</Button>
+     <Button type="button" size="sm" onClick={()=>setPlaying(v=>{if(!v&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return false;return !v;})}>{playing?<Pause size={14}/>:<Play size={14}/>} {playing?(zh?'暂停':'Pause'):(zh?'自动播放':'Auto play')}</Button>
     </div>
    </CardHeader>
    <CardContent className="p-4 sm:p-7">
