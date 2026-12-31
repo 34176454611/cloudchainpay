@@ -1,12 +1,6 @@
 name: Install official shadcn/ui components
 
 on:
-  pull_request:
-    branches:
-      - main
-    paths:
-      - components.json
-      - package.json
   push:
     branches:
       - website/v1.0-shadcn-history-pipeline
@@ -16,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: read
 
 jobs:
   install-components:
