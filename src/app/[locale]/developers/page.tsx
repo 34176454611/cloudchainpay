@@ -24,7 +24,7 @@ export default async function DevelopersPage(){
   {id:'sandbox',group:'构建与测试',title:'Sandbox',desc:'隔离的测试环境与测试数据集尚未发布；不得将演示 Playground 当作真实沙箱。',status:'规划中',icon:Globe2,href:'/docs#api-sdk'},
   {id:'verifier',group:'独立验证',title:'Independent Verifier',desc:'目标是允许第三方脱离官方 API 验证 Receipt，并按需独立检查链上证据。完整规范与跨语言实现仍在建设。',status:'规范与实现中',icon:ShieldCheck,href:'/docs/payment-evidence-flow'}
  ]:[
-  {id:'api',group:'API & contracts',title:'Core API MVP',desc:'The current MVP codebase uses Python / FastAPI for workflow validation. It is not a released, stable production API.',status:'MVP in progress',icon:Braces,href:'https://github.com/34176454611/cloudchainpay-api'},
+  {id:'api',group:'API & contracts',title:'Core API MVP',desc:'The current MVP codebase uses Python / FastAPI for workflow validation. It is not a released, stable production API.',status:'MVP in progress',icon:Braces,href:'/docs#api-sdk'},
   {id:'openapi',group:'API & contracts',title:'OpenAPI Specification',desc:'No public stable contract has been released. Resource models, error format, idempotency, pagination and versioning must be frozen first.',status:'Not published',icon:FileCode2,href:'/docs#api-sdk'},
   {id:'quickstart',group:'Build & test',title:'Quickstart & examples',desc:'Integration steps and runnable examples are being organized; examples must pass contract tests before publication.',status:'In progress',icon:BookOpen,href:'/docs#api-sdk'},
   {id:'webhooks',group:'Build & test',title:'Webhooks',desc:'The target includes signatures, timestamps, replay protection, retries, event IDs and consumer idempotency. No public webhook contract is released.',status:'Not published',icon:Webhook,href:'/docs#api-sdk'},
