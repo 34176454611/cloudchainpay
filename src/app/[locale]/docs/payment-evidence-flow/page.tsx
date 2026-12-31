@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {getLocale} from 'next-intl/server';
-import {ArrowDown,ArrowUpRight,CheckCircle2,Database,FileCheck2,Link2,Receipt,ShieldCheck,Wallet} from 'lucide-react';
+import {ArrowUpRight,CheckCircle2,Database,FileCheck2,Link2,Receipt,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
