@@ -27,12 +27,14 @@ The product catalogue distinguishes strategic core, operated services and public
 
 ## 3. Design system and user experience
 
-- Visual direction: premium fintech combined with clear Web3 / infrastructure language.
+- Visual direction: premium fintech combined with clear Web3 / infrastructure language; graphite and warm ivory surfaces with copper accents, reserving green for verified evidence. Do not imitate the palette of paidonchain.dev.
 - Responsive layouts for desktop, tablet and mobile.
 - English is the default locale at `/`; Simplified Chinese is served at `/zh-CN/`.
 - Light theme is the default; a site-wide dark theme is also available.
 - Theme preference persists between visits.
 - Motion supports hierarchy and interaction while respecting reduced-motion preferences.
+- The homepage includes a client-side payment verification playground with exact, partial, excess, duplicate, split, expired, unfinalised, reorg, binding-mismatch and conflicting-source scenarios. It is explicitly illustrative and does not query RPCs or issue real receipts.
+- A conceptual architecture diagram distinguishes public chain/RPC sources, Observer/Adapter, Independent Verifier and portable Receipt; official API orchestration is not a trust anchor.
 - Navigation includes a keyboard-accessible product mega menu, visible focus, semantic page landmarks and mobile navigation.
 - Localized metadata and a bilingual sitemap support search discovery.
 
@@ -95,7 +97,20 @@ The automated workflow validates the website through the following gates:
 
 Passing CI means the tested revision passed those automated gates. It is not a security audit and does not prove that external payment networks or related services are operational.
 
-## 7. Product truth and technical boundaries
+## 7. Current public product status (website branch)
+
+| Product | Evidence-backed status | Public wording |
+|---|---|---|
+| Official Website | Implemented in this repository; local Docker acceptance pending for this branch | Current website |
+| Protocol | Architecture documented in the draft architecture PR; protocol contracts not frozen | Architecture documented / contract not frozen |
+| Independent Verifier | No implementation or release evidence in the main repository | Not started |
+| Payment Infrastructure | Target architecture described; no new implementation baseline approved | Not started |
+| Merchant & Checkout | Target product boundary described; no new implementation baseline approved | Not started |
+| Developer Ecosystem | Introductory developer page only; no released SDK, OpenAPI reference, Quickstart, webhook examples or CLI | Not started |
+
+The playground is a deterministic front-end illustration, not a protocol implementation. Its conservative demo rules are not normative. Receipt fields, canonicalization, hash/signature rules, signature domain separation, key rotation and cross-language vectors remain a protocol-freeze task; the website must not publish invented fields as a formal Receipt schema.
+
+## 8. Product truth and technical boundaries
 
 All website content must preserve these distinctions:
 
@@ -106,7 +121,7 @@ All website content must preserve these distinctions:
 - Do not claim production readiness, live payment verification, guaranteed settlement or network coverage unless the relevant deployed implementation has been independently tested.
 - Do not imply custody of merchant or customer funds unless the architecture actually changes and is explicitly documented.
 
-## 8. V1.0 governance
+## 9. V1.0 governance
 
 - `main` is the canonical source branch for the V1.0 baseline.
 - The package version is `1.0.0`.
@@ -115,7 +130,7 @@ All website content must preserve these distinctions:
 - Future website improvements must be documented as changes after the V1.0 baseline and must not silently redefine what V1.0 contains.
 - Keep website, API, protocol and merchant portal implementation repositories separate.
 
-## 9. Key repository files
+## 10. Key repository files
 
 | Path | Purpose |
 |---|---|
