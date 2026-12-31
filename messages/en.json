@@ -1,14 +1,15 @@
 {
   "nav": {
-    "platform": "Platform",
+    "platform": "Products",
     "developers": "Developers",
-    "ecosystem": "Ecosystem",
+    "ecosystem": "Protocol",
     "docs": "Documentation",
     "getStarted": "Get started",
     "switchLanguage": "Switch language",
     "toggleTheme": "Toggle color theme",
     "openMenu": "Open navigation menu",
-    "closeMenu": "Close navigation menu"
+    "closeMenu": "Close navigation menu",
+    "skipToMain": "Skip to main content"
   },
   "hero": {
     "eyebrow": "OPEN PAYMENT VERIFICATION INFRASTRUCTURE",
