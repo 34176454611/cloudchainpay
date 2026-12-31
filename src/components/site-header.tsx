@@ -42,15 +42,15 @@ export function SiteHeader(){
       <a href="#main-content" className="sr-only z-[60] rounded-md bg-blue-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
         {t('skipToMain')}
       </a>
-      <div className="container flex h-[76px] items-center justify-between gap-5">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t('home')}>
+      <div className="container flex h-[76px] items-center justify-between gap-2">
+        <Link href="/" className="flex shrink-0 items-center gap-1 sm:gap-2" aria-label={t('home')}>
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
-          <span className="text-[17px] font-semibold tracking-tight">CloudChainPay</span>
+          <span className="hidden min-[360px]:inline text-[15px] font-semibold tracking-tight sm:text-[17px]">CloudChainPay</span>
         </Link>
         <nav aria-label={t('primaryNavigation')} className="hidden items-center gap-5 text-xs xl:flex">{navigation}</nav>
         <div className="flex shrink-0 items-center gap-2">
-          <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
-            <Globe2 size={16}/><span>{locale==='en'?'简体中文':'English'}</span>
+          <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-2 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
+            <Globe2 size={16}/><span className="sm:hidden">{locale==='en'?'中文':'EN'}</span><span className="hidden sm:inline">{locale==='en'?'简体中文':'English'}</span>
           </button>
           <button type="button" onClick={toggleTheme} aria-label={t('toggleTheme')} aria-pressed={theme==='dark'} className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             {theme==='dark'?<Sun size={17}/>:<Moon size={17}/>}
