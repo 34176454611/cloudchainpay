@@ -186,8 +186,13 @@ test('Docs search filters the bilingual documentation catalogue',async({page})=>
 
 test('payment evidence flow documents Registry as optional and non-authoritative',async({page})=>{
   await page.goto('/docs/payment-evidence-flow');
+  await expect(page.getByRole('navigation',{name:'Documentation navigation'})).toBeVisible();
+  await expect(page.getByRole('navigation',{name:'On this page'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Registry: an optional claim-anchoring layer'})).toBeVisible();
   await expect(page.getByText(/must not require the Registry to be online or available/)).toBeVisible();
   await page.goto('/zh-CN/docs/payment-evidence-flow');
   await expect(page.getByRole('heading',{name:'Registry：可选的声明锚定层'})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/zh-CN/docs/payment-evidence-flow');
+  await expect(page.locator('details').filter({hasText:'本页目录'})).toBeVisible();
 });
