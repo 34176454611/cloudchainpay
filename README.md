@@ -38,7 +38,10 @@ This site is an ecosystem entry point. It must distinguish implemented repositor
 
 ## Project documentation
 
-- [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, runtime, CI quality gates and content boundaries.
+- [Project overview](docs/PROJECT_OVERVIEW.md) — this website's product scope, design system, runtime, CI quality gates and content boundaries.
+- [Product architecture and decentralization principles](docs/PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md) — ecosystem-wide product positioning, trust boundaries and protocol architecture.
+- [AI development roadmap](docs/AI_DEVELOPMENT_ROADMAP.md) — cross-repository implementation phases, dependencies and acceptance gates.
+- [Master project specification](docs/MASTER_PROJECT_SPEC.md) — canonical feature requirements and AI execution rules.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
 
 ## Unified project specification
