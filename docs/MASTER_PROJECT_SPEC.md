@@ -471,35 +471,39 @@ Protocol 是跨语言、跨实现、可独立验证的数据格式与规则，�
 
 # 12. 项目阶段与优先级
 
-> 阶段详细依赖、交付物和验收门槛以 [AI_DEVELOPMENT_ROADMAP.md](AI_DEVELOPMENT_ROADMAP.md) 为准。以下阶段说明是总需求摘要，不得覆盖路线图中的前置条件。
+本节为总需求摘要；详细任务、依赖、交付物和验收标准以 [AI_DEVELOPMENT_ROADMAP.md](AI_DEVELOPMENT_ROADMAP.md) 为准。战略核心是 Protocol / Evidence / Verification / Receipt；实际交付按依赖推进，保留现有 API MVP 作为第一个端到端实现。
 
-## Phase 0 — 全项目审计与契约冻结
-审计所有仓库；确认架构、依赖、分支、测试、Docker 和 CI；冻结 Intent、Receipt、Schema、状态机、错误模型和 OpenAPI；建立差距清单。
-**验收：**所有仓库有现状报告，关键契约有版本和测试。
+## Phase 0 — 全项目审计与基线确认
+审计四个仓库、分支、PR、代码、Docker、CI、测试、API、Schema、ADR 和真实功能状态。输出可追溯差距矩阵及风险清单。
+**验收：**每项结论有代码路径、测试/CI 证据或明确未验证标记。
 
-## Phase 1 — Core API MVP（最高优先级）
-商户注册/DNS 验证、状态门禁、API Key、Intent/幂等、Ethereum/TRON 观察与验证、Receipt、第三方验证、Webhook 基础、OpenAPI、PostgreSQL 迁移、Docker、CI、测试。
-**验收：**可复现完成商户 → Intent → 链上观察/匹配 → VERIFIED 或 INDETERMINATE → Receipt → 第三方验证闭环。
+## Phase 1 — Protocol / Evidence / Payment Binding 契约冻结
+明确 Payment Binding、Chain Profile、Evidence 类型、Receipt、状态机、最终性、Canonicalization、Hash、Signature 和跨语言测试向量。
+**验收：**规范、Schema、ADR 和测试向量一致；未决语义明确标记 BLOCKED。
 
-## Phase 2 — Java 主生产后端迁移
-Java 21+ / Spring Boot 模块化单体；稳定契约；逐模块迁移；数据库兼容；Python/Java 双实现测试；数据核对与回退。
-**验收：**API、Schema、状态机、哈希、签名一致，迁移无损。
+## Phase 2 — Core API MVP
+保留现有 Python / FastAPI 实现，完成商户身份、API Key、Intent、链上观察、Binding、验证、Receipt 和 Webhook 基础闭环；未来逐步迁移 Java。
+**验收：**Docker E2E 可重复完成商户 → Intent → 观察/验证 → Receipt → 独立验证。
 
-## Phase 3 — Merchant Portal
-登录、商户资料/DNS、Dashboard、API Key、Orders/Payments、Receipt、Webhook 基础管理。
-**验收：**独立容器运行，核心流程真实联通 API，权限门禁有效。
+## Phase 3 — Independent Verifier / CLI
+提供脱离官方 API 的 Receipt 结构、Hash、Signature、签名者和证据验证；支持离线步骤及可配置链数据源。
+**验收：**官方 API 不可用时仍能验证所有可离线验证内容，并对缺失证据返回不确定结果。
 
-## Phase 4 — 官网与开发者体验
-官网与真实功能一致；API/协议文档；公开 Receipt 验证入口；SDK Quick Start 和可运行示例。
-**验收：**文档可随代码更新，公开工具可用，状态准确。
+## Phase 4 — Observer Open Specification
+定义 Observer 数据结构、来源元数据、签名、最终性、重组和冲突处理；先开放规范和互操作，不先建设复杂 Observer Network。
+**验收：**第三方可按规范实现并通过互操作测试；未实现多方互操作时如实标注。
 
-## Phase 5 — Checkout / SDK / 商业化
-Hosted Checkout、TypeScript SDK、Java SDK、Webhook 完整重试、团队权限、报表、配额和商业服务 SLA。
-**验收：**真实商户集成测试通过；商业计费不改变开放协议验证规则。
+## Phase 5 — Merchant Portal / Checkout / SDK
+完善商户体验和集成能力，所有支付状态来自协议兼容的验证流程；Portal 使用真实 API，不伪造数据。
+**验收：**真实端到端集成、Receipt 导出和独立 CLI 验证通过。
 
-## Phase 6 — Registry 与扩展网络
-Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR 决定 DID/VC、智能账户或 Passkey。
-**验收：**每个新网络/链上模块都有规范、测试、风险评估和准确部署状态。
+## Phase 6 — Java 主生产后端迁移
+在 API 契约、协议测试向量和数据迁移策略稳定后，以 Java 21+ / Spring Boot 模块化方式逐步迁移。
+**验收：**双实现契约测试、数据核对、回退演练通过；未经授权不切换生产流量。
+
+## Phase 7 — Registry / 新网络 / 商业化扩展
+完善 Registry 安全评估，按需增加网络和托管/企业服务；Registry 仅记录声明，不证明外部链转账。
+**验收：**每项扩展具备规范、测试、风险评估；主网部署须独立审计并单独授权。
 
 ---
 
