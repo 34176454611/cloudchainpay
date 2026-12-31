@@ -48,7 +48,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
 test('reduced-motion preference suppresses decorative animation',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
-  const duration=await page.locator('.v1-network__core').evaluate(el=>getComputedStyle(el).animationDuration);
+  const duration=await page.locator('.v1-flow-step').first().evaluate(el=>getComputedStyle(el).animationDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
 });
 
@@ -92,4 +92,19 @@ test('dark theme pages pass automated WCAG accessibility checks',async({page})=>
     }
   }
   expect(failures,'dark theme WCAG violations').toEqual([]);
+});
+
+test('product catalogue exposes the six target product boundaries',async({page})=>{
+  await page.goto('/products');
+  for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
+    await expect(page.getByText(label,{exact:true})).toBeVisible();
+  }
+});
+
+test('public pages do not link to legacy subproject implementation branches',async({page})=>{
+  for(const route of ['/','/products','/protocol','/developers','/roadmap']){
+    await page.goto(route);
+    const legacy=await page.locator('a[href*="cloudchainpay-api"],a[href*="cloudchainpay-merchant"],a[href*="cloudchainpay-protocol"]').count();
+    expect(legacy, `legacy subproject links on ${route}`).toBe(0);
+  }
 });
