@@ -55,7 +55,7 @@ export function PaymentPlayground({zh}:{zh:boolean}){
  return <section id="playground" className="container py-24 sm:py-28">
   <div className="max-w-3xl"><p className="v1-kicker">{zh?"可交互验证":"INTERACTIVE EXPLORATION"}</p><h2 className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{labels.title}</h2><p className="muted mt-5 leading-8">{labels.intro}</p></div>
   <div className="mt-10 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
-   <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6">
+   <Card className="h-full p-6">
     <Label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</Label>
     <Select value={id} onValueChange={setId}>
      <SelectTrigger id="scenario" className="mt-3 w-full"><SelectValue placeholder={labels.select}/></SelectTrigger>
@@ -68,8 +68,8 @@ export function PaymentPlayground({zh}:{zh:boolean}){
      <div className="rounded-xl bg-[var(--bg)] p-4"><span className="muted text-xs">{zh?"唯一性":"Unique"}</span><strong className="mt-2 block text-sm">{current.unique?(zh?"通过":"Pass"):(zh?"冲突":"Conflict")}</strong></div>
     </div>
     <div className="mt-5 flex flex-wrap gap-2 text-[11px]"><Badge variant="outline">{current.beforeExpiry?(zh?"有效期内":"Within expiry"):(zh?"已过期":"Expired")}</Badge><Badge variant="outline">{current.finalized?(zh?"已最终确认":"Finalised"):(zh?"未最终确认":"Not finalised")}</Badge><Badge variant="outline">{current.binding?(zh?"绑定匹配":"Binding match"):(zh?"绑定不匹配":"Binding mismatch")}</Badge></div>
-   </div>
-   <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
+   </Card>
+   <Card className="h-full p-6 sm:p-8">
     <div className="flex items-center justify-between gap-4"><span className="text-xs font-bold tracking-[.16em] text-[var(--muted)]">{labels.status}</span><Badge variant="secondary" className={"flex items-center gap-2 px-3 py-1 "+tone}><Icon size={18}/>{zh?({VERIFIED:"已满足（VERIFIED）",INVALID:"证据不匹配（INVALID）",INDETERMINATE:"证据待确认（INDETERMINATE）"} as const)[outcome]:outcome}</Badge></div>
     <h3 className={"mt-4 text-2xl font-semibold "+tone}>{labels.result[outcome]}</h3>
     <p className="muted mt-3 text-sm leading-7">{zh?scenarioNotes[current.id]:current.note}</p>
@@ -87,7 +87,7 @@ export function PaymentPlayground({zh}:{zh:boolean}){
   <div className="mt-7 border-t border-[var(--line)] pt-5"><h4 className="text-sm font-semibold">{labels.why}</h4><div className="mt-4 grid gap-3 sm:grid-cols-2">
      {[[checks[0],current.binding],[checks[1],current.binding],[checks[2],current.unique],[checks[3],current.beforeExpiry],[checks[4],current.finalized&&!current.reorg],[checks[5],!current.sourceConflict]].map(([name,ok])=><div key={name as string} className="flex items-center gap-2 text-sm"><span className={ok?"text-emerald-600":"text-amber-600"}>{ok?<CheckCircle2 size={16}/>:<AlertTriangle size={16}/>}</span>{name as string}</div>)}
     </div></div>
-   </div>
+   </Card>
   </div>
   <div className="mt-6 grid gap-3 sm:grid-cols-5">{stage.map((s,i)=>{const icons=[FileCheck2,Network,Database,ShieldCheck,GitBranch];const I=icons[i];return <Card key={s} className="h-full p-4"><I size={18} className="text-[var(--accent)]"/><p className="mt-3 text-xs font-semibold">{s}</p><span className="muted mt-1 block text-[10px]">0{i+1}</span></Card>})}</div>
   <section className="mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
