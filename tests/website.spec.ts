@@ -19,22 +19,23 @@ for(const route of routes){
 
 test('hero visual presents multi-chain payment evidence in both locales',async({page})=>{
   await page.goto('/');
-  const visual=page.getByRole('region',{name:'CloudChainPay multi-chain payment evidence network visualization'});
+  const visual=page.getByRole('region',{name:'HOW PAYMENT VERIFICATION WORKS'});
   await expect(visual).toBeVisible();
-  for(const label of ['Ethereum','TRON','BNB Chain','Independent verifier','Portable Receipt']){
-    await expect(visual.getByText(label,{exact:label!=='Independent verifier'})).toBeVisible();
+  for(const label of ['Payment Intent','Public blockchain','Independent verification','Portable Receipt']){
+    await expect(visual.getByText(label,{exact:true})).toBeVisible();
   }
   await page.goto('/zh-CN/');
-  await expect(page.getByRole('region',{name:'CloudChainPay 多链支付证据网络动态示意'})).toBeVisible();
-  await expect(page.getByText('多链支付证据网络')).toBeVisible();
-  await expect(page.getByText('Ethereum')).toBeVisible();
-  await expect(page.getByText('BNB Chain')).toBeVisible();
+  const visualZh=page.getByRole('region',{name:'支付验证如何工作'});
+  await expect(visualZh).toBeVisible();
+  for(const label of ['支付意图','公共区块链','独立验证','可移植 Receipt']){
+    await expect(visualZh.getByText(label,{exact:true})).toBeVisible();
+  }
 });
 
 test('hero network animation respects reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
-  await expect(page.locator('.pcp-flow').first()).toHaveCSS('animation-name','none');
+  await expect(page.locator('.ccp-hv-step').first()).toHaveCSS('transition-duration','0s');
 });
 
 test('theme toggle switches between light and dark',async({page})=>{
@@ -114,9 +115,9 @@ test('dark theme pages pass automated WCAG accessibility checks',async({page})=>
   expect(failures,'dark theme WCAG violations').toEqual([]);
 });
 
-test('product catalogue exposes the six target product boundaries',async({page})=>{
+test('product catalogue exposes all twelve ecosystem components',async({page})=>{
   await page.goto('/products');
-  for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
+  for(const label of ['P2P Payment','Merchant Payments','Payment Explorer','Developer Platform','Payment Protocol','Verification Engine','Payment Proof','Identity','Wallet Adapters','Verification Network','Relay Network','Infrastructure']){
     await expect(page.locator('main').getByRole('heading',{name:label,exact:true})).toBeVisible();
   }
 });
@@ -129,13 +130,13 @@ test('public pages do not link to legacy subproject implementation branches',asy
   }
 });
 
-test('desktop product menu exposes all six product anchors',async({page})=>{
+test('desktop product menu exposes the three user-facing products',async({page})=>{
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Primary navigation'});
   await nav.getByRole('link',{name:'Products'}).hover();
-  const menu=page.getByRole('group',{name:'Product links'});
+  const menu=page.getByRole('group',{name:'Product menu'});
   await expect(menu).toBeVisible();
-  for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
+  for(const label of ['P2P Payment','Merchant Payments','Payment Explorer']){
     await expect(menu.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   }
 });
@@ -145,9 +146,9 @@ test('interactive payment playground handles edge-case evidence conservatively',
   const scenario=page.locator('#scenario');
   await expect(scenario).toBeVisible();
   await scenario.selectOption('exact');
-  await expect(page.getByText('VERIFIED',{exact:true})).toBeVisible();
+  await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('partial');
-  await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
+  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('over');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
   await scenario.selectOption('duplicate');
@@ -155,7 +156,7 @@ test('interactive payment playground handles edge-case evidence conservatively',
   await scenario.selectOption('split');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
   await scenario.selectOption('expired');
-  await expect(page.getByText('INVALID',{exact:true})).toBeVisible();
+  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
   await scenario.selectOption('reorg');
   await expect(page.getByText('INDETERMINATE',{exact:true})).toBeVisible();
   await scenario.selectOption('binding');
