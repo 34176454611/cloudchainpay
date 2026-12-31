@@ -11,7 +11,10 @@
     "closeMenu": "Close navigation menu",
     "skipToMain": "Skip to main content",
     "primaryNavigation": "Primary navigation",
-    "home": "CloudChainPay home"
+    "home": "CloudChainPay home",
+    "about": "About",
+    "security": "Security",
+    "roadmap": "Roadmap"
   },
   "hero": {
     "eyebrow": "OPEN PAYMENT VERIFICATION INFRASTRUCTURE",
