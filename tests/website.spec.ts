@@ -178,7 +178,7 @@ test('Docs search filters the bilingual documentation catalogue',async({page})=>
   const search=page.getByRole('textbox',{name:'Search documentation'});
   await search.fill('Registry');
   await expect(page.getByRole('heading',{name:'Open protocol & data model'})).toBeVisible();
-  await expect(page.getByText('Showing 1 of 9 topics')).toBeVisible();
+  await expect(page.getByText('Showing 1 of 10 topics')).toBeVisible();
   await page.goto('/zh-CN/docs');
   await page.getByRole('textbox',{name:'搜索文档'}).fill('Registry');
   await expect(page.getByRole('heading',{name:'开放协议与数据模型'})).toBeVisible();
