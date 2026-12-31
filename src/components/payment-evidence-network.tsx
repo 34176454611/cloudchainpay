@@ -8,6 +8,7 @@ type Props = {zh: boolean};
 export function PaymentEvidenceNetwork({zh}:Props){
   const [phase,setPhase] = useState(0);
   useEffect(()=>{
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer=window.setInterval(()=>setPhase(value=>(value+1)%4),2600);
     return ()=>window.clearInterval(timer);
   },[]);
