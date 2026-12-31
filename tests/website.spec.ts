@@ -97,7 +97,7 @@ test('dark theme pages pass automated WCAG accessibility checks',async({page})=>
 test('product catalogue exposes the six target product boundaries',async({page})=>{
   await page.goto('/products');
   for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
-    await expect(page.getByText(label,{exact:true})).toBeVisible();
+    await expect(page.locator('main').getByRole('heading',{name:label,exact:true})).toBeVisible();
   }
 });
 
