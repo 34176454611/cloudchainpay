@@ -16,7 +16,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Dependency audit
-        run: npm audit --audit-level=high
+        run: npm audit
       - name: ESLint
         run: npm run lint
       - name: TypeScript
