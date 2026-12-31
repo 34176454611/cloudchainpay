@@ -1,5 +1,5 @@
 import {getLocale} from 'next-intl/server';
-import {ArrowRight,ArrowUpRight,Database,FileCheck2,Layers3,ShieldCheck,Wallet} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,Database,FileCheck2,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {PaymentEvidenceNetwork} from '@/components/payment-evidence-network';
 import {PaymentPipeline,PaymentHistoryPortability} from '@/components/payment-pipeline';
