@@ -5,16 +5,13 @@
 
 ## 1. Purpose and repository boundaries
 
-This repository contains the public CloudChainPay website. It is the ecosystem entry point for explaining the project, its products and subprojects, protocol concepts, developer resources, security posture and roadmap.
+This repository contains the public CloudChainPay website and is currently the only active audit, planning and architecture-governance entry point. It explains the project, product boundaries, protocol concepts, developer resources, security posture and roadmap.
 
-It is a presentation and documentation layer, not the payment engine. Related implementation repositories remain separate:
+The website is a presentation and documentation layer, not the payment engine. The intended ecosystem includes separate products for Protocol, Verifier, Payment Infrastructure, Merchant & Checkout and Developer Ecosystem. These product boundaries do not mandate a one-repository-per-product structure.
 
-- `cloudchainpay`: public website (this repository).
-- `cloudchainpay-api`: merchant and payment API.
-- `cloudchainpay-protocol`: protocol specifications, schemas and verification-related contracts.
-- `cloudchainpay-merchant`: merchant-facing portal.
+Historical repositories such as cloudchainpay-api, cloudchainpay-protocol and cloudchainpay-merchant are reference material only under the current project boundary. Their existing code, frameworks, database models and implementation choices are not assumed to be retained. Unless the project owner explicitly changes the scope, do not audit or modify those repositories. Future rebuilds must follow contracts and architecture decisions approved in this main repository.
 
-The website may describe and link to these projects, but a page or roadmap item is not evidence that the corresponding capability is deployed or operational.
+A website page, repository link or roadmap item is not evidence that a capability is deployed or operational. Always distinguish implemented, tested, released, planned and research-stage capabilities.
 
 ## 2. V1.0 information architecture
 
@@ -122,13 +119,27 @@ All website content must preserve these distinctions:
 - Future website improvements must be documented as changes after the V1.0 baseline and must not silently redefine what V1.0 contains.
 - Keep website, API, protocol and merchant portal implementation repositories separate.
 
-## 9. Key repository files
+## 9. Product and architecture governance
+
+The following documents are the canonical project-level planning baseline:
+
+- `MASTER_PROJECT_SPEC.md` — non-negotiable principles, product requirements, security and delivery rules.
+- `PRODUCT_ARCHITECTURE.md` — product boundaries, trust model, product consolidation and target architecture.
+- `DECENTRALIZATION_REVIEW.md` — independent assessment, risks and decentralization acceptance gates.
+- `AI_DEVELOPMENT_ROADMAP.md` — ordered implementation phases and current execution boundaries.
+
+The master specification defines the mandatory principles; the product architecture defines responsibilities and trust boundaries; the roadmap defines sequencing. Actual implementation status must be evidenced by source code, tests, CI and reproducible acceptance.
+
+## 10. Key repository files
 
 | Path | Purpose |
 |---|---|
 | `README.md` | Quick start and runtime overview |
 | `docs/PROJECT_OVERVIEW.md` | Full product and technical overview |
 | `docs/RELEASE_V1.0.md` | V1.0 release baseline and acceptance record |
+| `docs/PRODUCT_ARCHITECTURE.md` | Target product system and trust architecture |
+| `docs/DECENTRALIZATION_REVIEW.md` | Independent decentralization assessment |
+| `docs/AI_DEVELOPMENT_ROADMAP.md` | AI execution roadmap and phase gates |
 | `package.json` | Scripts and direct dependencies |
 | `package-lock.json` | Reproducible dependency resolution |
 | `Dockerfile`, `docker-compose.yml` | Container image and runtime |
