@@ -1,10 +1,10 @@
 import type {Metadata} from 'next';
+import './globals.css';
 import {NextIntlClientProvider,hasLocale} from 'next-intl';
 import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/theme-provider';
-import {LocaleHtmlAttributes} from '@/components/locale-html-attributes';
 
 export function generateStaticParams(){
   return routing.locales.map(locale=>({locale}));
@@ -19,21 +19,11 @@ export async function generateMetadata({params}:{params:Promise<{locale:string}>
     ?'面向 Web3 支付的开放验证基础设施，支持结构化支付意图、可移植收据与商户自主身份。'
     :'Open infrastructure for verifiable Web3 payments, structured payment intents, portable receipts, and merchant-controlled identity.';
   return {
-    title,
+    metadataBase:new URL('https://cloudchainpay.com'),
+    title:{default:title,template:'%s | CloudChainPay'},
     description,
-    alternates:{
-      canonical:isChinese?'/zh-CN/':'/',
-      languages:{en:'/', 'zh-CN':'/zh-CN/'}
-    },
-    openGraph:{
-      type:'website',
-      siteName:'CloudChainPay',
-      title,
-      description,
-      url:isChinese?'/zh-CN/':'/',
-      locale:isChinese?'zh_CN':'en_US',
-      alternateLocale:isChinese?['en_US']:['zh_CN']
-    },
+    alternates:{canonical:isChinese?'/zh-CN/':'/',languages:{en:'/', 'zh-CN':'/zh-CN/'}},
+    openGraph:{type:'website',siteName:'CloudChainPay',title,description,url:isChinese?'/zh-CN/':'/',locale:isChinese?'zh_CN':'en_US',alternateLocale:isChinese?['en_US']:['zh_CN']},
     twitter:{card:'summary_large_image',title,description}
   };
 }
@@ -42,5 +32,5 @@ export default async function LocaleLayout({children,params}:{children:React.Rea
   const {locale}=await params;
   if(!hasLocale(routing.locales,locale))notFound();
   const messages=await getMessages();
-  return <NextIntlClientProvider messages={messages}><LocaleHtmlAttributes/><ThemeProvider>{children}</ThemeProvider></NextIntlClientProvider>;
+  return <html lang={locale} suppressHydrationWarning><body><NextIntlClientProvider messages={messages}><ThemeProvider>{children}</ThemeProvider></NextIntlClientProvider></body></html>;
 }
