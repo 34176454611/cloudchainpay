@@ -16,7 +16,7 @@ export function PaymentEvidenceNetwork({zh}:{zh:boolean}){
    {title:"支付意图",detail:"商户声明收款地址、资产与金额",meta:"商户声明"},
    {title:"公共区块链",detail:"用户直接向商户地址转账，资金不经过平台",meta:"链上结算"},
    {title:"独立验证",detail:"检查交易、金额、资产、收款方与确认状态",meta:"基于证据"},
-   {title:"可移植 Receipt",detail:"生成可保存、转交并由第三方复核的凭证",meta:"可移植证明"}
+   {title:"可移植收据",detail:"生成可保存、转交并由第三方复核的凭证",meta:"可移植证明"}
   ],
   footer:"验证不依赖 CloudChainPay 官方 API 持续在线",active:"当前演示阶段"
  }:{
