@@ -23,7 +23,6 @@ export function SiteHeader(){
  const router=useRouter();
  const pathname=usePathname();
  const zh=locale==="zh-CN";
- const prefix=zh?"/zh-CN":"";
  const links=[
   {href:"/docs",label:t("docs")},
   {href:"/developers",label:t("developers")},
