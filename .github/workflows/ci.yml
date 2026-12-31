@@ -15,5 +15,21 @@ jobs:
       - name: Lint
         run: npm run lint
       - run: npx opennextjs-cloudflare build
-      - name: Build local Docker image
-        run: docker build -t cloudchainpay-website:ci .
+      - name: Build and start Docker Compose stack
+        run: docker compose up -d --build
+      - name: Wait for container health
+        run: |
+          for attempt in $(seq 1 40); do
+            if [ "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website 2>/dev/null)" = "healthy" ]; then break; fi
+            sleep 3
+          done
+          test "$(docker inspect --format='{{.State.Health.Status}}' cloudchainpay-website)" = "healthy"
+      - name: Smoke test English and Simplified Chinese routes
+        run: |
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:3001/en > /tmp/website-en.html
+          curl --fail --retry 10 --retry-delay 2 http://127.0.0.1:3001/zh-CN > /tmp/website-zh.html
+          grep -q 'CloudChainPay' /tmp/website-en.html
+          grep -q 'CloudChainPay' /tmp/website-zh.html
+      - name: Stop Docker Compose stack
+        if: always()
+        run: docker compose down --remove-orphans
