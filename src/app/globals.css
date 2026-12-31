@@ -26,3 +26,6 @@ html{scroll-padding-top:88px}body{font-feature-settings:"ss01" on}:focus-visible
 .bg-orange-600{background-color:#b45332}.hover\\:bg-orange-700:hover{background-color:#9a3412}.text-orange-600{color:#9a3412}.dark .text-orange-600{color:#e39a73}.focus-visible\\:ring-orange-500:focus-visible{--tw-ring-color:#b45332}
 
 @keyframes evidence-flow{to{stroke-dashoffset:-140}}.evidence-link{stroke-dasharray:7 9;animation:evidence-flow 22s linear infinite}@media(prefers-reduced-motion:reduce){.evidence-link{animation:none}}
+
+/* Explicit contrast tokens: avoid hard-coded light/dark card utility interactions. */
+.text-emerald-600{color:#047857}.dark .text-emerald-400{color:#34d399}
