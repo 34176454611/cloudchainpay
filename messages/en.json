@@ -25,7 +25,16 @@
     "flowStatus": "VERIFIABLE FLOW",
     "flowIntent": "Structured request · Network aware",
     "flowEvidence": "Public network · Independent verification",
-    "flowReceipt": "Verifiable record · Exportable proof"
+    "flowReceipt": "Verifiable record · Exportable proof",
+    "visualLabel": "Animated CloudChainPay payment verification network diagram",
+    "visualLive": "NETWORK STATUS · FLOW PREVIEW",
+    "visualMerchant": "MERCHANT ID",
+    "visualNetwork": "PUBLIC CHAIN",
+    "visualIntent": "PAYMENT INTENT",
+    "visualReceipt": "VERIFIABLE RECEIPT",
+    "visualVerified": "VERIFICATION PATH READY",
+    "visualVerifiedNote": "Structured evidence · Independently checkable",
+    "visualCaption": "FROM PAYMENT REQUEST TO PORTABLE EVIDENCE"
   },
   "principles": {
     "title": "Payment infrastructure built around proof",
