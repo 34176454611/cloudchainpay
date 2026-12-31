@@ -50,5 +50,52 @@
     "product": "Product",
     "resources": "Resources",
     "copyright": "© 2026 CloudChainPay. Open infrastructure, verifiable by design."
+  },
+  "productsPage": {
+    "eyebrow": "PRODUCTS",
+    "title": "Payment infrastructure, from integration to proof.",
+    "intro": "A modular stack for merchants and developers. Each component has a clear role; the protocol remains the source of portable verification rules.",
+    "apiTitle": "CloudChainPay API",
+    "apiDesc": "A merchant-facing API for onboarding, payment intents, payment status and receipt workflows. The current MVP is under active development; production availability is not yet claimed.",
+    "portalTitle": "Merchant Portal",
+    "portalDesc": "A separate merchant interface for identity, API keys, payment intents and receipts. The portal is an operational interface, not a custodian of merchant funds.",
+    "p2pTitle": "P2P Payments",
+    "p2pDesc": "A planned peer-to-peer payment experience designed to help bootstrap adoption while preserving user-to-user settlement. This is a roadmap item, not a launched product.",
+    "statusAvailable": "In development",
+    "statusPlanned": "Planned",
+    "noteTitle": "Non-custodial by design",
+    "note": "CloudChainPay is designed to coordinate payment evidence, not take custody of user assets. Actual verification coverage depends on the supported networks and released verifier implementations."
+  },
+  "protocolPage": {
+    "eyebrow": "OPEN PROTOCOL",
+    "title": "Verification should outlast the platform.",
+    "intro": "CloudChainPay separates payment execution from payment evidence. The protocol defines portable structures and rules so receipts can be independently checked beyond a single hosted service.",
+    "intentTitle": "Payment Intent",
+    "intentDesc": "A structured request describing the expected asset, network, amount, merchant and validity window.",
+    "evidenceTitle": "On-chain Evidence",
+    "evidenceDesc": "Transaction evidence is checked against the relevant public network by compatible verifier implementations. Registry records are claims and references; they do not themselves prove an external-chain transfer.",
+    "receiptTitle": "Portable Receipt",
+    "receiptDesc": "A structured record that can be exported, retained and verified independently when the required evidence and verifier are available.",
+    "registryTitle": "Registry boundaries",
+    "registryDesc": "The registry anchors claims and identifiers. It is not a universal chain oracle, does not custody funds, and does not replace external-chain verification.",
+    "statusTitle": "Protocol status",
+    "statusDesc": "The protocol repository contains an early specification and verifier work. Network coverage and production-grade independent verification are still evolving; this page does not represent them as fully deployed."
+  },
+  "developersPage": {
+    "eyebrow": "DEVELOPERS",
+    "title": "Build with open payment primitives.",
+    "intro": "Explore the API, protocol specifications and implementation repositories. Integrations should be explicit about network support, verification assumptions and operational dependencies.",
+    "apiTitle": "API repository",
+    "apiDesc": "Review the FastAPI MVP, endpoint contracts and current integration work.",
+    "protocolTitle": "Protocol specifications",
+    "protocolDesc": "Inspect payment intent and receipt schemas, registry decisions and verifier rules.",
+    "portalTitle": "Merchant Portal",
+    "portalDesc": "Explore the independent merchant frontend and its integration boundary with the API.",
+    "quickstartTitle": "Integration sequence",
+    "step1": "Register a merchant and complete its domain identity challenge.",
+    "step2": "Create an API key after merchant activation.",
+    "step3": "Create a payment intent and present the supported network and asset details.",
+    "step4": "Verify payment evidence and issue a portable receipt when supported.",
+    "caution": "The MVP is under active development. Confirm current endpoint behavior and supported networks in the repositories before integrating; do not assume all verification features are production-ready."
   }
 }
