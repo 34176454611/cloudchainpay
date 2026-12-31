@@ -60,7 +60,6 @@ test('public pages pass automated WCAG accessibility checks',async({page})=>{
 });
 
 test('internal navigation targets only implemented public routes',async({page})=>{
-  const allowed=new Set(['/','/products','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml']);
   for(const route of routes){
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
