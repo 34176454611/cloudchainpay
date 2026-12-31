@@ -4,6 +4,7 @@ import {getMessages} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing} from '@/i18n/routing';
 import {ThemeProvider} from '@/components/theme-provider';
+import {LocaleHtmlAttributes} from '@/components/locale-html-attributes';
 
 export function generateStaticParams(){
   return routing.locales.map(locale=>({locale}));
@@ -41,5 +42,5 @@ export default async function LocaleLayout({children,params}:{children:React.Rea
   const {locale}=await params;
   if(!hasLocale(routing.locales,locale))notFound();
   const messages=await getMessages();
-  return <NextIntlClientProvider messages={messages}><ThemeProvider>{children}</ThemeProvider></NextIntlClientProvider>;
+  return <NextIntlClientProvider messages={messages}><LocaleHtmlAttributes/><ThemeProvider>{children}</ThemeProvider></NextIntlClientProvider>;
 }
