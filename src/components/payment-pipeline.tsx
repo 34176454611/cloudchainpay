@@ -33,7 +33,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
   verify:'const result = await independentVerifier.verify({\n  intent,\n  evidence,\n  policyVersion\n});\nif (result.status !== "VERIFIED") {\n  // Do not fulfill on uncertainty.\n}',
   receipt:'const receipt = createPortableReceipt({\n  intent, evidence, result, protocolVersion\n});\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
  }:{
-  intent:'const intent = {\n  merchant: merchantId,\n  chain: "base",\n  asset: "USDC",\n  amount: "19.00",\n  orderId\n};',
+  intent:'const intent = {\n  merchant: merchantId,\n  recipient: merchantWallet,\n  chain: "base",\n  asset: "USDC",\n  amount: "19.00",\n  orderId\n};',
   transfer:'const txHash = await wallet.sendTransfer({\n  to: intent.recipient,\n  asset: intent.asset,\n  amount: intent.amount\n});',
   evidence:'const evidence = await observer.getEvidence({\n  chain: intent.chain,\n  txHash\n});',
   verify:'const result = await independentVerifier.verify({\n  intent,\n  evidence,\n  policyVersion\n});\nif (result.status !== "VERIFIED") {\n  // Never fulfill on uncertainty.\n}',
