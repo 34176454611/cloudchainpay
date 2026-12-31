@@ -22,6 +22,8 @@ test('theme toggle switches between light and dark',async({page})=>{
   const toggle=page.getByRole('button',{name:'Toggle color theme'});
   await toggle.click();
   await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator('html')).toHaveClass(/dark/);
   await toggle.click();
   await expect(page.locator('html')).not.toHaveClass(/dark/);
 });
@@ -53,6 +55,20 @@ test('public pages pass automated WCAG accessibility checks',async({page})=>{
       await page.goto(localePath);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
       expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help})),`${localePath} accessibility violations`).toEqual([]);
+    }
+  }
+});
+
+test('internal navigation targets only implemented public routes',async({page})=>{
+  const allowed=new Set(['/','/products','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml']);
+  for(const route of routes){
+    for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
+      await page.goto(localePath);
+      const invalid=await page.locator('a[href^="/"]').evaluateAll(anchors=>anchors.map(anchor=>{
+        const path=new URL(anchor.getAttribute('href')||'/',window.location.href).pathname;
+        return path.replace(/^\\/zh-CN(?=\\/|$)/,'')||'/';
+      }).filter(path=>!['/','/products','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml'].includes(path)));
+      expect(invalid, `unexpected internal links on ${localePath}`).toEqual([]);
     }
   }
 });
