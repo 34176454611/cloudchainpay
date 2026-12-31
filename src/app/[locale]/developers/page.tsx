@@ -1,6 +1,6 @@
 import type {Metadata} from 'next';
 import {getLocale} from 'next-intl/server';
-import {ArrowUpRight,BookOpen,Braces,Code2,FileCode2,GitBranch,Globe2,Package,ShieldCheck,Terminal,Webhook} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Braces,Code2,FileCode2,Globe2,Package,ShieldCheck,Terminal,Webhook} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
@@ -13,7 +13,7 @@ export async function generateMetadata():Promise<Metadata>{
 export default async function DevelopersPage(){
  const zh=(await getLocale())==='zh-CN';
  const resources:Resource[]=zh?[
-  {id:'api',group:'API 与契约',title:'Core API MVP',desc:'当前 MVP 代码采用 Python / FastAPI。它用于验证业务流程，不代表已发布的稳定生产 API。',status:'MVP 实现中',icon:Braces,href:'https://github.com/34176454611/cloudchainpay-api'},
+  {id:'api',group:'API 与契约',title:'Core API MVP',desc:'当前 MVP 代码采用 Python / FastAPI。它用于验证业务流程，不代表已发布的稳定生产 API。',status:'MVP 实现中',icon:Braces,href:'/docs#api-sdk'},
   {id:'openapi',group:'API 与契约',title:'OpenAPI Specification',desc:'正式接口契约尚未发布。需先冻结资源模型、错误格式、幂等语义、分页和版本策略。',status:'尚未发布',icon:FileCode2,href:'/docs#api-sdk'},
   {id:'quickstart',group:'构建与测试',title:'Quickstart & Examples',desc:'接入步骤与可运行示例正在整理；示例发布前必须通过真实 API 契约测试。',status:'建设中',icon:BookOpen,href:'/docs#api-sdk'},
   {id:'webhooks',group:'构建与测试',title:'Webhooks',desc:'目标包含签名、时间戳、防重放、重试、事件 ID 和消费端幂等。当前没有对外发布的 Webhook 契约。',status:'尚未发布',icon:Webhook,href:'/docs#api-sdk'},
