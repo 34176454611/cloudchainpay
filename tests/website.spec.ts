@@ -33,20 +33,28 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 });
 
 
-test('homepage payment pipeline pins its visual and follows all five scroll stages',async({page})=>{
+test('homepage removes redundant playground and product catalogue and synchronizes pipeline stages',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Interactive payment verification lab'})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Three user-facing products. One open payment verification stack.'})).toHaveCount(0);
   const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
-  await expect(pipeline).toBeVisible();
-  await expect(pipeline.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
+  const visual=pipeline.locator('.pipeline-sticky');
+  await expect(visual).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Evidence Collection'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
-    await expect(pipeline.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(visual.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(page.locator(`[data-pipeline-stage="${id}"]`)).toContainText('VISUALIZED ABOVE');
   }
-  await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.locator('.pipeline-sticky')).toHaveCSS('position','static');
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+  expect(overflow).toBe(false);
   await page.goto('/zh-CN/');
+  await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'三个面向用户的产品，共用一个开放支付验证底座。'})).toHaveCount(0);
   const pipelineZh=page.getByRole('region',{name:'从支付意图到可独立验证的收据'});
-  await expect(pipelineZh.locator('.pipeline-sticky')).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','证据采集'],['verify','独立验证'],['receipt','可移植收据']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
     await expect(pipelineZh.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
@@ -165,39 +173,6 @@ test('desktop product menu exposes the three user-facing products',async({page})
     await expect(menu.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   }
 });
-
-test('interactive payment playground handles edge-case evidence conservatively',async({page})=>{
-  await page.goto('/');
-  const scenario=page.locator('#scenario');
-  await expect(scenario).toBeVisible();
-  const chooseScenario=async(label:string)=>{await scenario.selectOption({label});};
-  await chooseScenario('Exact payment');
-  await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Partial payment');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Overpayment');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Duplicate transaction claim');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Multiple transfers');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Transfer after expiry');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Possible chain reorganisation');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Intent binding mismatch');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Evidence sources disagree');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-});
-
-test('playground is localized and discloses the non-production protocol boundary',async({page})=>{
-  await page.goto('/zh-CN/');
-  await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toBeVisible();
-  await expect(page.getByText('尚未冻结',{exact:true})).toBeVisible();
-  await expect(page.getByText(/不展示虚构的正式 JSON|当前主仓库已明确 Receipt/)).toBeVisible();
-});
-
 
 test('Docs search filters the bilingual documentation catalogue',async({page})=>{
   await page.goto('/docs');
