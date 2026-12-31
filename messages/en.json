@@ -4,11 +4,15 @@
     "developers": "Developers",
     "ecosystem": "Ecosystem",
     "docs": "Documentation",
-    "getStarted": "Get started"
+    "getStarted": "Get started",
+    "switchLanguage": "Switch language",
+    "toggleTheme": "Toggle color theme",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu"
   },
   "hero": {
     "eyebrow": "OPEN PAYMENT VERIFICATION INFRASTRUCTURE",
-    "title": "Payments move value.\\nProof makes it verifiable.",
+    "title": "Payments move value.\nProof makes it verifiable.",
     "description": "A Web3-native payment verification layer for structured payment intents, portable receipts, and merchant-controlled identity.",
     "primary": "Explore the platform",
     "secondary": "Read the documentation",
