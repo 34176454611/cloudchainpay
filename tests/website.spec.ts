@@ -113,9 +113,9 @@ test('desktop product menu exposes all six product anchors',async({page})=>{
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Primary navigation'});
   await nav.getByRole('link',{name:'Products'}).hover();
-  const menu=page.getByRole('menu');
+  const menu=page.getByRole('group',{name:'Product links'});
   await expect(menu).toBeVisible();
   for(const label of ['Protocol','Independent Verifier','Payment Infrastructure','Merchant & Checkout','Developer Ecosystem','Official Website']){
-    await expect(menu.getByRole('menuitem',{name:new RegExp(label)})).toBeVisible();
+    await expect(menu.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   }
 });
