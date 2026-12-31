@@ -1,61 +1,46 @@
 import type {Metadata} from 'next';
 import {getLocale} from 'next-intl/server';
-import {ArrowUpRight,BookOpen,GitBranch,ShieldCheck,Workflow} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Braces,Code2,FileCode2,GitBranch,Globe2,Package,ShieldCheck,Terminal,Webhook} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Badge} from '@/components/ui/badge';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
 
+type Resource={id:string;title:string;desc:string;status:string;group:string;icon:typeof Code2;href:string};
 export async function generateMetadata():Promise<Metadata>{
- const zh=(await getLocale())==='zh-CN';
- const title=zh?'开发者资源':'Developer Resources';
- const description=zh?'CloudChainPay 开放协议、API 契约、独立验证器和第三方集成开发入口。':'Developer entry points for CloudChainPay protocol specifications, API contracts, independent verification and third-party integrations.';
+ const zh=(await getLocale())==='zh-CN',title=zh?'开发者平台':'Developer Platform',description=zh?'CloudChainPay API、OpenAPI、SDK、Webhook、CLI、Sandbox 与独立验证器的开发者入口。':'Developer entry points for CloudChainPay API, OpenAPI, SDKs, webhooks, CLI, sandbox and independent verification.';
  return {title,description,alternates:{canonical:zh?'/zh-CN/developers':'/developers',languages:{en:'/developers','zh-CN':'/zh-CN/developers'}},openGraph:{title,description},twitter:{card:'summary_large_image',title,description}};
 }
-
 export default async function DevelopersPage(){
  const zh=(await getLocale())==='zh-CN';
- const c=zh?{
-  eyebrow:'开发者中心',title:'基于开放契约构建支付能力。',
-  intro:'CloudChainPay 的开发入口围绕协议、验证器和 API 契约组织。公开规范应先于具体服务实现；第三方不应被要求依赖某一家托管服务。',
-  resources:[
-   {name:'Protocol & Product Architecture',title:'协议与产品架构',desc:'查看产品边界、信任模型、Payment Intent、Evidence 与 Receipt 的架构要求。',icon:BookOpen},
-   {name:'AI Development Roadmap',title:'AI 开发路线图',desc:'了解协议冻结、独立验证器、支付基础设施与商户体验的实施顺序。',icon:Workflow},
-   {name:'Decentralization Review',title:'去中心化评估',desc:'查看哪些能力必须开放独立运行，哪些服务允许中心化商业运营。',icon:ShieldCheck}
-  ],
-  contracts:'接口与实现原则',
-  rules:[
-   {title:'Contract-first',desc:'先定义版本化 API 契约、Schema、错误模型和兼容性规则，再实现具体服务。'},
-   {title:'RESTful API',desc:'资源导向的 HTTP API、明确状态码、幂等语义、分页和 OpenAPI 文档。'},
-   {title:'Java 后端方向',desc:'新 API 的目标主开发语言为 Java 21+ / Spring Boot；最终技术决策以主仓库 ADR 和 API 契约为准。'},
-   {title:'Independent verification',desc:'离线可完成的 Receipt 检查不得依赖官方 API；需要 RPC 的步骤必须明确数据来源与验证范围。'}
-  ],
-  warningTitle:'当前开发状态',warning:'主仓库正在建立新的产品架构与开发契约。当前开发者页面仅提供架构入口，尚未发布可集成的 OpenAPI Reference、SDK、Quickstart、Webhook 示例或 Verifier CLI。历史 API、Merchant Portal 和 Protocol 子仓库属于旧实现，不作为新架构的技术或接口基线。新服务的接口、语言和数据模型应以主仓库正式批准的规范为准。',
-  mainRepo:'主项目 GitHub',readme:'项目总览',metaTitle:'开发者',metaDescription:'CloudChainPay 开放协议、API 契约、独立验证器和第三方集成资源。'
- }:{
-  eyebrow:'DEVELOPER CENTER',title:'Build payment capabilities on open contracts.',
-  intro:'CloudChainPay developer resources are organized around protocol, verifier and API contracts. Public specifications should precede service implementations; third parties should not be forced to depend on a single hosted operator.',
-  resources:[
-   {name:'Protocol & Product Architecture',title:'Protocol & Product Architecture',desc:'Read the product boundaries, trust model and requirements for Payment Intent, Evidence and Receipt.',icon:BookOpen},
-   {name:'AI Development Roadmap',title:'AI Development Roadmap',desc:'Understand the implementation sequence for protocol freeze, independent verifier, payment infrastructure and merchant experience.',icon:Workflow},
-   {name:'Decentralization Review',title:'Decentralization Review',desc:'Review which capabilities must remain independently operable and which services may be centrally commercialized.',icon:ShieldCheck}
-  ],
-  contracts:'Interface and implementation principles',
-  rules:[
-   {title:'Contract-first',desc:'Versioned API contracts, schemas, error models and compatibility rules come before service implementation.'},
-   {title:'RESTful API',desc:'Resource-oriented HTTP APIs with explicit status codes, idempotency semantics, pagination and OpenAPI documentation.'},
-   {title:'Java backend direction',desc:'The target primary language for the new API is Java 21+ / Spring Boot; final decisions follow approved ADRs and API contracts in the main repository.'},
-   {title:'Independent verification',desc:'Offline receipt checks must not depend on the official API. RPC-dependent checks must disclose data sources and verification scope.'}
-  ],
-  warningTitle:'Current development status',warning:'The main repository is establishing the new product architecture and development contracts. The developer page currently provides architecture entry points only; no integration-ready OpenAPI reference, SDK, Quickstart, webhook examples or Verifier CLI has been released. Historical API, Merchant Portal and Protocol repositories contain legacy implementations and are not the technical or interface baseline for the new architecture. New service interfaces, languages and data models must follow specifications approved in the main repository.',
-  mainRepo:'Main GitHub repository',readme:'Project overview',metaTitle:'Developers',metaDescription:'CloudChainPay protocol, API contracts, independent verification and third-party integration resources.'
- };
- return <><SiteHeader/><main id="main-content" className="container min-h-[70vh] py-20 sm:py-28">
-  <header className="max-w-4xl"><p className="v1-kicker">{c.eyebrow}</p><h1 className="mt-5 text-4xl font-semibold tracking-[-.05em] sm:text-6xl">{c.title}</h1><p className="muted mt-6 max-w-3xl text-base leading-8 sm:text-lg">{c.intro}</p></header>
-  <section className="mt-14"><div className="grid gap-4 md:grid-cols-3">{c.resources.map(({name,title,desc,icon:Icon})=>{const I=Icon;const href=name==='Protocol & Product Architecture'?'https://github.com/34176454611/cloudchainpay/blob/docs/decentralization-product-review/docs/PRODUCT_ARCHITECTURE.md':name==='AI Development Roadmap'?'https://github.com/34176454611/cloudchainpay/blob/docs/decentralization-product-review/docs/AI_DEVELOPMENT_ROADMAP.md':'https://github.com/34176454611/cloudchainpay/blob/docs/decentralization-product-review/docs/DECENTRALIZATION_REVIEW.md';return <a key={name} href={href} target="_blank" rel="noreferrer" className="block"><Card className="h-full transition-all duration-300 hover:-translate-y-1 hover:border-orange-500/40 hover:shadow-xl"><CardHeader><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-300"><I size={22}/></span><ArrowUpRight size={17} className="text-[var(--muted)]"/></div><CardTitle className="pt-5 text-lg">{title}</CardTitle><CardDescription>{desc}</CardDescription></CardHeader></Card></a>})}</div></section>
-  <section className="mt-20"><div className="max-w-3xl"><p className="v1-kicker">ENGINEERING CONTRACTS</p><h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{c.contracts}</h2></div><div className="mt-8 grid gap-3 md:grid-cols-2">{c.rules.map((rule,i)=><Card key={rule.title}><CardHeader><div className="flex items-center justify-between"><CardTitle className="text-base">{rule.title}</CardTitle><Badge variant="secondary">0{i+1}</Badge></div><CardDescription>{rule.desc}</CardDescription></CardHeader></Card>)}</div></section>
-  <aside className="mt-14 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-7"><div className="flex items-center gap-2"><GitBranch size={18} className="text-amber-600"/><h2 className="font-semibold">{c.warningTitle}</h2></div><p className="muted mt-3 text-sm leading-7">{c.warning}</p></aside>
-  <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold"><a href="https://github.com/34176454611/cloudchainpay" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-orange-600">{c.mainRepo}<ArrowUpRight size={15}/></a><a href="https://github.com/34176454611/cloudchainpay/blob/main/README.md" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-orange-600">{c.readme}<ArrowUpRight size={15}/></a><Link href="/roadmap" className="inline-flex items-center gap-2 text-orange-600">{zh?'开发路线图':'Development roadmap'}<ArrowUpRight size={15}/></Link></div>
-  <div className="mt-12"><Link href="/" className="text-sm font-semibold text-orange-600 hover:underline">← CloudChainPay</Link></div>
+ const resources:Resource[]=zh?[
+  {id:'api',group:'API 与契约',title:'Core API MVP',desc:'当前 MVP 代码采用 Python / FastAPI。它用于验证业务流程，不代表已发布的稳定生产 API。',status:'MVP 实现中',icon:Braces,href:'https://github.com/34176454611/cloudchainpay-api'},
+  {id:'openapi',group:'API 与契约',title:'OpenAPI Specification',desc:'正式接口契约尚未发布。需先冻结资源模型、错误格式、幂等语义、分页和版本策略。',status:'尚未发布',icon:FileCode2,href:'/docs#api-sdk'},
+  {id:'quickstart',group:'构建与测试',title:'Quickstart & Examples',desc:'接入步骤与可运行示例正在整理；示例发布前必须通过真实 API 契约测试。',status:'建设中',icon:BookOpen,href:'/docs#api-sdk'},
+  {id:'webhooks',group:'构建与测试',title:'Webhooks',desc:'目标包含签名、时间戳、防重放、重试、事件 ID 和消费端幂等。当前没有对外发布的 Webhook 契约。',status:'尚未发布',icon:Webhook,href:'/docs#api-sdk'},
+  {id:'ts-sdk',group:'SDK 与工具',title:'TypeScript SDK',desc:'计划基于稳定 OpenAPI / 协议契约生成或实现，当前未发布。',status:'规划中',icon:Package,href:'/docs#api-sdk'},
+  {id:'java-sdk',group:'SDK 与工具',title:'Java SDK',desc:'配合 Java 21+ / Spring Boot 目标后端方向建设；SDK 与服务端实现是不同交付物。',status:'规划中',icon:Package,href:'/docs#api-sdk'},
+  {id:'python-sdk',group:'SDK 与工具',title:'Python SDK',desc:'现有 Python / FastAPI API MVP 不等于 Python SDK；独立客户端库尚未发布。',status:'规划中',icon:Code2,href:'/docs#api-sdk'},
+  {id:'cli',group:'SDK 与工具',title:'Developer CLI',desc:'用于本地调试、Intent / Receipt 检查和测试向量运行的命令行工具。',status:'规划中',icon:Terminal,href:'/docs#api-sdk'},
+  {id:'sandbox',group:'构建与测试',title:'Sandbox',desc:'隔离的测试环境与测试数据集尚未发布；不得将演示 Playground 当作真实沙箱。',status:'规划中',icon:Globe2,href:'/docs#api-sdk'},
+  {id:'verifier',group:'独立验证',title:'Independent Verifier',desc:'目标是允许第三方脱离官方 API 验证 Receipt，并按需独立检查链上证据。完整规范与跨语言实现仍在建设。',status:'规范与实现中',icon:ShieldCheck,href:'/docs/payment-evidence-flow'}
+ ]:[
+  {id:'api',group:'API & contracts',title:'Core API MVP',desc:'The current MVP codebase uses Python / FastAPI for workflow validation. It is not a released, stable production API.',status:'MVP in progress',icon:Braces,href:'https://github.com/34176454611/cloudchainpay-api'},
+  {id:'openapi',group:'API & contracts',title:'OpenAPI Specification',desc:'No public stable contract has been released. Resource models, error format, idempotency, pagination and versioning must be frozen first.',status:'Not published',icon:FileCode2,href:'/docs#api-sdk'},
+  {id:'quickstart',group:'Build & test',title:'Quickstart & examples',desc:'Integration steps and runnable examples are being organized; examples must pass contract tests before publication.',status:'In progress',icon:BookOpen,href:'/docs#api-sdk'},
+  {id:'webhooks',group:'Build & test',title:'Webhooks',desc:'The target includes signatures, timestamps, replay protection, retries, event IDs and consumer idempotency. No public webhook contract is released.',status:'Not published',icon:Webhook,href:'/docs#api-sdk'},
+  {id:'ts-sdk',group:'SDKs & tools',title:'TypeScript SDK',desc:'Planned against stable OpenAPI and protocol contracts; not released.',status:'Planned',icon:Package,href:'/docs#api-sdk'},
+  {id:'java-sdk',group:'SDKs & tools',title:'Java SDK',desc:'Planned alongside the Java 21+ / Spring Boot backend direction. An SDK and a server implementation are separate deliverables.',status:'Planned',icon:Package,href:'/docs#api-sdk'},
+  {id:'python-sdk',group:'SDKs & tools',title:'Python SDK',desc:'The existing Python / FastAPI API MVP is not a Python SDK; no standalone client library is released.',status:'Planned',icon:Code2,href:'/docs#api-sdk'},
+  {id:'cli',group:'SDKs & tools',title:'Developer CLI',desc:'A future command-line tool for local debugging, Intent / Receipt inspection and test-vector execution.',status:'Planned',icon:Terminal,href:'/docs#api-sdk'},
+  {id:'sandbox',group:'Build & test',title:'Sandbox',desc:'An isolated test environment and dataset are not released. The illustrative website playground is not a live sandbox.',status:'Planned',icon:Globe2,href:'/docs#api-sdk'},
+  {id:'verifier',group:'Independent verification',title:'Independent Verifier',desc:'The goal is to let third parties verify Receipts without the official API and independently inspect chain evidence when needed. Full specifications and cross-language implementations remain in progress.',status:'Specification & implementation in progress',icon:ShieldCheck,href:'/docs/payment-evidence-flow'}
+ ];
+ const groups=[...new Set(resources.map(x=>x.group))];
+ const copy=zh?{eyebrow:'DEVELOPER PLATFORM',title:'为第三方构建而设计，不把验证锁定在单一服务。',intro:'开发者平台提供 API 契约、SDK、集成示例和独立验证工具的统一入口。每项资源均标明当前状态，避免把开发计划误认为已发布能力。',backend:'后端技术路线',backendText:'当前 API MVP 使用 Python 3.12+ / FastAPI。目标生产后端方向为 Java 21+ / Spring Boot。迁移前先稳定 RESTful API、OpenAPI、JSON Schema、错误码和跨语言契约测试；不以语言迁移为由破坏接口兼容性。',principles:'集成原则',principlesText:['RESTful、版本化、资源导向 API；明确 HTTP 状态码与统一错误模型。','创建类操作支持幂等键；金额使用精确十进制字符串或最小单位整数。','API Key 仅用于服务端；绝不在浏览器暴露密钥。','Webhook 必须具备签名、防重放、重试与消费端幂等。','Receipt 验证不能把官方 API 作为唯一可信来源。'],docs:'阅读技术文档',flow:'支付证据链'}:{eyebrow:'DEVELOPER PLATFORM',title:'Built for third-party builders, not platform lock-in.',intro:'A unified entry point for API contracts, SDKs, integration examples and independent verification tools. Every resource is labeled with its actual status so planned work is not mistaken for a released capability.',backend:'Backend technology direction',backendText:'The current API MVP uses Python 3.12+ / FastAPI. The target production backend direction is Java 21+ / Spring Boot. Stabilize RESTful API, OpenAPI, JSON Schema, error codes and cross-language contract tests before migration; do not break API compatibility as a side effect of a language change.',principles:'Integration principles',principlesText:['Versioned, resource-oriented RESTful APIs with explicit HTTP status codes and a consistent error model.','Idempotency keys for create operations; exact decimal strings or integer base units for amounts.','API keys are server-side credentials and must never be exposed in browsers.','Webhooks require signatures, replay protection, retries and consumer-side idempotency.','Receipt verification must not treat the official API as the sole trust source.'],docs:'Read technical documentation',flow:'Payment evidence flow'};
+ return <><SiteHeader/><main id="main-content" className="container min-h-[70vh] py-16 sm:py-24">
+  <header className="max-w-4xl"><p className="v1-kicker">{copy.eyebrow}</p><h1 className="mt-5 text-4xl font-semibold tracking-[-.05em] sm:text-6xl">{copy.title}</h1><p className="muted mt-6 max-w-3xl text-base leading-8 sm:text-lg">{copy.intro}</p></header>
+  <section className="mt-12 space-y-10">{groups.map(group=><div key={group}><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{group}</h2><span className="text-xs text-[var(--muted)]">{resources.filter(x=>x.group===group).length} {zh?'项资源':'resources'}</span></div><div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{resources.filter(x=>x.group===group).map(item=>{const Icon=item.icon;const external=item.href.startsWith('http');return <a key={item.id} href={item.href} target={external?'_blank':undefined} rel={external?'noreferrer':undefined} className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"><Card className="h-full border-[var(--line)] transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:border-blue-500/40 group-hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none"><CardHeader><div className="flex items-center justify-between gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-500/10 text-blue-700 dark:text-blue-300"><Icon size={20}/></span><span className="max-w-[65%] rounded-full border border-[var(--line)] px-2.5 py-1 text-right text-[10px] font-semibold leading-4 text-[var(--muted)]">{item.status}</span></div><CardTitle className="pt-4 text-lg">{item.title}</CardTitle><CardDescription className="leading-6">{item.desc}</CardDescription><span className="inline-flex items-center gap-1 pt-2 text-xs font-semibold text-blue-700 dark:text-blue-300">{zh?'查看资源状态':'View resource status'}<ArrowUpRight size={13}/></span></CardHeader></Card></a>})}</div></div>)}</section>
+  <section className="mt-14 grid gap-4 lg:grid-cols-2"><article className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7"><h2 className="text-lg font-semibold">{copy.backend}</h2><p className="muted mt-3 text-sm leading-7">{copy.backendText}</p></article><article className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-7"><h2 className="text-lg font-semibold">{copy.principles}</h2><ul className="muted mt-3 list-disc space-y-2 pl-5 text-sm leading-6">{copy.principlesText.map(x=><li key={x}>{x}</li>)}</ul></article></section>
+  <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold"><Link href="/docs" className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-300">{copy.docs}<ArrowUpRight size={15}/></Link><Link href="/docs/payment-evidence-flow" className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-300">{copy.flow}<ArrowUpRight size={15}/></Link><a href="https://github.com/34176454611/cloudchainpay" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-blue-700 dark:text-blue-300">GitHub<ArrowUpRight size={15}/></a></div>
  </main></>;
 }
