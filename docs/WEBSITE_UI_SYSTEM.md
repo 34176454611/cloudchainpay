@@ -22,7 +22,7 @@ Install or refresh the set with `npm run ui:sync`. Refresh the core primitives w
 | Website area | Official components |
 |---|---|
 | Global navigation | Navigation Menu, Dropdown Menu, Sheet, Button, Tooltip |
-| Homepage payment pipeline | Card, Badge, Button, Tabs, Progress |
+| Homepage payment pipeline | Card, Badge, Button, Tabs, Progress, Sonner feedback for copied examples |
 | Payment history portability | Card, Badge, Alert |
 | Interactive verification playground | Label, Select |
 | Documentation catalogue | Input, Label, Card |
