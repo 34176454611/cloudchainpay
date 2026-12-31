@@ -56,7 +56,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
    <CardContent className="p-4 sm:p-7">
     <Tabs value={active} onValueChange={setActive}>
      <TabsList className="grid h-auto w-full grid-cols-5 gap-1 bg-[var(--bg)] p-1">
-      {stages.map((stage,i)=><TabsTrigger key={stage.id} value={stage.id} className="min-w-0 flex-col gap-1 rounded-md px-1 py-3 text-[10px] sm:text-xs"><span className="font-mono text-[9px] opacity-65">0{i+1}</span><span className="text-center leading-tight">{stage.short}</span></TabsTrigger>)}
+      {stages.map((stage,i)=><TabsTrigger key={stage.id} value={stage.id} className="min-w-0 flex-col gap-1 rounded-md px-1 py-3 text-[10px] sm:text-xs"><span className="font-mono text-[9px] text-foreground">0{i+1}</span><span className="text-center leading-tight">{stage.short}</span></TabsTrigger>)}
      </TabsList>
      {stages.map((stage,i)=><TabsContent key={stage.id} value={stage.id} className="mt-6 focus-visible:outline-none">
       <div className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
