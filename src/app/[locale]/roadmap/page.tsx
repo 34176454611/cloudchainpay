@@ -3,8 +3,8 @@ import {getLocale} from 'next-intl/server';
 import {BookOpen,Globe2,Layers3,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Badge} from '@/components/ui/badge';
-import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Badge} from '@/components/primitives';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
 const phases=[
  {id:'01',key:'mvp',icon:Wallet,en:'MVP · Usable payment workflows',zh:'MVP · 可用的支付流程',enDesc:'Complete merchant onboarding, identity challenge, API credentials, payment intents, payment observation, verification states and portable receipts.',zhDesc:'完成商户入驻、身份挑战、API 凭证、支付意图、链上观察、验证状态和可移植 Receipt。',enTasks:['Merchant onboarding and activation gates','RESTful Core API MVP','Payment Intent lifecycle and idempotency','Evidence matching and Receipt workflow','Payment history export/import, backup/restore and platform shutdown test'],zhTasks:['商户入驻与激活门禁','RESTful Core API MVP','Payment Intent 生命周期与幂等','证据匹配与 Receipt 流程','支付历史导出/导入、备份恢复与平台退出测试'],status:'in-progress'},
  {id:'02',key:'protocol',icon:BookOpen,en:'Protocol · Open and reproducible contracts',zh:'Protocol · 开放且可复现的协议契约',enDesc:'Freeze Payment Intent, Evidence Binding, Receipt schema, canonicalization, hash/signature rules, versioning and cross-language test vectors.',zhDesc:'冻结 Payment Intent、Evidence Binding、Receipt Schema、规范化、哈希/签名规则、版本管理和跨语言测试向量。',enTasks:['Protocol and data model review','Receipt and signature specification','Deterministic verifier and test vectors','Registry authority and deployment boundary'],zhTasks:['协议与数据模型审查','Receipt 与签名规范','确定性验证器与测试向量','Registry 权限和部署边界'],status:'in-progress'},
