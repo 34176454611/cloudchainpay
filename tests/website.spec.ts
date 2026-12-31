@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const routes=['/','/products','/protocol','/developers','/about','/security','/roadmap'];
+const routes=['/','/products','/docs','/docs/payment-evidence-flow','/protocol','/developers','/about','/security','/roadmap'];
 for(const route of routes){
   test(`English route renders: ${route}`,async({page})=>{
     await page.goto(route);
@@ -56,7 +56,7 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   await menu.click();
   const nav=page.locator('#mobile-navigation');
   await expect(nav).toBeVisible();
-  for(const label of ['Products','Protocol','Developers','About','Security','Roadmap']){
+  for(const label of ['Products','Docs','Developers','Protocol & Ecosystem','Security','Roadmap']){
     await expect(nav.getByRole('link',{name:label,exact:true})).toBeVisible();
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
@@ -92,7 +92,7 @@ test('internal navigation targets only implemented public routes',async({page})=
       const invalid=await page.locator('a[href^="/"]').evaluateAll(anchors=>anchors.map(anchor=>{
         const path=new URL(anchor.getAttribute('href')||'/',window.location.href).pathname;
         return path.replace(/^\/zh-CN(?=\/|$)/,'')||'/';
-      }).filter(path=>!['/','/products','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml'].includes(path)));
+      }).filter(path=>!['/','/products','/docs','/docs/payment-evidence-flow','/protocol','/developers','/about','/security','/roadmap','/sitemap.xml'].includes(path)));
       expect(invalid, `unexpected internal links on ${localePath}`).toEqual([]);
     }
   }
@@ -123,7 +123,7 @@ test('product catalogue exposes all twelve ecosystem components',async({page})=>
 });
 
 test('public pages do not link to legacy subproject implementation branches',async({page})=>{
-  for(const route of ['/','/products','/protocol','/developers','/roadmap']){
+  for(const route of ['/','/products','/docs','/protocol','/developers','/roadmap']){
     await page.goto(route);
     const legacy=await page.locator('a[href*="cloudchainpay-api"],a[href*="cloudchainpay-merchant"],a[href*="cloudchainpay-protocol"]').count();
     expect(legacy, `legacy subproject links on ${route}`).toBe(0);
@@ -170,4 +170,24 @@ test('playground is localized and discloses the non-production protocol boundary
   await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toBeVisible();
   await expect(page.getByText('尚未冻结',{exact:true})).toBeVisible();
   await expect(page.getByText(/不展示虚构的正式 JSON|当前主仓库已明确 Receipt/)).toBeVisible();
+});
+
+
+test('Docs search filters the bilingual documentation catalogue',async({page})=>{
+  await page.goto('/docs');
+  const search=page.getByRole('textbox',{name:'Search documentation'});
+  await search.fill('Receipt');
+  await expect(page.getByRole('heading',{name:'End-to-end payment evidence flow'})).toBeVisible();
+  await expect(page.getByText('Showing 1 of 9 topics')).toBeVisible();
+  await page.goto('/zh-CN/docs');
+  await page.getByRole('textbox',{name:'搜索文档'}).fill('Receipt');
+  await expect(page.getByRole('heading',{name:'端到端支付证据链'})).toBeVisible();
+});
+
+test('payment evidence flow documents Registry as optional and non-authoritative',async({page})=>{
+  await page.goto('/docs/payment-evidence-flow');
+  await expect(page.getByRole('heading',{name:'Registry: an optional claim-anchoring layer'})).toBeVisible();
+  await expect(page.getByText(/must not require the Registry to be online or available/)).toBeVisible();
+  await page.goto('/zh-CN/docs/payment-evidence-flow');
+  await expect(page.getByRole('heading',{name:'Registry：可选的声明锚定层'})).toBeVisible();
 });
