@@ -24,7 +24,7 @@ Install or refresh the set with `npm run ui:sync`. Refresh the core primitives w
 | Global navigation | Navigation Menu, Dropdown Menu, Sheet, Button, Tooltip |
 | Homepage payment pipeline | Card, Badge, Button, Tabs, Progress, Sonner feedback for copied examples |
 | Payment history portability | Card, Badge, Alert |
-| Interactive verification playground | Label, Select |
+| Interactive verification playground | Label, Select, Badge |
 | Documentation catalogue | Input, Label, Card |
 | Documentation trust-boundary FAQ | Accordion |
 | Global notifications | Sonner |
