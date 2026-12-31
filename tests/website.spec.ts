@@ -91,8 +91,7 @@ test('reduced-motion preference suppresses decorative and pipeline motion',async
   await page.goto('/');
   const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
-  await page.getByRole('button',{name:'Auto play'}).click();
-  await expect(page.getByText('Auto-play is disabled by your reduced-motion setting.')).toBeVisible();
+  await expect(page.locator('.pipeline-flow-line')).toHaveCSS('animation-name','none');
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
