@@ -40,7 +40,8 @@ This site is an ecosystem entry point. It must distinguish implemented repositor
 
 The website uses the official shadcn/ui source-component system (new-york style, Radix primitive base) for shared controls. Custom brand visuals and Web3-specific diagrams remain purpose-built while reusing official primitives for interaction and accessibility.
 
-- [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, motion principles, runtime, CI quality gates and content boundaries.\n- [Website UI system](docs/WEBSITE_UI_SYSTEM.md) — official shadcn/ui component policy, current usage map and accessibility rules.
+- [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, motion principles, runtime, CI quality gates and content boundaries.
+- [Website UI system](docs/WEBSITE_UI_SYSTEM.md) — official shadcn/ui component policy, current usage map and accessibility rules.
 - [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.\n- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies, trust boundaries and Payment History Portability requirements.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
 
