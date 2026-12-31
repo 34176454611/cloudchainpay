@@ -3,8 +3,8 @@ import {getLocale} from 'next-intl/server';
 import {ArrowUpRight,BookOpen,Code2,Globe2,Network,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Badge} from '@/components/ui/badge';
-import {Card,CardContent,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Badge} from '@/components/primitives';
+import {Card,CardContent,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
 
 const components=[
  {id:'01',anchor:'p2p-payment',name:'P2P Payment',zh:'P2P 支付',layer:'products',icon:Wallet,stage:'planned',boundary:'Non-custodial · Peer-to-peer',zhBoundary:'非托管 · 点对点',desc:'Direct wallet-to-wallet payments with portable payment evidence.',zhDesc:'面向个人的点对点钱包支付，使用统一协议与可移植付款证明。'},
