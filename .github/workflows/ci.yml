@@ -21,7 +21,7 @@ jobs:
         run: npm run lint
       - name: TypeScript
         run: npm run typecheck
-      - name: OpenNext Cloudflare build
+      - name: Optional OpenNext Cloudflare compatibility build (no deployment)
         run: npx opennextjs-cloudflare build
       - name: Build and start Docker Compose stack
         run: docker compose up -d --build
