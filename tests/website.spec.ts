@@ -63,7 +63,7 @@ test('homepage removes redundant playground and product catalogue and synchroniz
 test('trust-boundary cards are distinct and height-aligned in both locales',async({page})=>{
   await page.setViewportSize({width:1440,height:1000});
   for(const locale of [
-    {path:'/',heading:'Evidence model and trust boundaries',labels:['Merchant claims','Public chain records','Independent verification','Receipt ownership']},
+    {path:'/',heading:'Payment evidence and trust boundaries',labels:['Merchant claims','Public chain records','Independent verification','Receipt ownership']},
     {path:'/zh-CN/',heading:'支付证据模型与信任边界',labels:['商户声明','公共链记录','独立验证','收据持有']}
   ]){
     await page.goto(locale.path);
