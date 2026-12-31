@@ -86,11 +86,13 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   await expect(menu).toBeFocused();
 });
 
-test('reduced-motion preference suppresses decorative animation',async({page})=>{
+test('reduced-motion preference suppresses decorative animation and auto-play',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
+  await page.getByRole('button',{name:'Auto play'}).click();
+  await expect(page.getByText('Auto-play is disabled by your reduced-motion setting.')).toBeVisible();
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
