@@ -1,8 +1,10 @@
 "use client";
 
 import React,{createContext,useContext,useState} from "react";
+import {clsx,type ClassValue} from "clsx";
+import {twMerge} from "tailwind-merge";
 
-const join=(...v:(string|undefined|false)[])=>v.filter(Boolean).join(" ");
+const join=(...v:ClassValue[])=>twMerge(clsx(v));
 type ButtonProps=React.ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"default"|"outline"|"secondary"|"ghost"|"destructive"|"link";size?:"default"|"sm"|"lg"|"icon";asChild?:boolean};
 export function Button({variant="default",size="default",asChild=false,className="",children,...props}:ButtonProps){
  const styles={default:"bg-blue-600 text-white hover:bg-blue-700 shadow-sm",outline:"border border-[var(--line)] bg-[var(--surface)] hover:bg-[var(--accent-surface)]",secondary:"bg-[var(--secondary)] text-[var(--fg)] hover:opacity-85",ghost:"hover:bg-[var(--accent-surface)]",destructive:"bg-red-600 text-white hover:bg-red-700",link:"text-blue-600 underline-offset-4 hover:underline"};
