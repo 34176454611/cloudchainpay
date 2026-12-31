@@ -51,7 +51,7 @@ Status vocabulary: Planned, Research, GitHub/Documentation, Repository exists, P
 
 The detailed responsibilities, trust boundaries, dependencies, repository map and acceptance criteria are maintained in [PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md).
 
-## 3. Design system and user experience
+## 3. Public information architecture\n\nThe primary navigation is Products, Docs, Developers, Protocol & Ecosystem, Security and Roadmap. About remains a supporting project-introduction route rather than a primary navigation item. Docs is the technical knowledge index; Developers is the integration/resource catalogue. They are separate entry points and must not duplicate or fabricate unpublished API/SDK references.\n\nThe bilingual Docs routes include `/docs` and `/docs/payment-evidence-flow`. The latter documents Payment Intent, on-chain transfer, Evidence Binding, deterministic verification, portable Receipt and independent verification. Registry is shown as an optional claim-anchoring layer, not as a prerequisite for Receipt creation or chain-truth verification. The Docs index search filters the published topic catalogue; it is not represented as full-text search across all Markdown files.\n\n## 4. Design system and user experience
 
 - Visual direction: premium fintech combined with clear Web3/infrastructure language; graphite and warm ivory surfaces with copper accents, reserving green for verified evidence. Do not imitate the palette of paidonchain.dev.
 - Overall experience: visually concise and uncluttered, but not static or sterile. Use rich, carefully art-directed motion to create depth, continuity, responsiveness and a premium sense of craft.
@@ -67,7 +67,7 @@ The detailed responsibilities, trust boundaries, dependencies, repository map an
 - Navigation includes keyboard-accessible product navigation, visible focus, semantic page landmarks and mobile navigation.
 - Localized metadata and a bilingual sitemap support search discovery.
 
-## 4. Technology stack
+## 5. Technology stack
 
 The V1.0 implementation uses:
 
@@ -84,7 +84,7 @@ The V1.0 implementation uses:
 
 Dependency resolution is committed in `package-lock.json`; CI and Docker builds use `npm ci`.
 
-## 5. Runtime and deployment
+## 6. Runtime and deployment
 
 Docker / Docker Compose is the canonical runtime for local development, integration testing, staging and future production deployment.
 
@@ -108,7 +108,7 @@ The default `npm run deploy` command starts the Docker Compose service. Cloudfla
 
 Production deployment is separate from this V1.0 acceptance. A production host, TLS reverse proxy, DNS, secrets and monitoring must be configured for the selected environment. CI validates the Docker runtime; it does not deploy production.
 
-## 6. CI and quality gates
+## 7. CI and quality gates
 
 The automated workflow validates the website through the following gates:
 
@@ -126,7 +126,7 @@ The automated workflow validates the website through the following gates:
 
 Passing CI means the tested revision passed those automated gates. It is not a security audit and does not prove that external payment networks or related services are operational.
 
-## 7. Current public product status (website branch)
+## 8. Current public product status (website branch)
 
 The public architecture register contains 12 ecosystem components. The detailed status register is in [PRODUCT_ARCHITECTURE.md](PRODUCT_ARCHITECTURE.md); the website must render the same component numbering and status vocabulary when its product catalogue is updated.
 
@@ -147,7 +147,7 @@ Current evidence-backed summary:
 
 The website's presentation layer is not evidence that a backend product is implemented. A playground is a deterministic front-end illustration, not a protocol implementation. Receipt fields, canonicalization, hash/signature rules, signature domain separation, key rotation and cross-language vectors remain protocol-freeze requirements unless the protocol repository proves otherwise.
 
-## 8. Product truth and technical boundaries
+## 9. Product truth and technical boundaries
 
 All website content must preserve these distinctions:
 
@@ -158,7 +158,7 @@ All website content must preserve these distinctions:
 - Do not claim production readiness, live payment verification, guaranteed settlement or network coverage unless the relevant deployed implementation has been independently tested.
 - Do not imply custody of merchant or customer funds unless the architecture actually changes and is explicitly documented.
 
-## 9. V1.0 governance
+## 10. V1.0 governance
 
 - `main` is the canonical source branch for the V1.0 baseline.
 - The package version is `1.0.0`.
@@ -167,7 +167,7 @@ All website content must preserve these distinctions:
 - Future website improvements must be documented as changes after the V1.0 baseline and must not silently redefine what V1.0 contains.
 - Keep website, API, protocol and merchant portal implementation repositories separate.
 
-## 10. Key repository files
+## 11. Key repository files
 
 | Path | Purpose |
 |---|---|
