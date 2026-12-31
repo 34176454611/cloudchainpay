@@ -1,7 +1,7 @@
 import type {MetadataRoute} from 'next';
 
 const base='https://cloudchainpay.com';
-const routes=['','products','protocol','developers','about','security','roadmap'];
+const routes=['','products','docs','docs/payment-evidence-flow','protocol','developers','about','security','roadmap'];
 
 export default function sitemap():MetadataRoute.Sitemap{
   return routes.flatMap(route=>{
