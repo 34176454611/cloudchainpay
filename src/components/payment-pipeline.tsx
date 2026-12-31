@@ -89,14 +89,16 @@ export function PaymentHistoryPortability({zh}:{zh:boolean}){
   ['自主备份','付款方与商户分别保存自己的业务记录、收据和恢复材料。',Wallet],
   ['离线完整性验证','无需连接官方 API，即可检查已有收据的签名和内容完整性。',ShieldCheck],
   ['独立链上查询','通过独立 RPC 或区块浏览器重新取得公开交易证据。',Workflow],
-  ['自托管历史','允许商户或第三方运行自己的历史索引与查询服务。',Code2]
+  ['自托管历史','允许商户或第三方运行自己的历史索引与查询服务。',Workflow],
+  ['开放数据格式','公开、版本化的数据结构支持第三方实现与长期迁移。',Code2]
  ]:[
   ['Export','Export payment intents, receipts, evidence references and order bindings in an open format.',ArrowDownToLine],
   ['Import','Restore backups in compatible clients or self-hosted services without platform lock-in.',RefreshCw],
   ['Own backups','Payers and merchants retain their own business records, receipts and recovery material.',Wallet],
   ['Offline integrity checks','Check receipt signatures and content integrity without calling the official API.',ShieldCheck],
   ['Independent chain lookup','Retrieve public transaction evidence through independent RPC providers or explorers.',Workflow],
-  ['Self-hosted history','Run your own history index and query service as a merchant or third party.',Code2]
+  ['Self-hosted history','Run your own history index and query service as a merchant or third party.',Workflow],
+  ['Open data format','Versioned, documented schemas support independent implementations and long-term migration.',Code2]
  ];
  return <section className="border-y py-24 sm:py-28" style={{borderColor:'var(--line)',background:'color-mix(in srgb,var(--surface) 62%,var(--bg))'}} aria-labelledby="history-portability-title">
   <div className="container">
