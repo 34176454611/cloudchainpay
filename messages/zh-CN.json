@@ -2,8 +2,8 @@
   "nav": {
     "platform": "产品",
     "developers": "开发者",
-    "ecosystem": "协议",
-    "docs": "文档",
+    "ecosystem": "协议与生态",
+    "docs": "Docs",
     "getStarted": "开始使用",
     "switchLanguage": "切换语言",
     "toggleTheme": "切换明暗主题",
@@ -70,10 +70,10 @@
   },
   "productsPage": {
     "eyebrow": "产品架构",
-    "title": "面向开放支付验证的六大产品边界。",
-    "intro": "协议与独立验证构成战略核心。服务能力将这些核心能力带给商户和开发者，但不能成为唯一信任锚点。",
+    "title": "12 项生态能力，构建开放支付验证体系。",
+    "intro": "CloudChainPay 将面向用户的产品、开发者工具、开放协议与网络基础设施明确分层。12 项是能力责任边界，不代表 12 个独立仓库或微服务。",
     "metaTitle": "产品体系",
-    "metaDescription": "了解 CloudChainPay 六大产品边界及其去中心化定位。"
+    "metaDescription": "了解 CloudChainPay 12 项生态能力及四层架构。"
   },
   "protocolPage": {
     "eyebrow": "开放协议",
