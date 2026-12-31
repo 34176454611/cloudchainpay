@@ -68,7 +68,7 @@
     "statusPlanned": "Planned",
     "noteTitle": "Non-custodial by design",
     "note": "CloudChainPay is designed to coordinate payment evidence, not take custody of user assets. Actual verification coverage depends on the supported networks and released verifier implementations.",
-    "metaTitle": "Products | CloudChainPay",
+    "metaTitle": "Products",
     "metaDescription": "Explore CloudChainPay API, Merchant Portal and planned P2P payment components."
   },
   "protocolPage": {
@@ -85,7 +85,7 @@
     "registryDesc": "The registry anchors claims and identifiers. It is not a universal chain oracle, does not custody funds, and does not replace external-chain verification.",
     "statusTitle": "Protocol status",
     "statusDesc": "The protocol repository contains an early specification and verifier work. Network coverage and production-grade independent verification are still evolving; this page does not represent them as fully deployed.",
-    "metaTitle": "Open Protocol | CloudChainPay",
+    "metaTitle": "Open Protocol",
     "metaDescription": "Learn how CloudChainPay separates payment execution, on-chain evidence and portable receipts.",
     "repository": "Protocol repository"
   },
@@ -105,7 +105,7 @@
     "step3": "Create a payment intent and present the supported network and asset details.",
     "step4": "Verify payment evidence and issue a portable receipt when supported.",
     "caution": "The MVP is under active development. Confirm current endpoint behavior and supported networks in the repositories before integrating; do not assume all verification features are production-ready.",
-    "metaTitle": "Developers | CloudChainPay",
+    "metaTitle": "Developers",
     "metaDescription": "Explore CloudChainPay API, protocol specifications and merchant integration repositories."
   }
 }
