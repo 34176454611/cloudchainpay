@@ -68,7 +68,7 @@ export default async function Home(){
     <div className="max-w-3xl"><Badge variant="secondary" className="gap-2 border-blue-500/20 text-[var(--fg)]"><span className="h-2 w-2 rounded-full bg-emerald-500"/>{c.eyebrow}</Badge>
      <h1 className="mt-8 text-5xl font-semibold leading-[1.06] tracking-[-.055em] sm:text-6xl xl:text-[68px]">{c.title}</h1>
      <p className="muted mt-7 max-w-2xl text-base leading-8 sm:text-lg">{c.desc}</p>
-     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg"><Link href="/products" className="text-white dark:text-slate-950">{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><Link href="/docs">{c.secondary}<ArrowUpRight size={16}/></Link></Button></div>
+     <div className="mt-9 flex flex-wrap gap-3"><Button asChild size="lg" style={{color:"var(--primary-foreground)"}}><Link href="/products">{c.primary}<ArrowRight size={17}/></Link></Button><Button asChild variant="outline" size="lg"><Link href="/docs">{c.secondary}<ArrowUpRight size={16}/></Link></Button></div>
      <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium text-[var(--muted)]"><span>{zh?'非托管':'NON-CUSTODIAL'}</span><span>{zh?'开放协议':'OPEN PROTOCOL'}</span><span>{zh?'可移植收据':'PORTABLE RECEIPTS'}</span></div>
     </div>
     <div className="relative mx-auto w-full max-w-[540px]"><PaymentEvidenceNetwork zh={zh}/></div>
