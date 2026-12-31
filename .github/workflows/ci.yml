@@ -39,18 +39,23 @@ jobs:
       - name: Lighthouse performance, SEO and best-practices audit
         run: |
           CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
-          npx --yes lighthouse@12.8.2 http://127.0.0.1:3001/ --chrome-path="$CHROME_PATH" --only-categories=performance,seo,best-practices --output=json --output-path=/tmp/lighthouse-en.json --chrome-flags="--headless --no-sandbox"
-          npx --yes lighthouse@12.8.2 http://127.0.0.1:3001/zh-CN --chrome-path="$CHROME_PATH" --only-categories=performance,seo,best-practices --output=json --output-path=/tmp/lighthouse-zh.json --chrome-flags="--headless --no-sandbox"
+          for locale in en zh; do
+            if [ "$locale" = "en" ]; then URL="http://127.0.0.1:3001/"; else URL="http://127.0.0.1:3001/zh-CN"; fi
+            for attempt in 1 2; do
+              npx --yes lighthouse@12.8.2 "$URL" --chrome-path="$CHROME_PATH" --only-categories=performance,seo,best-practices --output=json --output-path="/tmp/lighthouse-$locale-$attempt.json" --chrome-flags="--headless --no-sandbox" --quiet
+            done
+          done
           node <<'NODE'
           const fs = require('node:fs');
           const thresholds = { performance: 0.75, seo: 0.90, 'best-practices': 0.90 };
-          for (const file of ['/tmp/lighthouse-en.json', '/tmp/lighthouse-zh.json']) {
-            const report = JSON.parse(fs.readFileSync(file, 'utf8'));
-            const scores = Object.fromEntries(Object.keys(thresholds).map(key => [key, report.categories[key].score]));
-            console.log(file, scores);
+          for (const locale of ['en', 'zh']) {
+            const reports = [1, 2].map(attempt => JSON.parse(fs.readFileSync(`/tmp/lighthouse-${locale}-${attempt}.json`, 'utf8')));
+            const averages = Object.fromEntries(Object.keys(thresholds).map(key => [key, reports.reduce((sum, report) => sum + report.categories[key].score, 0) / reports.length]));
+            const individual = reports.map(report => Object.fromEntries(Object.keys(thresholds).map(key => [key, report.categories[key].score])));
+            console.log(locale, { individual, averages });
             for (const [key, minimum] of Object.entries(thresholds)) {
-              if (scores[key] === null || scores[key] < minimum) {
-                console.error(`${file}: ${key} score ${scores[key]} is below ${minimum}`);
+              if (averages[key] === null || averages[key] < minimum) {
+                console.error(`${locale}: average ${key} score ${averages[key]} is below ${minimum}`);
                 process.exitCode = 1;
               }
             }
