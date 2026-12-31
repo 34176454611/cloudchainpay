@@ -12,6 +12,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Lint
+        run: npm run lint
       - run: npx opennextjs-cloudflare build
       - name: Build local Docker image
         run: docker build -t cloudchainpay-website:ci .
