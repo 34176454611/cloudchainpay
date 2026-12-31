@@ -43,6 +43,8 @@ test('homepage presents the five-stage payment pipeline and portable history',as
   await pipeline.getByRole('tab',{name:/Evidence/}).click();
   await expect(pipeline.getByRole('heading',{name:'Evidence Collection'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
+  await expect(page.getByText('INTEGRATION PSEUDOCODE · NOT A RELEASED SDK/API')).toBeVisible();
   await page.goto('/zh-CN/');
   await expect(page.getByRole('heading',{name:'你的支付历史，始终属于你。'})).toBeVisible();
   for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
