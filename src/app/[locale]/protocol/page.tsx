@@ -5,6 +5,7 @@ import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 import {Badge} from '@/components/ui/badge';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Alert,AlertDescription,AlertTitle} from '@/components/ui/alert';
 
 export async function generateMetadata():Promise<Metadata>{
  const zh=(await getLocale())==='zh-CN';
@@ -42,8 +43,8 @@ export default async function ProtocolPage(){
  return <><SiteHeader/><main id="main-content" className="container min-h-[70vh] py-20 sm:py-28">
   <header className="max-w-4xl"><p className="v1-kicker">{c.eyebrow}</p><h1 className="mt-5 text-4xl font-semibold tracking-[-.05em] sm:text-6xl">{c.title}</h1><p className="muted mt-7 max-w-3xl text-lg leading-8">{c.intro}</p></header>
   <section className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-4">{c.stages.map(([name,title,desc,Icon],i)=>{const I=Icon as typeof FileCheck2;return <Card key={name as string} className="h-full"><CardHeader><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-300"><I size={22}/></span><span className="text-xs font-semibold text-[var(--muted)]">0{i+1}</span></div><CardTitle className="pt-5 text-xl">{name as string}</CardTitle><Badge variant="secondary">{title as string}</Badge><CardDescription>{desc as string}</CardDescription></CardHeader></Card>})}</section>
-  <section className="mt-16"><h2 className="text-2xl font-semibold">{c.boundaries}</h2><div className="mt-6 grid gap-3 lg:grid-cols-3">{[c.b1,c.b2,c.b3].map((item,i)=><div key={item} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6"><span className="text-xs font-semibold text-orange-600 dark:text-orange-300">BOUNDARY 0{i+1}</span><p className="muted mt-4 text-sm leading-7">{item}</p></div>)}</div></section>
-  <aside className="mt-14 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-7"><div className="flex items-center gap-2"><ShieldCheck size={18} className="text-amber-600"/><h2 className="font-semibold">{c.state}</h2></div><p className="muted mt-3 text-sm leading-7">{c.stateText}</p><a href="https://github.com/34176454611/cloudchainpay/blob/docs/decentralization-product-review/docs/PRODUCT_ARCHITECTURE.md" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-600">{c.docs}<ArrowUpRight size={15}/></a></aside>
+  <section className="mt-16"><h2 className="text-2xl font-semibold">{c.boundaries}</h2><div className="mt-6 grid gap-3 lg:grid-cols-3">{[c.b1,c.b2,c.b3].map((item,i)=><Card key={item} className="h-full p-6"><CardHeader className="p-0"><Badge variant="secondary">BOUNDARY 0{i+1}</Badge><CardDescription className="pt-3 leading-7">{item}</CardDescription></CardHeader></Card>)}</div></section>
+  <Alert className="mt-14 border-amber-500/20 bg-amber-500/5"><ShieldCheck size={18} className="text-amber-600"/><AlertTitle>{c.state}</AlertTitle><AlertDescription><p className="leading-7">{c.stateText}</p><a href="https://github.com/34176454611/cloudchainpay/blob/docs/decentralization-product-review/docs/PRODUCT_ARCHITECTURE.md" target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 dark:text-orange-300">{c.docs}<ArrowUpRight size={15}/></a></AlertDescription></Alert>
   <div className="mt-10"><Link href="/" className="text-sm font-semibold text-orange-600 hover:underline">← CloudChainPay</Link></div>
  </main></>;
 }
