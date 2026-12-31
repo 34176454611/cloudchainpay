@@ -35,7 +35,7 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 
 test('homepage presents the five-stage payment pipeline and portable history',async({page})=>{
   await page.goto('/');
-  const pipeline=page.getByRole('region',{name:'END-TO-END PAYMENT PIPELINE'});
+  const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
   await expect(pipeline).toBeVisible();
   for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
     await expect(pipeline.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
@@ -231,5 +231,5 @@ test('payment evidence flow documents Registry as optional and non-authoritative
   await expect(page.getByRole('heading',{name:'Registry：可选的声明锚定层'})).toBeVisible();
   await page.setViewportSize({width:390,height:844});
   await page.goto('/zh-CN/docs/payment-evidence-flow');
-  await expect(page.locator('details').filter({hasText:'本页目录'})).toBeVisible();
+  const toc=page.getByRole('button',{name:'本页目录'});\n  await expect(toc).toBeVisible();\n  await toc.click();\n  await expect(page.getByRole('link',{name:'01 · Payment Intent'})).toBeVisible();
 });
