@@ -2,7 +2,6 @@
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowDownToLine,ArrowRight,CheckCircle2,Code2,Database,ShieldCheck,Wallet,Workflow,RefreshCw} from 'lucide-react';
 import {Badge,Card,CardContent,CardDescription,CardHeader,CardTitle,Alert,AlertDescription,AlertTitle} from '@/components/primitives';
-import {toast} from '@/components/toast';
 
 type Stage={id:string;title:string;short:string;summary:string;input:string;checks:string[];output:string;code:string;log:string;visual:string};
 export function PaymentPipeline({zh}:{zh:boolean}){
