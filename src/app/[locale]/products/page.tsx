@@ -1,10 +1,10 @@
 import type {Metadata} from 'next';
-import {getTranslations} from 'next-intl/server';
+import {getLocale,getTranslations} from 'next-intl/server';
 import {ArrowUpRight,Blocks,Layers3,Users} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
 
-export async function generateMetadata():Promise<Metadata>{const t=await getTranslations('productsPage');const locale=(await import('next-intl/server')).getLocale;const currentLocale=await locale();const path=currentLocale==='en'?'/products':'/zh-CN/products';const title=t('metaTitle');const description=t('metaDescription');return {title,description,alternates:{canonical:path,languages:{en:'/products','zh-CN':'/zh-CN/products'}},openGraph:{title,description,url:path,locale:currentLocale==='zh-CN'?'zh_CN':'en_US',alternateLocale:currentLocale==='zh-CN'?['en_US']:['zh_CN']},twitter:{card:'summary_large_image',title,description}};}
+export async function generateMetadata():Promise<Metadata>{const t=await getTranslations('productsPage');const currentLocale=await getLocale();const path=currentLocale==='en'?'/products':'/zh-CN/products';const title=t('metaTitle');const description=t('metaDescription');return {title,description,alternates:{canonical:path,languages:{en:'/products','zh-CN':'/zh-CN/products'}},openGraph:{title,description,url:path,locale:currentLocale==='zh-CN'?'zh_CN':'en_US',alternateLocale:currentLocale==='zh-CN'?['en_US']:['zh_CN']},twitter:{card:'summary_large_image',title,description}};}
 
 export default async function ProductsPage(){
  const t=await getTranslations('productsPage');
