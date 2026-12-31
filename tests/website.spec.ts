@@ -231,5 +231,8 @@ test('payment evidence flow documents Registry as optional and non-authoritative
   await expect(page.getByRole('heading',{name:'Registry：可选的声明锚定层'})).toBeVisible();
   await page.setViewportSize({width:390,height:844});
   await page.goto('/zh-CN/docs/payment-evidence-flow');
-  const toc=page.getByRole('button',{name:'本页目录'});\n  await expect(toc).toBeVisible();\n  await toc.click();\n  await expect(page.getByRole('link',{name:'01 · Payment Intent'})).toBeVisible();
+  const toc=page.getByRole('button',{name:'本页目录'});
+  await expect(toc).toBeVisible();
+  await toc.click();
+  await expect(page.getByRole('link',{name:'01 · Payment Intent'})).toBeVisible();
 });
