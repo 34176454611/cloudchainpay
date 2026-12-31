@@ -161,7 +161,7 @@ CloudChainPay 正式规划保留 **12 个生态组成部分**，编号固定为 
 - 测试：Playwright E2E、axe 或等效无障碍检查、lint、typecheck、build。
 
 ## 已知技术基线（须重新核实）
-Next.js 15、React 19、TypeScript 5、Tailwind CSS v4、官方 shadcn/ui new-york 组件源码（Radix primitive base）、next-intl、next-themes、Lucide、Playwright 和 axe。官网 V1.0 必须统一采用 shadcn/ui；所有通用交互优先使用官方组件源码，不接受仅引入 Button/Card/Badge 的半套集成。特殊 Web3 数据可视化可以自定义，但必须复用官方基础交互组件。
+Next.js 15、React 19、TypeScript 5、Tailwind CSS v4、CloudChainPay 自主 React 组件与设计 Token、next-intl、next-themes、Lucide、Playwright 和 axe。官网采用自主 UI 体系，不依赖 shadcn/ui、Radix UI 或其他第三方 UI 组件框架；通用控件由项目维护，Web3 支付证据可视化使用定制 React、SVG 与 CSS。
 
 ## 验收
 所有链接和按钮有效；中英文、浅/深色、移动端通过测试；公开功能无需登录；产品状态与真实实现一致；Docker 构建和 CI 通过。未经授权不得部署正式域名。
