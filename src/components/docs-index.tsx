@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {ArrowUpRight,BookOpen,Code2,FileText,Search,ShieldCheck,Workflow} from 'lucide-react';
+import {ArrowUpRight,BookOpen,Code2,Database,FileText,Search,ShieldCheck,Workflow} from 'lucide-react';
 import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {Label} from '@/components/ui/label';
@@ -13,6 +13,7 @@ export function DocsIndex({locale}:{locale:'en'|'zh-CN'}){
   {id:'architecture-spec',category:'架构规范',title:'正式产品架构规范',description:'阅读 12 项生态责任边界、仓库映射、依赖、去中心化边界和验收要求。',href:'https://github.com/34176454611/cloudchainpay/blob/website/product-architecture-refresh/docs/PRODUCT_ARCHITECTURE.md',status:'规范文档',icon:FileText},
   {id:'protocol',category:'协议与数据模型',title:'开放协议与数据模型',description:'Payment Intent、链上证据、验证状态、Receipt 与 Registry 的信任边界。',href:'/protocol',status:'规范建设中',icon:FileText},
   {id:'flow',category:'验证与收据',title:'端到端支付证据链',description:'从商户收款意图到链上转账、验证、Receipt 和第三方独立复核。',href:'/docs/payment-evidence-flow',status:'架构说明',icon:ShieldCheck},
+  {id:'history',category:'历史记录与可移植性',title:'支付历史自主权',description:'了解历史导出、导入、备份、离线收据完整性验证和平台退出后的恢复边界。',href:'/docs#history-faq',status:'V1.0 核心要求',icon:Database},
   {id:'api-sdk',category:'API 与 SDK',title:'API、OpenAPI 与 SDK',description:'查看当前 API MVP 状态、目标接口规范和 SDK 发布计划。',href:'/developers',status:'建设中',icon:Code2},
   {id:'networks',category:'钱包与网络',title:'钱包适配与链支持',description:'了解钱包适配器、链网络、Token 合约和链上数据源的边界。',href:'/products#wallet-adapters',status:'规划中',icon:Workflow},
   {id:'deploy',category:'部署与运维',title:'部署与运行',description:'Docker、Compose、自托管、配置、健康检查与运维要求。',href:'https://github.com/34176454611/cloudchainpay/blob/website/product-architecture-refresh/docs/PROJECT_OVERVIEW.md',status:'项目文档',icon:Code2},
@@ -24,6 +25,7 @@ export function DocsIndex({locale}:{locale:'en'|'zh-CN'}){
   {id:'architecture-spec',category:'Architecture specification',title:'Canonical product architecture',description:'Read the 12 capability boundaries, repository map, dependencies, decentralization boundaries and acceptance criteria.',href:'https://github.com/34176454611/cloudchainpay/blob/website/product-architecture-refresh/docs/PRODUCT_ARCHITECTURE.md',status:'Specification',icon:FileText},
   {id:'protocol',category:'Protocol & data model',title:'Open protocol & data model',description:'Payment Intent, on-chain evidence, verification states, Receipt and Registry trust boundaries.',href:'/protocol',status:'In progress',icon:FileText},
   {id:'flow',category:'Verification & receipts',title:'End-to-end payment evidence flow',description:'From merchant intent to on-chain transfer, verification, Receipt issuance and independent review.',href:'/docs/payment-evidence-flow',status:'Architecture guide',icon:ShieldCheck},
+  {id:'history',category:'History & portability',title:'Payment history portability',description:'Export, import, backup, offline Receipt integrity checks and the recovery boundary after platform shutdown.',href:'/docs#history-faq',status:'V1.0 core requirement',icon:Database},
   {id:'api-sdk',category:'API & SDK',title:'API, OpenAPI & SDKs',description:'Current API MVP status, target interface standards and SDK release plan.',href:'/developers',status:'In progress',icon:Code2},
   {id:'networks',category:'Wallets & networks',title:'Wallet adapters & networks',description:'Wallet adapters, supported networks, token contracts and chain data-source boundaries.',href:'/products#wallet-adapters',status:'Planned',icon:Workflow},
   {id:'deploy',category:'Run & operate',title:'Deployment & operations',description:'Docker, Compose, self-hosting, configuration, health checks and operational requirements.',href:'https://github.com/34176454611/cloudchainpay/blob/website/product-architecture-refresh/docs/PROJECT_OVERVIEW.md',status:'Project docs',icon:Code2},
