@@ -9,7 +9,9 @@
     "toggleTheme": "Toggle color theme",
     "openMenu": "Open navigation menu",
     "closeMenu": "Close navigation menu",
-    "skipToMain": "Skip to main content"
+    "skipToMain": "Skip to main content",
+    "primaryNavigation": "Primary navigation",
+    "home": "CloudChainPay home"
   },
   "hero": {
     "eyebrow": "OPEN PAYMENT VERIFICATION INFRASTRUCTURE",
