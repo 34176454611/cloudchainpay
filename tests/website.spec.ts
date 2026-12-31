@@ -40,6 +40,9 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   }
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   expect(overflow).toBe(false);
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await expect(page.locator('button[aria-controls="mobile-navigation"]')).toBeFocused();
 });
 
 test('reduced-motion preference suppresses decorative animation',async({page})=>{
