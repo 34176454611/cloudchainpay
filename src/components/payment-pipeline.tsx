@@ -26,17 +26,17 @@ export function PaymentPipeline({zh}:{zh:boolean}){
   {id:'receipt',title:'Portable Receipt',short:'Receipt',summary:'Create a payment record that can be retained, transferred and re-checked.',input:'Intent reference, evidence references, verification result, protocol version and integrity material.',checks:['Receipt content and version are explicit','Signature follows the frozen protocol rules','Chain evidence can be independently retrieved'],output:'An exportable receipt for independent third-party review.',code:'{\n  "type": "PortablePaymentReceipt",\n  "protocol_version": "draft",\n  "verification": "VERIFIED",\n  "evidence_ref": "chain:base/tx:0x…",\n  "signature": "defined-by-frozen-protocol"\n}',log:'Receipt exported\n→ offline integrity check\n→ independent chain re-check'}
  ],[zh]);
  const snippets=useMemo<Record<string,string>>(()=>zh?{
-  intent:'const intent = {\\n  merchant: merchantId,\\n  chain: "base",\\n  asset: "USDC",\\n  amount: "19.00",\\n  orderId\\n};',
-  transfer:'const txHash = await wallet.sendTransfer({\\n  to: intent.recipient,\\n  asset: intent.asset,\\n  amount: intent.amount\\n});',
-  evidence:'const evidence = await observer.getEvidence({\\n  chain: intent.chain,\\n  txHash\\n});',
-  verify:'const result = await independentVerifier.verify({\\n  intent,\\n  evidence,\\n  policyVersion\\n});\\nif (result.status !== "VERIFIED") {\\n  // Do not fulfill on uncertainty.\\n}',
-  receipt:'const receipt = createPortableReceipt({\\n  intent, evidence, result, protocolVersion\\n});\\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
+  intent:'const intent = {\n  merchant: merchantId,\n  chain: "base",\n  asset: "USDC",\n  amount: "19.00",\n  orderId\n};',
+  transfer:'const txHash = await wallet.sendTransfer({\n  to: intent.recipient,\n  asset: intent.asset,\n  amount: intent.amount\n});',
+  evidence:'const evidence = await observer.getEvidence({\n  chain: intent.chain,\n  txHash\n});',
+  verify:'const result = await independentVerifier.verify({\n  intent,\n  evidence,\n  policyVersion\n});\nif (result.status !== "VERIFIED") {\n  // Do not fulfill on uncertainty.\n}',
+  receipt:'const receipt = createPortableReceipt({\n  intent, evidence, result, protocolVersion\n});\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
  }:{
-  intent:'const intent = {\\n  merchant: merchantId,\\n  chain: "base",\\n  asset: "USDC",\\n  amount: "19.00",\\n  orderId\\n};',
-  transfer:'const txHash = await wallet.sendTransfer({\\n  to: intent.recipient,\\n  asset: intent.asset,\\n  amount: intent.amount\\n});',
-  evidence:'const evidence = await observer.getEvidence({\\n  chain: intent.chain,\\n  txHash\\n});',
-  verify:'const result = await independentVerifier.verify({\\n  intent,\\n  evidence,\\n  policyVersion\\n});\\nif (result.status !== "VERIFIED") {\\n  // Never fulfill on uncertainty.\\n}',
-  receipt:'const receipt = createPortableReceipt({\\n  intent, evidence, result, protocolVersion\\n});\\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
+  intent:'const intent = {\n  merchant: merchantId,\n  chain: "base",\n  asset: "USDC",\n  amount: "19.00",\n  orderId\n};',
+  transfer:'const txHash = await wallet.sendTransfer({\n  to: intent.recipient,\n  asset: intent.asset,\n  amount: intent.amount\n});',
+  evidence:'const evidence = await observer.getEvidence({\n  chain: intent.chain,\n  txHash\n});',
+  verify:'const result = await independentVerifier.verify({\n  intent,\n  evidence,\n  policyVersion\n});\nif (result.status !== "VERIFIED") {\n  // Never fulfill on uncertainty.\n}',
+  receipt:'const receipt = createPortableReceipt({\n  intent, evidence, result, protocolVersion\n});\nawait verifyReceiptIntegrityOffline(receipt, retainedPublicKeys);'
  },[zh]);
  const [active,setActive]=useState('intent');
  const [playing,setPlaying]=useState(true);
