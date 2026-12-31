@@ -35,16 +35,16 @@ export function SiteHeader(){
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b backdrop-blur-xl" style={{background:'color-mix(in srgb,var(--bg) 88%,transparent)',borderColor:'var(--line)'}}>
+    <header className="site-header sticky top-0 z-50 border-b backdrop-blur-xl" style={{background:'color-mix(in srgb,var(--bg) 88%,transparent)',borderColor:'var(--line)'}}>
       <a href="#main-content" className="sr-only z-[60] rounded-md bg-blue-600 px-4 py-2 text-white focus:not-sr-only focus:absolute focus:left-4 focus:top-3">
         {t('skipToMain')}
       </a>
       <div className="container flex h-[76px] items-center justify-between gap-5">
         <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={t('home')}>
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
+          <span className="site-brand__mark grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span>
           <span className="text-[17px] font-semibold tracking-tight">CloudChainPay</span>
         </Link>
-        <nav aria-label={t('primaryNavigation')} className="hidden items-center gap-8 text-sm md:flex">{navigation}</nav>
+        <nav aria-label={t('primaryNavigation')} className="site-nav hidden items-center gap-8 text-sm md:flex">{navigation}</nav>
         <div className="flex shrink-0 items-center gap-2">
           <button type="button" onClick={switchLocale} aria-label={t('switchLanguage')} className="inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500" style={{borderColor:'var(--line)'}}>
             <Globe2 size={16}/><span>{locale==='en'?'简体中文':'English'}</span>
@@ -57,7 +57,7 @@ export function SiteHeader(){
           </button>
         </div>
       </div>
-      {open&&<nav id="mobile-navigation" aria-label={t('primaryNavigation')} className="container flex flex-col gap-4 border-t py-5 text-sm md:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>}
+      {open&&<nav id="mobile-navigation" aria-label={t('primaryNavigation')} className="mobile-nav container flex flex-col gap-4 border-t py-5 text-sm md:hidden" style={{borderColor:'var(--line)'}}>{navigation}</nav>}
     </header>
   );
 }
