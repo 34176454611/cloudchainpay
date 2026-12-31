@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect, useState} from "react";
-import {ArrowDown, Check, FileCheck2, Fingerprint, Network, ShieldCheck, Waves} from "lucide-react";
+import {Check, FileCheck2, Fingerprint, Network, ShieldCheck} from "lucide-react";
 
 type Props = {zh: boolean};
 
