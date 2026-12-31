@@ -82,12 +82,14 @@ test('dark theme pages pass automated WCAG accessibility checks',async({page})=>
   await page.evaluate(()=>localStorage.setItem('theme','dark'));
   await page.reload();
   await expect(page.locator('html')).toHaveClass(/dark/);
+  const failures=[];
   for(const route of routes){
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
       await expect(page.locator('html')).toHaveClass(/dark/);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
-      expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help})),`${localePath} dark theme accessibility violations`).toEqual([]);
+      if(results.violations.length)failures.push({route:localePath,violations:results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))}))});
     }
   }
+  expect(failures,'dark theme WCAG violations').toEqual([]);
 });
