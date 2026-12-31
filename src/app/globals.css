@@ -110,3 +110,18 @@ main.container ol li:hover{transform:translateX(4px);border-color:color-mix(in s
 @media(max-width:900px){.hero-grid{padding-top:70px;padding-bottom:70px}.network-visual{max-width:570px}.cta-panel{padding:44px}.cta-panel__signature{display:none}}
 @media(max-width:600px){.container{width:min(100% - 32px,1200px)}.network-visual{border-radius:22px;aspect-ratio:1/1.02}.network-visual__node{min-width:0;padding:8px;gap:7px}.network-visual__node b{font-size:8px}.network-visual__node small{font-size:6px}.network-visual__node-icon{width:25px;height:25px}.network-visual__node--merchant{left:3%;top:35%}.network-visual__node--chain{right:3%;top:35%}.network-visual__node--intent{left:4%;bottom:18%}.network-visual__node--receipt{right:4%;bottom:18%}.network-visual__core-ring{width:88px}.network-visual__core-icon{width:55px;height:55px;border-radius:18px}.network-visual__proof-card{right:4%;top:14%;padding:7px}.network-visual__proof-card small{font-size:6px}.network-visual__caption{font-size:6px}.cta-panel{min-height:0;padding:34px 25px;border-radius:22px}.cta-panel__orb{right:-35%;top:-5%;width:300px}.principle-card,.product-card{padding:23px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.site-header{box-shadow:0 1px 0 rgba(15,23,42,.015);transition:background .3s ease,border-color .3s ease}
+.site-brand__mark{position:relative;overflow:hidden;background:linear-gradient(145deg,#3b82f6,#1d4ed8);box-shadow:0 6px 18px rgba(37,99,235,.22)}
+.site-brand__mark:after{position:absolute;inset:-80% auto -80% -55%;width:35%;content:"";transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:brand-sheen 6s 1s ease-in-out infinite}
+.site-nav>a{position:relative;padding-block:9px;transition:color .25s ease}
+.site-nav>a:after{position:absolute;right:0;bottom:2px;left:0;height:1px;content:"";background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.site-nav>a:hover:after,.site-nav>a[aria-current=page]:after{transform:scaleX(1)}
+.mobile-nav{animation:mobile-nav-in .22s ease both}
+main.container article.surface{animation:rise-in .65s both}
+main.container article.surface:nth-child(2){animation-delay:.08s}
+main.container article.surface:nth-child(3){animation-delay:.16s}
+main.container article.surface:nth-child(4){animation-delay:.24s}
+main.container section{animation:page-enter .65s both}
+@keyframes brand-sheen{0%,72%,100%{left:-55%}84%{left:125%}}
+@keyframes mobile-nav-in{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
