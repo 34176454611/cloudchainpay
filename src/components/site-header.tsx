@@ -19,7 +19,6 @@ export function SiteHeader(){
  function switchLocale(){setOpen(false);router.replace(pathname,{locale:locale==='en'?'zh-CN':'en'});}
  function toggleTheme(){setTheme(theme==='dark'?'light':'dark');}
  const navigation=<>
-  <Link href="/products" aria-current={pathname==='/products'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('platform')}</Link>
   <Link href="/protocol" aria-current={pathname==='/protocol'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('ecosystem')}</Link>
   <Link href="/developers" aria-current={pathname==='/developers'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('developers')}</Link>
   <Link href="/about" aria-current={pathname==='/about'?'page':undefined} onClick={()=>setOpen(false)} className="muted transition-colors hover:text-[var(--fg)]">{t('about')}</Link>
@@ -36,7 +35,7 @@ export function SiteHeader(){
   <div className="container flex h-[76px] items-center justify-between gap-2">
    <Link href="/" className="flex shrink-0 items-center gap-2"><span className="grid h-9 w-9 place-items-center rounded-xl bg-blue-600 text-sm font-bold text-white">C</span><span className="hidden min-[360px]:inline text-[15px] font-semibold tracking-tight sm:text-[17px]">CloudChainPay</span></Link>
    <nav aria-label={t('primaryNavigation')} className="hidden h-full items-center gap-5 text-xs xl:flex">
-    <div className="group relative flex h-full items-center"><Link href="/products" aria-current={pathname==='/products'?'page':undefined} className="inline-flex items-center gap-1.5 muted transition-colors hover:text-[var(--fg)]">{t('platform')}<span className="text-[10px]">▾</span></Link>
+    <div className="group relative flex h-full items-center"><Link href="/products" aria-label={t('platform')} aria-current={pathname==='/products'?'page':undefined} className="inline-flex items-center gap-1.5 muted transition-colors hover:text-[var(--fg)]">{t('platform')}<span aria-hidden="true" className="text-[10px]">▾</span></Link>
      <div className="invisible absolute left-0 top-full z-50 w-[330px] translate-y-2 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-3 opacity-0 shadow-2xl shadow-slate-950/10 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100" role="group" aria-label={locale==='zh-CN'?'产品菜单':'Product links'}>
       <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[.16em] text-[var(--muted)]">{locale==='zh-CN'?'产品体系':'PRODUCT ARCHITECTURE'}</p>
       {productLinks.map(([label,slug])=><a key={slug} href={`${prefix}/products#${slug}`} className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-blue-500/5 focus-visible:bg-blue-500/5"><span>{label}</span><ArrowUpRight size={14} className="text-[var(--muted)]"/></a>)}
@@ -50,6 +49,6 @@ export function SiteHeader(){
     <button ref={menuButtonRef} type="button" onClick={()=>setOpen(value=>!value)} aria-label={open?t('closeMenu'):t('openMenu')} aria-expanded={open} aria-controls="mobile-navigation" className="grid h-10 w-10 place-items-center rounded-lg border transition-colors hover:bg-blue-500/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:hidden" style={{borderColor:'var(--line)'}}>{open?<X size={18}/>:<Menu size={18}/>}</button>
    </div>
   </div>
-  <nav id="mobile-navigation" aria-label={t('primaryNavigation')} hidden={!open} className={`container ${open?'flex':'hidden'} flex-col gap-4 border-t py-5 text-sm xl:hidden`} style={{borderColor:'var(--line)'}}>{navigation}{productLinks.map(([label,slug])=><a key={slug} href={`${prefix}/products#${slug}`} onClick={()=>setOpen(false)} className="muted pl-3 text-xs">{label}</a>)}</nav>
+  <nav id="mobile-navigation" aria-label={t('primaryNavigation')} hidden={!open} className={`container ${open?'flex':'hidden'} flex-col gap-4 border-t py-5 text-sm xl:hidden`} style={{borderColor:'var(--line)'}}><Link href="/products" onClick={()=>setOpen(false)} className="muted">{t('platform')}</Link>{navigation}{productLinks.map(([label,slug])=><a key={slug} aria-label={locale==='zh-CN'?`${label}产品入口`:`${label} product section`} href={`${prefix}/products#${slug}`} onClick={()=>setOpen(false)} className="muted pl-3 text-xs">{label}</a>)}</nav>
  </header>;
 }
