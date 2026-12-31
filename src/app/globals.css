@@ -32,3 +32,6 @@ html{scroll-padding-top:88px}body{font-feature-settings:"ss01" on}:focus-visible
 
 /* Ensure verified-state text remains readable on dark surfaces. */
 .dark .text-emerald-600{color:#6ee7b7}
+
+/* Dark-mode contrast correction for verified-state labels. */
+.dark .text-emerald-600{color:#6ee7b7!important}
