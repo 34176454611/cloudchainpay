@@ -2,7 +2,6 @@
 
 import React,{createContext,useContext,useState} from "react";
 
-type BaseProps=React.HTMLAttributes<HTMLElement>&{className?:string};
 const join=(...v:(string|undefined|false)[])=>v.filter(Boolean).join(" ");
 type ButtonProps=React.ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"default"|"outline"|"secondary"|"ghost"|"destructive"|"link";size?:"default"|"sm"|"lg"|"icon";asChild?:boolean};
 export function Button({variant="default",size="default",asChild=false,className="",children,...props}:ButtonProps){
