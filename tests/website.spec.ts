@@ -57,7 +57,7 @@ test('public pages pass automated WCAG accessibility checks',async({page})=>{
     for(const localePath of [route, `/zh-CN${route==='/'?'':route}`]){
       await page.goto(localePath);
       const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
-      expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help})),`${localePath} accessibility violations`).toEqual([]);
+      expect(results.violations.map(v=>({id:v.id,impact:v.impact,description:v.help,nodes:v.nodes.map(n=>({target:n.target,html:n.html,failureSummary:n.failureSummary}))})),`${localePath} accessibility violations`).toEqual([]);
     }
   }
 });
