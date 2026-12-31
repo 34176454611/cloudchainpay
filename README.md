@@ -18,11 +18,15 @@ Open http://localhost:3001. The container exposes port 3000 internally and publi
 docker compose down
 ```
 
-The GitHub Actions workflow builds the application, starts the Compose stack, waits for the container health check, and smoke-tests both English (/en) and Simplified Chinese (/zh-CN) routes.
+The GitHub Actions workflow audits dependencies, runs ESLint and TypeScript checks, builds the OpenNext target, builds and starts the Docker Compose image, waits for the container health check, installs Chromium, runs Playwright browser tests (all public routes in both locales, mobile navigation, theme switching, reduced motion and axe accessibility checks), and smoke-tests localized HTTP routes. The app includes Home, Products, Protocol, Developers, About, Security and Roadmap pages in English and Simplified Chinese. A generated bilingual sitemap is available at /sitemap.xml.
 
 ## Locales and themes
 
 English is the default locale (/); Simplified Chinese uses /zh-CN/. Light mode is the default and the site supports a persistent light/dark theme preference.
+
+## Quality gates
+
+The CI workflow is the release gate. A merge is blocked until dependency audit, lint, TypeScript, OpenNext build, Docker health checks, browser acceptance, accessibility checks and localized route smoke tests all pass. The CI suite is intended to validate the production container, not to deploy it.
 
 ## Cloudflare deployment
 
