@@ -41,7 +41,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
  },[zh]);
  const [active,setActive]=useState('intent');
  const [playing,setPlaying]=useState(false);
- useEffect(()=>{if(!playing||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);return()=>window.clearInterval(timer);},[playing,stages]);
+ useEffect(()=>{const media=window.matchMedia('(prefers-reduced-motion: reduce)');if(!playing||media.matches)return;const timer=window.setInterval(()=>setActive(id=>{const index=stages.findIndex(s=>s.id===id);return stages[(index+1)%stages.length].id;}),5200);const stop=()=>{if(media.matches)setPlaying(false);};media.addEventListener('change',stop);return()=>{window.clearInterval(timer);media.removeEventListener('change',stop);};},[playing,stages]);
  const index=stages.findIndex(s=>s.id===active);
  return <section className="container py-24 sm:py-28" aria-label={zh?"支付流程":"END-TO-END PAYMENT PIPELINE"} aria-labelledby="payment-pipeline-title">
   <div className="max-w-3xl"><p className="v1-kicker">{zh?'端到端支付流程':'END-TO-END PAYMENT PIPELINE'}</p><h2 id="payment-pipeline-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'从支付意图到可独立验证的收据':'From payment intent to an independently verifiable receipt.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'五个连续阶段，展示支付条件、链上转账、证据采集、独立验证和可移植收据如何衔接。':'Five connected stages show how payment conditions, on-chain transfer, evidence collection, independent verification and portable receipts fit together.'}</p></div>
@@ -58,7 +58,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
      <TabsList className="grid h-auto w-full grid-cols-5 gap-1 bg-[var(--bg)] p-1">
       {stages.map((stage,i)=><TabsTrigger key={stage.id} value={stage.id} className="min-w-0 flex-col gap-1 rounded-md px-1 py-3 text-[10px] sm:text-xs"><span className="font-mono text-[9px] text-foreground">0{i+1}</span><span className="text-center leading-tight">{stage.short}</span></TabsTrigger>)}
      </TabsList>
-     {stages.map((stage,i)=><TabsContent key={stage.id} value={stage.id} className="mt-6 focus-visible:outline-none">
+     {stages.map((stage,i)=><TabsContent key={stage.id} value={stage.id} className="mt-6 animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none focus-visible:outline-none">
       <div className="grid gap-6 lg:grid-cols-[.85fr_1.15fr]">
        <div className="space-y-5">
         <div><div className="flex items-center gap-2"><Badge variant="secondary">STEP 0{i+1}</Badge>{i===index?<Badge variant="secondary" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">{zh?'当前阶段':'ACTIVE'}</Badge>:null}</div><h3 className="mt-4 text-2xl font-semibold tracking-tight">{stage.title}</h3><p className="muted mt-2 text-sm leading-7">{stage.summary}</p></div>
