@@ -177,3 +177,31 @@ The project owner must approve material architecture changes. Do not merge PRs, 
 ## 9. Status maintenance
 
 Update the status table only from verifiable repository, CI, test, deployment or operator evidence. Include an "as of" date. If evidence is missing or contradictory, use the lower-confidence stage and record the gap. Website badges, README statements and roadmap labels must match this register.
+
+
+## 10. End-to-end payment evidence flow
+
+The public website's purchase example is an explanatory architecture view, not a live transaction, a deployed production flow or a frozen protocol specification. Example buyer, merchant, order, payment and transaction identifiers are illustrative only.
+
+The core lifecycle is:
+
+1. **Payment Intent** — the merchant creates a structured request containing the merchant identity/authority reference, network identifier, token contract, exact amount, recipient, validity window and order reference. A signature authenticates the issuer's statement under the applicable protocol rules; it does not move funds.
+2. **On-chain Transfer** — the buyer authorizes a transfer from a wallet they control. A transaction hash supplied by the buyer is a discovery hint, not sufficient proof by itself.
+3. **Evidence Binding** — a verifier matches the Intent to concrete chain evidence. Checks include chain/network identity, token contract address, canonical transfer event, sender/recipient, exact integer amount and token decimals, transaction execution status, block reference and unique-claim/replay rules. Split payments, duplicate use and reorg handling must be explicitly specified.
+4. **Deterministic Verification** — apply the versioned verification policy, including Intent validity/signature, chain evidence provenance, confirmation/finality requirements and source disagreement handling. Results must distinguish `VERIFIED`, `INDETERMINATE` and `INVALID`; missing or conflicting evidence must never be promoted to success.
+5. **Portable Receipt** — issue a structured Receipt only after the relevant verification policy passes. It should identify the protocol/schema/rule version and carry the Intent digest, evidence references, network identity, verification statement and issuer attribution. A Receipt signature proves issuer attribution and content integrity under its signing rules; it does not independently prove external-chain facts.
+6. **Independent Verification** — a third party validates the Receipt structure and signature, then independently obtains or inspects the referenced chain evidence as required by the verification profile. Historical verification must not require the official CloudChainPay API to remain online.
+
+### Registry is an optional claim-anchoring layer
+
+A Registry may publish or anchor merchant claims, identifiers, authorization references or lifecycle declarations. It is not an external-chain oracle and cannot independently prove a transfer on Ethereum, TRON or another payment network. Receipt creation and third-party verification must not depend on Registry availability unless a future, explicitly versioned protocol profile defines a narrowly scoped Registry requirement. The default trust model treats Registry data as a claim/reference source, not payment truth.
+
+### Verification requirements
+
+- Validate the token contract address and canonical transfer event; token names and symbols are not authoritative identifiers.
+- Represent amounts exactly using integer base units and token decimals; do not use floating-point arithmetic.
+- Apply network-specific confirmation/finality and reorganization policies.
+- Track evidence provenance and avoid treating one RPC provider's response as unquestionable truth.
+- Define uniqueness scope and replay protection for transaction/log evidence.
+- Do not assume a signature algorithm (including Ed25519) until the protocol signature suite and domain separation are formally approved.
+- Make offline Receipt integrity checks distinct from live chain-state verification; an offline verifier cannot infer current finality without trusted chain evidence.
