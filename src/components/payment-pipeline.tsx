@@ -50,7 +50,7 @@ export function PaymentPipeline({zh}:{zh:boolean}){
     <div><div className="flex items-center gap-2"><Workflow size={17}/><CardTitle className="text-base">{zh?'交互式支付管道':'Interactive payment pipeline'}</CardTitle><Badge variant="secondary">{zh?'概念演示':'Concept demo'}</Badge></div><CardDescription className="mt-2">{zh?'示例数据，不连接实时 RPC，不创建真实收据。自动播放需手动启动，并遵循系统减少动态效果设置。':'Illustrative data only. No live RPC calls or real receipts are produced. Auto-play is opt-in and respects reduced-motion preferences.'}</CardDescription></div>
     <div className="flex items-center gap-2">
      <Button type="button" size="sm" variant="outline" onClick={()=>setActive('intent')}><RefreshCw size={14}/>{zh?'重播':'Restart'}</Button>
-     <Button type="button" size="sm" onClick={()=>setPlaying(v=>{if(!v&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){toast.info(zh?"系统已启用减少动态效果，自动播放已关闭。":"Auto-play is disabled by your reduced-motion setting.");return false;}return !v;})}>{playing?<Pause size={14}/>:<Play size={14}/>} {playing?(zh?'暂停':'Pause'):(zh?'自动播放':'Auto play')}</Button>
+     <Button type="button" size="sm" onClick={()=>{if(!playing&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){toast.info(zh?"系统已启用减少动态效果，自动播放已关闭。":"Auto-play is disabled by your reduced-motion setting.");return;}setPlaying(v=>!v);}}>{playing?<Pause size={14}/>:<Play size={14}/>} {playing?(zh?'暂停':'Pause'):(zh?'自动播放':'Auto play')}</Button>
     </div>
    </CardHeader>
    <CardContent className="p-4 sm:p-7">
