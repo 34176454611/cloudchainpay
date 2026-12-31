@@ -42,7 +42,8 @@ The website uses a CloudChainPay-owned React component system. Shared controls a
 
 - [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, motion principles, runtime, CI quality gates and content boundaries.
 - [Website UI system](docs/WEBSITE_UI_SYSTEM.md) — project-owned component primitives, design tokens, scroll-driven pipeline and accessibility rules.
-- [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.\n- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies, trust boundaries and Payment History Portability requirements.
+- [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.
+- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies, trust boundaries and Payment History Portability requirements.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
 
 
