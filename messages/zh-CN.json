@@ -69,21 +69,11 @@
     "copyright": "© 2026 CloudChainPay。开放基础设施，验证始于设计。"
   },
   "productsPage": {
-    "eyebrow": "产品",
-    "title": "从商户接入到支付证据的基础设施。",
-    "intro": "为商户与开发者提供模块化产品体系。每个组件职责明确，开放协议负责定义可移植的验证规则。",
-    "apiTitle": "CloudChainPay API",
-    "apiDesc": "面向商户的 API，覆盖商户入驻、支付意图、支付状态与收据流程。目前仍处于 MVP 开发阶段，尚不宣称已具备生产级可用性。",
-    "portalTitle": "商户门户",
-    "portalDesc": "独立的商户操作界面，用于管理身份、API 密钥、支付意图与收据。门户是操作界面，不托管商户资金。",
-    "p2pTitle": "P2P 支付",
-    "p2pDesc": "规划中的点对点支付体验，旨在帮助生态启动，同时尽可能保留用户之间直接结算的属性。该功能仍属于路线图，并未正式上线。",
-    "statusAvailable": "开发中",
-    "statusPlanned": "规划中",
-    "noteTitle": "以非托管为设计原则",
-    "note": "CloudChainPay 的设计目标是协调支付证据，而不是托管用户资产。实际验证范围取决于已支持的网络和已发布的验证器实现。",
-    "metaTitle": "产品",
-    "metaDescription": "了解 CloudChainPay API、商户门户与规划中的 P2P 支付组件。"
+    "eyebrow": "产品架构",
+    "title": "面向开放支付验证的六大产品边界。",
+    "intro": "协议与独立验证构成战略核心。服务能力将这些核心能力带给商户和开发者，但不能成为唯一信任锚点。",
+    "metaTitle": "产品体系",
+    "metaDescription": "了解 CloudChainPay 六大产品边界及其去中心化定位。"
   },
   "protocolPage": {
     "eyebrow": "开放协议",
@@ -104,29 +94,10 @@
     "repository": "协议仓库"
   },
   "developersPage": {
-    "eyebrow": "开发者",
-    "title": "基于开放支付原语构建应用。",
-    "intro": "探索 API、协议规范与实现仓库。集成时应明确网络支持范围、验证假设与运行依赖。",
-    "apiTitle": "API 仓库",
-    "apiDesc": "FastAPI MVP，涵盖商户身份、支付意图、链上观察与可移植收据。当前活跃实现位于 develop 分支。",
-    "protocolTitle": "协议规范",
-    "protocolDesc": "查看支付意图与收据 Schema、Registry 设计决策及验证规则。",
-    "portalTitle": "商户门户",
-    "portalDesc": "Vue 3 与 Spring Boot 商户门户。MVP 活跃开发位于 develop；支付状态与验证仍由核心 API 负责。",
-    "quickstartTitle": "集成流程",
-    "step1": "注册商户并完成域名身份挑战。",
-    "step2": "商户激活后创建 API 密钥。",
-    "step3": "创建支付意图，并展示受支持的网络与资产信息。",
-    "step4": "验证支付证据，并在支持的条件下生成可移植收据。",
-    "caution": "当前 API 在候选配置、RPC 来源独立性与最终性规则尚未解决时，对生产支付验证返回 INDETERMINATE。域名控制验证不等于完整商户身份验证。集成前请检查 develop 活跃分支和实现状态文档。",
+    "eyebrow": "开发者中心",
+    "title": "基于开放契约构建支付能力。",
+    "intro": "开发者资源围绕协议、验证器和 API 契约组织。公开规范应先于具体服务实现。",
     "metaTitle": "开发者",
-    "metaDescription": "浏览 CloudChainPay API、协议规范与商户集成代码仓库。",
-    "docsTitle": "集成指南与技术规范",
-    "integrationGuide": "商户集成指南",
-    "statusGuide": "API 实现状态",
-    "securityGuide": "API 安全边界",
-    "protocolSchemas": "协议 Schema",
-    "localApiTitle": "本地 OpenAPI 接口文档",
-    "localApiDesc": "启动 API 的 Docker Compose 服务后，可在本地查看自动生成的 OpenAPI 文档："
+    "metaDescription": "CloudChainPay 开放协议、API 契约、独立验证器和第三方集成资源。"
   }
 }
