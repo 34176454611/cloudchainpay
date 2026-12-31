@@ -60,6 +60,24 @@ test('homepage removes redundant playground and product catalogue and synchroniz
     await expect(pipelineZh.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
   }
 });
+test('trust-boundary cards are distinct and height-aligned in both locales',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  for(const locale of [
+    {path:'/',heading:'Evidence model and trust boundaries',labels:['Merchant claims','Public chain records','Independent verification','Receipt ownership']},
+    {path:'/zh-CN/',heading:'支付证据模型与信任边界',labels:['商户声明','公共链记录','独立验证','收据持有']}
+  ]){
+    await page.goto(locale.path);
+    const section=page.locator('section').filter({has:page.getByRole('heading',{name:locale.heading,exact:true})});
+    const cards=section.locator('article > div');
+    await expect(cards).toHaveCount(4);
+    for(const label of locale.labels) await expect(section.getByRole('heading',{name:label,exact:true})).toBeVisible();
+    const heights=await cards.evaluateAll(nodes=>nodes.map(node=>Math.round(node.getBoundingClientRect().height)));
+    expect(Math.max(...heights)-Math.min(...heights)).toBeLessThanOrEqual(1);
+  }
+  await page.goto('/');
+  const fontFamily=await page.locator('body').evaluate(node=>getComputedStyle(node).fontFamily);
+  expect(fontFamily).toContain('PingFang SC');
+});
 test('hero network animation respects reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
