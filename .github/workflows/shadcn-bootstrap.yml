@@ -38,7 +38,7 @@ jobs:
       - name: Add official shadcn/ui components
         run: >-
           npx shadcn@latest add
-          accordion alert alert-dialog avatar breadcrumb calendar checkbox
+          button card badge accordion alert alert-dialog avatar breadcrumb calendar checkbox
           command dialog dropdown-menu form input label menubar navigation-menu
           pagination popover progress radio-group scroll-area select separator
           sheet skeleton sonner switch table tabs textarea tooltip toggle toggle-group
