@@ -14,7 +14,7 @@ The canonical design tokens are defined in `src/app/globals.css`. CloudChainPay 
 
 Payment evidence, payment pipeline, blockchain network topology and verification states are CloudChainPay-specific product explanations. Implement them as custom React, SVG and CSS compositions rather than forcing them into generic UI widgets.
 
-The homepage payment pipeline is a scroll-driven five-stage experience. Its visual panel remains sticky at the top while the five explanatory sections pass beneath it. IntersectionObserver synchronizes the active visual with the visible stage. The sticky region ends with the fifth stage and respects reduced-motion preferences.
+The homepage payment pipeline is a scroll-driven five-stage experience. On desktop, the explanatory stages occupy a dedicated left column while the visual remains sticky in a separate right column; it never overlays or obscures the reading content. On mobile, the visual returns to normal document flow before the stages. The active stage is selected from the stage nearest a stable viewport marker and updates on scroll and resize. The experience supports English and Simplified Chinese and respects reduced-motion preferences.
 
 ## Accessibility and responsive behavior
 
