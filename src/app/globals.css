@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 @custom-variant dark (&:is(.dark *));
 :root{--bg:#f7f9fc;--fg:#101828;--muted:#667085;--surface:#fff;--line:#e5eaf1;--background:#f7f9fc;--foreground:#101828;--card:#fff;--card-foreground:#101828;--popover:#fff;--popover-foreground:#101828;--primary:#2563eb;--primary-foreground:#fff;--secondary:#eef2f7;--secondary-foreground:#101828;--muted-surface:#eef2f7;--accent-surface:#edf4ff;--destructive:#dc2626;--radius:.8rem}
 .dark{--bg:#080d18;--fg:#eef3fb;--muted:#c2ccdb;--surface:#101a2b;--line:#223047;--background:#080d18;--foreground:#eef3fb;--card:#101a2b;--card-foreground:#eef3fb;--popover:#101a2b;--popover-foreground:#eef3fb;--primary:#93c5fd;--primary-foreground:#0b1220;--secondary:#1b2a40;--secondary-foreground:#eef3fb;--muted-surface:#1b2a40;--accent-surface:#172d4a;--destructive:#f87171}
