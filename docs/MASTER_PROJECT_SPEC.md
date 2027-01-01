@@ -1,7 +1,7 @@
 # CloudChainPay — Master Project Specification
 **全项目总需求、子项目功能清单与 AI 开发执行规范**
 
-- 版本：1.0
+- 版本：1.1
 - 日期：2026-12-31
 - 官方域名：`cloudchainpay.com`
 - 展示站：`https://showcase.cloudchainpay.com/`
@@ -66,7 +66,15 @@ CloudChainPay 是面向 Web3 生态的非托管支付验证基础设施，不只
 | Public Verifier | 可先在现有仓库内模块化 | 无需登录的 Receipt 验证界面、CLI/验证库 |
 | Documentation | 先分布于各仓库 | API、协议、SDK、部署和运维文档 |
 
-各项目独立仓库、独立构建、独立测试和发布。通过 REST API、OpenAPI、Schema、SDK 和协议版本协作。规划中的 SDK、Verifier 不代表仓库已经建立，AI 不得擅自创建重复仓库。
+各产品可由独立仓库承载，但产品边界不等于仓库边界。通过 REST API、OpenAPI、Schema、SDK 和协议版本协作。规划中的 SDK、Verifier 不代表仓库已经建立，AI 不得擅自创建重复仓库。
+
+### 当前审计与重建边界（强制）
+- 当前唯一审计、规划和文档维护入口为主仓库 `34176454611/cloudchainpay`。
+- `cloudchainpay-api`、`cloudchainpay-protocol`、`cloudchainpay-merchant` 等既有仓库不属于当前审计范围；除非用户另行授权，不得读取、修改或以其旧代码作为当前实施依据。
+- 这些子项目是未来需要重新设计/重建的产品目标。旧仓库的技术栈、目录结构、数据库模型和实现方式均不构成约束。
+- 历史协议决策和产品资料可以作为参考，但必须先通过本主仓库的产品架构、协议契约和 ADR 重新确认。
+- 未来重建时应先冻结跨项目契约，再分别确定语言、框架、部署形态和仓库结构；不得机械延续 Python MVP、Vue、React 或其他旧技术选型。
+- 本主仓库官网的现有实现仍需维护和验收；上述边界不意味着重写官网。
 
 ---
 
@@ -131,18 +139,15 @@ Core API 是支付业务、链上观察与验证服务，向 Portal、SDK、Chec
 
 ## 4.1 后端语言路线（重要）
 
-**当前：**保留现有 Python 3.12+ / FastAPI MVP，先完成支付验证、Receipt 和第三方验证闭环。
+**目标方向：**Java 21+ / Spring Boot 是未来生产后端的优先候选方案，但必须在协议契约冻结后进行独立技术评审。当前不要求保留旧 Python MVP，也不要求渐进迁移旧实现；旧 API 仓库属于未来重建目标，不构成技术继承义务。
 
-**目标：**Java 21+ + Spring Boot 作为主要生产后端开发技术栈，PostgreSQL 为关系数据库。Java 逐步接管生产 API 和业务模块。Python 在迁移期继续运行；未来是否保留为工具或 worker，由架构评审决定。
-
-**迁移要求：**
-1. 先稳定 OpenAPI、JSON Schema、错误码、状态机和跨语言测试向量。
-2. Java 采用模块化单体，业务逻辑与 Web 框架分离。
-3. 逐模块迁移，不做无依据的大爆炸式重写。
-4. Python 与 Java 对相同 API 的字段、枚举、精度、时间、排序、签名、哈希和错误语义保持兼容。
-5. 数据库迁移向前兼容；先扩展、迁移、切换，再移除旧结构。
-6. 完成双实现契约测试、数据核对和回退方案后，才能切换生产流量。
-7. 不得为迁移破坏现有 API、数据库数据或协议兼容性。
+**选型与实施要求：**
+1. 先冻结 OpenAPI、JSON Schema、错误码、状态机、Evidence、Receipt 和跨语言测试向量。
+2. 评估 Java 21+ / Spring Boot 与其他合理方案，按团队维护能力、性能、安全、部署和生态兼容性作出记录化决策。
+3. 优先模块化单体，业务逻辑与 Web 框架分离；没有明确理由不得过早微服务化。
+4. 通过协议契约和测试向量保证不同语言实现一致，不以兼容旧代码为理由限制新设计。
+5. 新数据库模型从规范化领域模型出发；如需导入旧数据，单独制定可验证的数据迁移方案。
+6. 不得将任何旧仓库的语言、框架、数据库结构或接口缺陷当成必须保留的约束。
 
 ## 4.2 RESTful API 规范（强制）
 - 统一版本前缀：`/api/v1`。
@@ -302,8 +307,8 @@ Protocol 是跨语言、跨实现、可独立验证的数据格式与规则，�
 - 未部署时只提供规范、测试和部署准备，不伪造合约地址。
 
 ### 跨语言
-- Python / Java 对 Schema、Canonicalization、Hash、Signature 和状态机使用相同测试向量。
-- 同一输入必须得到一致规范化字节、哈希和验证结论。
+- 所有独立实现（例如 Java、TypeScript、Python）对 Schema、Canonicalization、Hash、Signature 和状态机使用相同测试向量。
+- 同一输入必须得到一致规范化字节、哈希和验证结论；语言组合由未来实现计划决定，不要求延续旧仓库语言。
 - 提供第三方参考验证器和测试向量。
 
 验收：Schema、状态机和跨语言测试通过；Receipt 脱离官方 API 可独立验证；Registry 部署状态准确。
@@ -315,12 +320,12 @@ Protocol 是跨语言、跨实现、可独立验证的数据格式与规则，�
 ## 定位
 独立商户管理前端和业务服务，通过 RESTful API / OpenAPI 对接 Core API。不得绕过 Core API 的商户状态、认证和权限门禁。
 
-## 技术基线
-- 前端：React + TypeScript + Vite。
-- 后端：Java 21+ + Spring Boot。
-- API：RESTful API，消费 Core API OpenAPI 契约。
-- Docker / Docker Compose；前端可由 Nginx 提供服务。
-- 当前仓库曾采用 Java 21 / Spring Boot 3.4.5，必须重新审计后再决定升级。
+## 技术选型原则
+- 前端、后端和部署技术在重建阶段独立评审，不继承旧仓库技术栈。
+- Java 21+ / Spring Boot 可作为商户业务后端候选；前端框架按可维护性、钱包生态和开发效率选择。
+- API 必须遵守统一 RESTful / OpenAPI 契约。
+- Docker / Docker Compose 是首选可复现运行与验收方式。
+- 不得因旧 Portal 使用 Vue 或其他框架而强制沿用，也不得无依据地强制 React。
 
 ## 功能清单
 ### 登录与会话
@@ -454,33 +459,37 @@ Protocol 是跨语言、跨实现、可独立验证的数据格式与规则，�
 
 # 12. 项目阶段与优先级
 
-## Phase 0 — 全项目审计与契约冻结
-审计所有仓库；确认架构、依赖、分支、测试、Docker 和 CI；冻结 Intent、Receipt、Schema、状态机、错误模型和 OpenAPI；建立差距清单。
-**验收：**所有仓库有现状报告，关键契约有版本和测试。
+## Phase 0 — 主仓库基线与产品架构冻结
+只审计本主仓库的分支、提交、工作区、官网源码、CI、Docker、产品页面和文档；确认产品边界、真实状态、授权边界和架构风险。其他子项目仅作为待重建目标，不进行代码审计。
+**验收：**主仓库文档一致，产品架构、AI 路线图和事实状态明确。
 
-## Phase 1 — Core API MVP（最高优先级）
-商户注册/DNS 验证、状态门禁、API Key、Intent/幂等、Ethereum/TRON 观察与验证、Receipt、第三方验证、Webhook 基础、OpenAPI、PostgreSQL 迁移、Docker、CI、测试。
-**验收：**可复现完成商户 → Intent → 链上观察/匹配 → VERIFIED 或 INDETERMINATE → Receipt → 第三方验证闭环。
+## Phase 1 — Protocol / Evidence / Payment Binding 契约（最高优先级）
+冻结 Intent、Merchant Authority、Payment Binding Profiles、Evidence Manifest、Receipt、状态机、Canonicalization、Hash、Signature、密钥轮换和跨语言测试向量。
+**验收：**第三方可依据公开规范实现相同数据和确定性验证；歧义或证据不足时返回 INDETERMINATE。
 
-## Phase 2 — Java 主生产后端迁移
-Java 21+ / Spring Boot 模块化单体；稳定契约；逐模块迁移；数据库兼容；Python/Java 双实现测试；数据核对与回退。
-**验收：**API、Schema、状态机、哈希、签名一致，迁移无损。
+## Phase 2 — Independent Verifier
+建设与官方 API 解耦的验证核心、离线验证、CLI、链证据插件接口和可替换数据源。
+**验收：**官方 API 不可用时，第三方仍能验证 Receipt 的可验证部分；链上事实无法确认时明确降级。
 
-## Phase 3 — Merchant Portal
-登录、商户资料/DNS、Dashboard、API Key、Orders/Payments、Receipt、Webhook 基础管理。
-**验收：**独立容器运行，核心流程真实联通 API，权限门禁有效。
+## Phase 3 — Observer / Chain Adapter 基础
+定义 Observer 契约、证据来源元数据、链特定证据等级、重组和多源分歧处理；允许第三方独立运行。
+**验收：**证据可追溯、可替换 Provider、可被独立 Verifier 复核。
 
-## Phase 4 — 官网与开发者体验
-官网与真实功能一致；API/协议文档；公开 Receipt 验证入口；SDK Quick Start 和可运行示例。
-**验收：**文档可随代码更新，公开工具可用，状态准确。
+## Phase 4 — 重建 Payment Infrastructure
+在协议契约冻结后，重新评审 Java 21+ / Spring Boot 等技术方案，建设 RESTful API、模块化单体、商户/Intent/验证/Receipt/Webhook 服务和 Docker 验收环境。
+**验收：**真实证据驱动完整支付闭环，API 不是唯一信任根，数据可导出。
 
-## Phase 5 — Checkout / SDK / 商业化
-Hosted Checkout、TypeScript SDK、Java SDK、Webhook 完整重试、团队权限、报表、配额和商业服务 SLA。
-**验收：**真实商户集成测试通过；商业计费不改变开放协议验证规则。
+## Phase 5 — 重建 Merchant & Checkout
+实现 Merchant Authority、钱包/域名证明、Portal、Hosted Checkout、Widget、数据导出和第三方兼容入口。
+**验收：**商户可更换服务提供方；用户钱包直接支付，平台不托管资金。
 
-## Phase 6 — Registry 与扩展网络
-Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR 决定 DID/VC、智能账户或 Passkey。
-**验收：**每个新网络/链上模块都有规范、测试、风险评估和准确部署状态。
+## Phase 6 — Developer Ecosystem
+发布 SDK、OpenAPI、示例、集成文档和兼容性测试套件。
+**验收：**第三方可构建兼容 API、Checkout、Observer 和 Verifier。
+
+## Phase 7 — Registry 与开放参与机制
+只有在独立验证闭环完成且有明确跨主体需求后，才重新论证 Registry、Observer Network 或其他链上参与机制；主网部署必须单独授权。
+**验收：**链上组件解决明确问题，不成为外部链支付事实的唯一来源。
 
 ---
 
@@ -553,31 +562,18 @@ Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR �
 # 15. 明确禁止事项
 
 - 不得把项目改造成必须登录才能浏览或验证公开数据的封闭 SaaS。
-- 不得将官方账户数据库作为协议或 Receipt 独立验证的信任根。
+- 不得将官方账户数据库或官方 API 的 VERIFIED 响应作为协议/Receipt 独立验证的信任根。
 - 不得把 Registry 描述为外部链支付事实的直接验证者。
 - 不得把用户提交 Tx Hash 等同于支付成功。
-- 不得把未知状态显示为 VERIFIED。
+- 不得把未知状态、来源冲突或证据不足显示为 VERIFIED。
 - 不得伪造商户、订单、支付、统计、链上交易或 Receipt。
-- 不得未经 ADR/授权改变 Payment ID、Nonce、Receipt、Hash、Signature 或状态机语义。
-- 不得为 Java 迁移破坏 API 契约或丢失数据库数据。
-- 不得在前端暴露 API Secret、私钥或内部管理凭证。
-- 不得默认部署生产、部署主网合约、切换 DNS、合并 PR 或清理 Git 历史。
-- 不得仅以页面能打开作为项目完成标准。
+- 不得为追求去中心化而无依据增加 Token、质押、Relay Network、专用链或复杂治理。
+- 不得把产品目录条目、规划文档或代码仓库存在描述为已上线服务。
 
----
+## 16. 架构文档与执行路线
 
-# 16. 首轮 AI 执行任务
+- [产品架构与目标产品体系](PRODUCT_ARCHITECTURE.md)
+- [独立去中心化评估](DECENTRALIZATION_REVIEW.md)
+- [AI 开发路线图](AI_DEVELOPMENT_ROADMAP.md)
 
-第一轮只做全项目审计与实施计划，不进行大规模重写：
-
-1. 检查官网、Core API、Protocol、Merchant Portal 四个仓库。
-2. 检查 README、目录、技术栈、分支、未提交变更、CI、Docker、测试和部署配置。
-3. 将本文件要求映射到真实代码路径和测试。
-4. 输出功能矩阵：已完成 / 部分完成 / 未开始 / 有风险 / 不适用。
-5. 重点审计 API 的 Python MVP、RESTful 设计、OpenAPI 完整性和 Java 迁移缺口。
-6. 重点审计 Portal 与 API 的联通、认证和商户门禁。
-7. 重点审计 Protocol 的 Schema、Receipt、跨语言确定性和 Registry 未部署边界。
-8. 输出按依赖排序的实施计划、风险和可并行任务。
-9. 审计完成后，按 Phase 1 优先级连续推进无需用户操作的工作。
-
-**最终目标：交付开放、非托管、可验证、可扩展、可商业化，并且不依赖 CloudChainPay 官方平台持续在线才能验证历史支付凭证的 Web3 支付基础设施。**
+发生冲突时：不可妥协原则优先；产品职责和信任边界以 PRODUCT_ARCHITECTURE 为准；阶段顺序以 AI_DEVELOPMENT_ROADMAP 为准；实际完成状态必须以代码、测试、CI 和可复现验收证据为准。
