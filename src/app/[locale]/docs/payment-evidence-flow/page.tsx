@@ -3,9 +3,9 @@ import {getLocale} from 'next-intl/server';
 import {ArrowUpRight,CheckCircle2,Database,FileCheck2,Link2,Receipt,ShieldCheck,Wallet} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Card,CardContent,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
-import {Alert,AlertDescription,AlertTitle} from '@/components/ui/alert';
-import {Accordion,AccordionContent,AccordionItem,AccordionTrigger} from '@/components/ui/accordion';
+import {Card,CardContent,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
+import {Alert,AlertDescription,AlertTitle} from '@/components/primitives';
+import {Accordion,AccordionContent,AccordionItem,AccordionTrigger} from '@/components/primitives';
 
 export async function generateMetadata():Promise<Metadata>{
  const zh=(await getLocale())==='zh-CN',title=zh?'端到端支付证据链':'End-to-end payment evidence flow',description=zh?'从 Payment Intent 到链上证据、确定性验证、Receipt 和第三方独立复核。':'From Payment Intent to chain evidence, deterministic verification, Receipt issuance and independent third-party review.';

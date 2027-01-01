@@ -2,11 +2,10 @@
 
 import {useMemo,useState} from "react";
 import {AlertTriangle,CheckCircle2,Database,FileCheck2,GitBranch,Network,ShieldCheck,XCircle} from "lucide-react";
-import {Badge} from "@/components/ui/badge";
-import {Card} from "@/components/ui/card";
-import {Alert,AlertDescription,AlertTitle} from "@/components/ui/alert";
-import {Label} from "@/components/ui/label";
-import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from "@/components/ui/select";
+import {Badge} from '@/components/primitives';
+import {Card} from '@/components/primitives';
+import {Alert,AlertDescription,AlertTitle} from '@/components/primitives';
+import {Label} from '@/components/primitives';
 
 type Outcome = "VERIFIED" | "INVALID" | "INDETERMINATE";
 type Scenario = {id:string;label:string;received:string;txs:number;unique:boolean;beforeExpiry:boolean;finalized:boolean;binding:boolean;reorg:boolean;sourceConflict:boolean;note:string};
@@ -57,10 +56,7 @@ export function PaymentPlayground({zh}:{zh:boolean}){
   <div className="mt-10 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
    <Card className="h-full gap-0 p-6">
     <Label htmlFor="scenario" className="text-sm font-semibold">{labels.select}</Label>
-    <Select value={id} onValueChange={setId}>
-     <SelectTrigger id="scenario" className="mt-3 w-full"><SelectValue placeholder={labels.select}/></SelectTrigger>
-     <SelectContent>{scenarios.map(s=><SelectItem key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</SelectItem>)}</SelectContent>
-    </Select>
+    <select id="scenario" value={id} onChange={event=>setId(event.target.value)} className="mt-3 h-11 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-blue-500">{scenarios.map(s=><option key={s.id} value={s.id}>{zh?scenarioNames[s.id]:s.label}</option>)}</select>
     <div className="mt-7 grid grid-cols-2 gap-3">
      <Card className="gap-0 border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.requested}</span><strong className="mt-2 block text-2xl">100.00</strong></Card>
      <Card className="border-0 bg-muted p-4 shadow-none"><span className="muted text-xs">{labels.observed}</span><strong className="mt-2 block text-2xl">{current.received}</strong></Card>

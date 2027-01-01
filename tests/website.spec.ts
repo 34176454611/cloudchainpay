@@ -33,25 +33,59 @@ test('hero visual presents multi-chain payment evidence in both locales',async({
 });
 
 
-test('homepage presents the five-stage payment pipeline and portable history',async({page})=>{
+test('homepage removes redundant playground and product catalogue and synchronizes pipeline stages',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
   await page.goto('/');
-  const pipeline=page.getByRole('region',{name:'From payment intent to an independently verifiable receipt.'});
-  await expect(pipeline).toBeVisible();
-  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
-    await expect(pipeline.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
+  await expect(page.locator('#scenario')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Three user-facing products. One open payment verification stack.'})).toHaveCount(0);
+  const pipeline=page.locator('section[aria-labelledby="payment-pipeline-title"]');
+  const visual=pipeline.locator('.pipeline-sticky');
+  await expect(visual).toHaveCSS('position','sticky');
+  for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Payment Binding & Registry'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
+    await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
+    await expect(visual.getByRole('heading',{name:title,exact:true})).toBeVisible();
+    await expect(page.locator(`[data-pipeline-stage="${id}"]`)).toContainText('VISUALIZED ABOVE');
   }
-  await pipeline.getByRole('tab',{name:/Evidence/}).click();
-  await expect(pipeline.getByRole('heading',{name:'Evidence Collection'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Your payment history belongs to you.'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'User-owned history'})).toBeVisible();
-  await expect(page.getByText('INTEGRATION PSEUDOCODE · NOT A RELEASED SDK/API')).toBeVisible();
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.locator('.pipeline-sticky')).toHaveCSS('position','static');
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
+  expect(overflow).toBe(false);
+  await expect(pipeline.locator('.mobile-code p')).toHaveCount(5);
+  await expect(pipeline.locator('[data-pipeline-stage="receipt"] li').filter({hasText:/^Ed25519 is not presented as the Receipt signature algorithm/})).toBeVisible();
+  await expect(pipeline.locator('[data-pipeline-stage="receipt"]')).toContainText('complete production receipt-issuance and independent-verification service remains under development');
   await page.goto('/zh-CN/');
-  await expect(page.getByRole('heading',{name:'你的支付历史，始终属于你。'})).toBeVisible();
-  for(const label of ['Intent','Transfer','Evidence','Verify','Receipt']){
-    await expect(page.getByRole('tab',{name:new RegExp(label)})).toBeVisible();
+  await expect(page.locator('#scenario')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'三个面向用户的产品，共用一个开放支付验证底座。'})).toHaveCount(0);
+  const pipelineZh=page.locator('section[aria-labelledby="payment-pipeline-title"]');
+  await expect(pipelineZh.locator('.mobile-code p')).toHaveCount(5);
+  await expect(pipelineZh.locator('[data-pipeline-stage="receipt"] li').filter({hasText:/^不将 Ed25519 表述为 Receipt 签名算法/})).toBeVisible();
+  await expect(pipelineZh.locator('[data-pipeline-stage="receipt"]')).toContainText('完整生产级收据签发和独立验证服务仍在建设中');
+  for(const [id] of [['intent'],['transfer'],['evidence'],['verify'],['receipt']]){
+    const stage= pipelineZh.locator('[data-pipeline-stage="'+id+'"]');
+    await stage.scrollIntoViewIfNeeded();
+    await expect(stage.locator('.mobile-code')).toBeVisible();
+    await expect(stage.locator('.mobile-code pre code')).toBeVisible();
   }
 });
-
+test('trust-boundary cards are distinct and height-aligned in both locales',async({page})=>{
+  await page.setViewportSize({width:1440,height:1000});
+  for(const locale of [
+    {path:'/',heading:'Payment evidence and trust boundaries',labels:['Merchant claims','Public chain records','Independent verification','Receipt ownership']},
+    {path:'/zh-CN/',heading:'支付证据模型与信任边界',labels:['商户声明','公共链记录','独立验证','收据持有']}
+  ]){
+    await page.goto(locale.path);
+    const section=page.locator('section').filter({has:page.getByRole('heading',{name:locale.heading,exact:true})});
+    const cards=section.locator('article > div');
+    await expect(cards).toHaveCount(4);
+    for(const label of locale.labels) await expect(section.getByRole('heading',{name:label,exact:true})).toBeVisible();
+    const heights=await cards.evaluateAll(nodes=>nodes.map(node=>Math.round(node.getBoundingClientRect().height)));
+    expect(Math.max(...heights)-Math.min(...heights)).toBeLessThanOrEqual(1);
+  }
+  await page.goto('/');
+  const fontFamily=await page.locator('body').evaluate(node=>getComputedStyle(node).fontFamily);
+  expect(fontFamily).toContain('PingFang SC');
+});
 test('hero network animation respects reduced motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
@@ -86,13 +120,12 @@ test('mobile navigation exposes all primary pages',async({page})=>{
   await expect(menu).toBeFocused();
 });
 
-test('reduced-motion preference suppresses decorative animation and auto-play',async({page})=>{
+test('reduced-motion preference suppresses decorative and pipeline motion',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
-  await page.getByRole('button',{name:'Auto play'}).click();
-  await expect(page.getByText('Auto-play is disabled by your reduced-motion setting.')).toBeVisible();
+  await expect(page.locator('.dg .flow')).toHaveCSS('animation-name','none');
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
@@ -159,46 +192,13 @@ test('public pages do not link to legacy subproject implementation branches',asy
 test('desktop product menu exposes the three user-facing products',async({page})=>{
   await page.goto('/');
   const nav=page.getByRole('navigation',{name:'Primary navigation'});
-  await nav.getByRole('button',{name:/Products/}).hover();
+  await nav.getByRole('button',{name:/Products/}).click();
   const menu=page.getByRole('group',{name:'Product menu'});
   await expect(menu).toBeVisible();
   for(const label of ['P2P Payment','Merchant Payments','Payment Explorer']){
     await expect(menu.getByRole('link',{name:new RegExp(label)})).toBeVisible();
   }
 });
-
-test('interactive payment playground handles edge-case evidence conservatively',async({page})=>{
-  await page.goto('/');
-  const scenario=page.locator('#scenario');
-  await expect(scenario).toBeVisible();
-  const chooseScenario=async(label:string)=>{await scenario.click();await page.getByRole('option',{name:label}).click();};
-  await chooseScenario('Exact payment');
-  await expect(page.getByText('VERIFIED',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Partial payment');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Overpayment');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Duplicate transaction claim');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Multiple transfers');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Transfer after expiry');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Possible chain reorganisation');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Intent binding mismatch');
-  await expect(page.getByText('INVALID',{exact:true}).first()).toBeVisible();
-  await chooseScenario('Evidence sources disagree');
-  await expect(page.getByText('INDETERMINATE',{exact:true}).first()).toBeVisible();
-});
-
-test('playground is localized and discloses the non-production protocol boundary',async({page})=>{
-  await page.goto('/zh-CN/');
-  await expect(page.getByRole('heading',{name:'交互式支付验证实验室'})).toBeVisible();
-  await expect(page.getByText('尚未冻结',{exact:true})).toBeVisible();
-  await expect(page.getByText(/不展示虚构的正式 JSON|当前主仓库已明确 Receipt/)).toBeVisible();
-});
-
 
 test('Docs search filters the bilingual documentation catalogue',async({page})=>{
   await page.goto('/docs');

@@ -25,7 +25,7 @@ The visual and interaction baseline includes a premium fintech / Web3 design lan
 ## 2. Technical implementation
 
 - Next.js App Router, React and TypeScript.
-- Tailwind CSS v4 and shadcn/ui-style component primitives.
+- Tailwind CSS v4 and CloudChainPay-owned React component primitives.
 - next-intl for English and Simplified Chinese locale routing.
 - next-themes for persistent light / dark theme handling.
 - Lucide React icon system.

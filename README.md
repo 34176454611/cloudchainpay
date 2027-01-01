@@ -1,6 +1,6 @@
 # CloudChainPay Website
 
-The CloudChainPay ecosystem entry point. Built with Next.js App Router, TypeScript, Tailwind CSS v4, shadcn/ui primitives, next-intl, next-themes and Lucide.
+The CloudChainPay ecosystem entry point. Built with Next.js 15 App Router, React 19, TypeScript 5, Tailwind CSS v4, project-owned React components, next-intl, next-themes and Lucide.
 
 ## Docker-first local testing and production runtime
 
@@ -12,7 +12,7 @@ docker compose ps
 docker compose logs -f website
 ```
 
-Open http://localhost:3001. The container exposes port 3000 internally and publishes port 3001 on the host. Its health check probes the application. Stop the stack with:
+Open http://localhost:3002. The container exposes port 3000 internally and publishes port 3002 on the host. Its health check probes the application. Stop the stack with:
 
 ```bash
 docker compose down
@@ -38,11 +38,12 @@ This site is an ecosystem entry point. It must distinguish implemented repositor
 
 ## Project documentation
 
-The website uses the official shadcn/ui source-component system (new-york style, Radix primitive base) for shared controls. Custom brand visuals and Web3-specific diagrams remain purpose-built while reusing official primitives for interaction and accessibility.
+The website uses a CloudChainPay-owned React component system. Shared controls are implemented with project-owned primitives; payment evidence diagrams and the scroll-driven five-stage pipeline are purpose-built React, SVG and CSS compositions. No shadcn/ui or Radix UI runtime is used.
 
 - [Project overview](docs/PROJECT_OVERVIEW.md) — product scope, architecture, design system, motion principles, runtime, CI quality gates and content boundaries.
-- [Website UI system](docs/WEBSITE_UI_SYSTEM.md) — official shadcn/ui component policy, current usage map and accessibility rules.
-- [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.\n- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies, trust boundaries and Payment History Portability requirements.
+- [Website UI system](docs/WEBSITE_UI_SYSTEM.md) — project-owned component primitives, design tokens, scroll-driven pipeline and accessibility rules.
+- [Docs center](/docs) — bilingual documentation index and end-to-end payment evidence flow.
+- [12-part product architecture](docs/PRODUCT_ARCHITECTURE.md) — canonical component register, four-layer architecture, implementation stages, repository mapping, dependencies, trust boundaries and Payment History Portability requirements.
 - [V1.0 release baseline](docs/RELEASE_V1.0.md) — delivered scope, route map, local acceptance record and versioning policy.
 
 

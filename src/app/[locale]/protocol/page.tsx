@@ -3,9 +3,9 @@ import {getLocale} from 'next-intl/server';
 import {ArrowUpRight,CheckCircle2,FileCheck2,Link2,ShieldCheck} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Badge} from '@/components/ui/badge';
-import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
-import {Alert,AlertDescription,AlertTitle} from '@/components/ui/alert';
+import {Badge} from '@/components/primitives';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
+import {Alert,AlertDescription,AlertTitle} from '@/components/primitives';
 
 export async function generateMetadata():Promise<Metadata>{
  const zh=(await getLocale())==='zh-CN';

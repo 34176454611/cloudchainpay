@@ -3,7 +3,7 @@ import {getLocale} from 'next-intl/server';
 import {ArrowUpRight,BookOpen,Braces,Code2,Database,FileCode2,Globe2,Package,ShieldCheck,Terminal,Webhook} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
 import {Link} from '@/i18n/navigation';
-import {Card,CardDescription,CardHeader,CardTitle} from '@/components/ui/card';
+import {Card,CardDescription,CardHeader,CardTitle} from '@/components/primitives';
 
 type Resource={id:string;title:string;desc:string;status:string;group:string;icon:typeof Code2;href:string};
 export async function generateMetadata():Promise<Metadata>{
