@@ -220,7 +220,7 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
       <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] lg:items-start">
         <div className="order-2 min-w-0 lg:order-1">
           <div className="story-steps divide-y divide-[var(--line)]">
-            {stages.map((item, i) => (
+            {stages.map((item) => (
               <article key={item.id} id={'pipeline-' + item.id} data-pipeline-stage={item.id} aria-labelledby={'pipeline-' + item.id + '-title'} className={'sstep min-w-0 py-12 lg:min-h-[54vh] lg:py-16 ' + (active === item.id ? 'sstep-active' : '')}>
                 <p className="font-mono text-[11px] font-bold tracking-[.16em] text-blue-700 dark:text-blue-300">{item.eyebrow}</p>
                 <h3 id={'pipeline-' + item.id + '-title'} className="mt-4 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{item.title}</h3>
