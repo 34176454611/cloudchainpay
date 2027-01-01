@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowDownToLine, Code2, RefreshCw, ShieldCheck, Wallet, Workflow } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle, Badge, Card, CardDescription, CardHeader, CardTitle } from '@/components/primitives';
 
 type Stage = {
   id: string; title: string; eyebrow: string; summary: string;
@@ -306,4 +308,34 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
       </div>
     </section>
   );
+}
+
+
+export function PaymentHistoryPortability({zh}:{zh:boolean}){
+ const items=zh?[
+  ['历史导出','将支付意图、收据、证据引用和订单关联信息导出为开放格式。',ArrowDownToLine],
+  ['历史导入','将备份导入兼容客户端或自建服务，避免锁定在单一平台。',RefreshCw],
+  ['自主备份','付款方与商户分别保存自己的业务记录、收据和恢复材料。',Wallet],
+  ['离线完整性验证','无需连接官方 API，即可检查已有收据的签名和内容完整性。',ShieldCheck],
+  ['独立链上查询','通过独立 RPC 或区块浏览器重新取得公开交易证据。',Workflow],
+  ['自托管历史','允许商户或第三方运行自己的历史索引与查询服务。',Workflow],
+  ['开放数据格式','公开、版本化的数据结构支持第三方实现与长期迁移。',Code2]
+ ]:[
+  ['Export','Export payment intents, receipts, evidence references and order bindings in an open format.',ArrowDownToLine],
+  ['Import','Restore backups in compatible clients or self-hosted services without platform lock-in.',RefreshCw],
+  ['Own backups','Payers and merchants retain their own business records, receipts and recovery material.',Wallet],
+  ['Offline integrity checks','Check receipt signatures and content integrity without calling the official API.',ShieldCheck],
+  ['Independent chain lookup','Retrieve public transaction evidence through independent RPC providers or explorers.',Workflow],
+  ['Self-hosted history','Run your own history index and query service as a merchant or third party.',Workflow],
+  ['Open data format','Versioned, documented schemas support independent implementations and long-term migration.',Code2]
+ ];
+ return <section className="border-y py-24 sm:py-28" style={{borderColor:'var(--line)',background:'color-mix(in srgb,var(--surface) 62%,var(--bg))'}} aria-labelledby="history-portability-title">
+  <div className="container">
+   <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
+    <div><Badge variant="secondary" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">{zh?'V1.0 强制验收目标':'V1.0 CORE REQUIREMENT'}</Badge><h2 id="history-portability-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'你的支付历史，始终属于你。':'Your payment history belongs to you.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'即使 CloudChainPay 官方平台停止运营，付款方和收款方仍可使用自己保存的数据、开放协议和公共区块链，恢复可恢复的历史并独立验证支付。':'If CloudChainPay stops operating, payers and merchants can still use their own records, open specifications and public blockchains to restore recoverable history and independently verify payments.'}</p><p className="muted mt-4 text-sm leading-7">{zh?'平台不应成为支付历史的唯一所有者、唯一存储位置或永久验证依赖。':'The platform must not be the sole owner, storage location or permanent verification dependency for payment history.'}</p><p className="muted mt-3 text-xs leading-6">{zh?'这是 V1.0 强制验收目标；各项工具只有完成实现和测试后才会标记为可用。':'This is a mandatory V1.0 acceptance target; individual tools will be marked available only after implementation and testing.'}</p><div className="mt-7 flex flex-wrap gap-2">{(zh?['导出','导入','备份','离线验证','独立链上查询','自托管','开放数据格式']:['Export','Import','Backup','Offline Verify','Independent Lookup','Self-hosted','Open Data Format']).map(x=><Badge key={x} variant="secondary">{x}</Badge>)}</div></div>
+    <div className="grid gap-3 sm:grid-cols-2">{items.map(([title,desc,Icon],i)=>{const I=Icon as typeof Wallet;return <Card key={title as string} className="h-full transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-lg"><CardHeader className="gap-3"><div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><I size={19}/></span><span className="text-xs font-mono text-[var(--muted)]">0{i+1}</span></div><CardTitle className="text-base">{title as string}</CardTitle><CardDescription>{desc as string}</CardDescription></CardHeader></Card>})}</div>
+   </div>
+   <Alert role="note" className="mt-8 border-amber-500/25 bg-amber-500/[.045]"><ShieldCheck size={17}/><AlertTitle><h3 className="font-semibold">{zh?'平台退出边界':'Platform shutdown boundary'}</h3></AlertTitle><AlertDescription><p className="leading-7">{zh?'公共链上交易仍可查询；已保存的收据可检查签名与完整性；订单与业务关系只有在付款方或商户保存了对应数据时才能恢复。未备份的私有数据库内容无法保证恢复。':'Public on-chain transfers remain queryable; saved receipts can be checked for signature and integrity; order/business relationships can only be restored when the payer or merchant retained the relevant data. Unbacked private database contents cannot be guaranteed recoverable.'}</p></AlertDescription></Alert>
+  </div>
+ </section>;
 }
