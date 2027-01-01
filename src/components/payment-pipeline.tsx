@@ -245,36 +245,36 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
 
         <aside className="pipeline-sticky order-1 z-10 lg:order-2 lg:sticky lg:top-24 lg:self-start" aria-label={zh ? '支付流程动态图与技术示例' : 'Payment flow diagram and technical examples'}>
           <div className="sv-frame overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_18px_55px_rgba(15,23,42,.07)]">
-            <div className="sv-diagram border-b border-[var(--line)] bg-[var(--accent-surface)] px-3 pb-3 pt-5 sm:px-5">
+            <div className="sv-diagram border-b border-[var(--line)] bg-[var(--surface)] px-3 pb-3 pt-5 sm:px-5">
               <svg className="dg block h-auto w-full" viewBox="0 0 612 240" role="img" aria-label={zh ? '五阶段支付流程：支付意图、链上转账、支付绑定、独立验证、可携带收据' : 'Five stages: Payment Intent, on-chain transfer, payment binding, independent verification and portable receipt'}>
                 <path className="link" d="M114 110 H132 M236 110 H254 M358 110 H376 M480 110 H498" fill="none" stroke="var(--line)" strokeWidth="1.5" />
                 <path className="flow f0" d="M114 110 H132 M236 110 H254 M358 110 H376 M480 110 H498" fill="none" stroke="#2563eb" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="5 9" />
                 <g className={'node' + (index === 0 ? ' active' : '')} transform="translate(10 54)">
                   <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><rect x="8" y="4" width="16" height="24" rx="2" /><path d="M12 11h8M12 16h8M12 21h5" /></g>
-                  <text x="52" y="74" textAnchor="middle">{zh ? '支付意图' : 'Intent'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '金额 · 资产 · 地址' : 'Amount · Asset · To'}</text>
+                  <text className={zh ? 'stage-id' : ''} x="52" y="72" textAnchor="middle">{zh ? 'payment-intent' : 'Intent'}</text><text className="sub" x="52" y="91" textAnchor="middle">{zh ? '（支付意图）' : 'Amount · Asset · To'}</text><text className="sub detail" x="52" y="108" textAnchor="middle">{zh ? '金额 · 资产 · 地址' : ''}</text>
                 </g>
                 <g className={'node' + (index === 1 ? ' active' : '')} transform="translate(132 54)">
                   <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M8 14h16l-4-4M28 22H12l4 4" /></g>
-                  <text x="52" y="74" textAnchor="middle">{zh ? '链上转账' : 'Transfer'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '网络 · 交易' : 'Network · Tx'}</text>
+                  <text className={zh ? 'stage-id' : ''} x="52" y="72" textAnchor="middle">{zh ? 'on-chain-transfer' : 'Transfer'}</text><text className="sub" x="52" y="91" textAnchor="middle">{zh ? '（链上转账）' : 'Network · Tx'}</text><text className="sub detail" x="52" y="108" textAnchor="middle">{zh ? '网络 · 交易' : ''}</text>
                 </g>
                 <g className={'node' + (index === 2 ? ' active' : '')} transform="translate(254 54)">
                   <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M14 22l8-8M11 18l-2 2a5 5 0 007 7l3-3M25 18l2-2a5 5 0 00-7-7l-3 3" /></g>
-                  <text x="52" y="74" textAnchor="middle">{zh ? '支付绑定' : 'Binding'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '意图 ↔ 转账' : 'Intent ↔ Tx'}</text>
+                  <text className={zh ? 'stage-id' : ''} x="52" y="72" textAnchor="middle">{zh ? 'payment-binding' : 'Binding'}</text><text className="sub" x="52" y="91" textAnchor="middle">{zh ? '（支付绑定）' : 'Intent ↔ Tx'}</text><text className="sub detail" x="52" y="108" textAnchor="middle">{zh ? '意图 ↔ 转账' : ''}</text>
                 </g>
                 <g className={'node' + (index === 3 ? ' active' : '')} transform="translate(376 54)">
                   <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><circle cx="16" cy="16" r="10" /><path d="M24 24l8 8M12 16l3 3 5-5" /></g>
-                  <text x="52" y="74" textAnchor="middle">{zh ? '独立验证' : 'Verify'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '公开证据 · 规则' : 'Evidence · Rules'}</text>
+                  <text className={zh ? 'stage-id' : ''} x="52" y="72" textAnchor="middle">{zh ? 'independent-verification' : 'Verify'}</text><text className="sub" x="52" y="91" textAnchor="middle">{zh ? '（独立验证）' : 'Evidence · Rules'}</text><text className="sub detail" x="52" y="108" textAnchor="middle">{zh ? '公开证据 · 规则' : ''}</text>
                 </g>
                 <g className={'node' + (index === 4 ? ' active' : '')} transform="translate(498 54)">
                   <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M8 4h16v24l-4-2.4-4 2.4-4-2.4-4 2.4z" /><path d="M13 15l3 3 5-6" /></g>
-                  <text x="52" y="74" textAnchor="middle">{zh ? '支付收据' : 'Receipt'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '可携带 · 完整性' : 'Portable · Integrity'}</text>
+                  <text className={zh ? 'stage-id' : ''} x="52" y="72" textAnchor="middle">{zh ? 'payment-receipt' : 'Receipt'}</text><text className="sub" x="52" y="91" textAnchor="middle">{zh ? '（可移植收据）' : 'Portable · Integrity'}</text><text className="sub detail" x="52" y="108" textAnchor="middle">{zh ? '可携带 · 完整性' : ''}</text>
                 </g>
                 <text x="8" y="22" className="lbl">ILLUSTRATIVE</text><text x="604" y="228" textAnchor="end" className="lbl">PAY-DEMO-001</text>
               </svg>
             </div>
 
             <div className="sv-code bg-[var(--surface)]">
-              <div className="sv-tabs flex gap-1 overflow-x-auto border-b border-[var(--line)] bg-[var(--bg)] px-3 pt-2" role="tablist" aria-label={zh ? '技术示例阶段' : 'Technical example stages'}>
+              <div className="sv-tabs flex gap-1 overflow-x-auto border-b border-[var(--line)] bg-[var(--surface)] px-3 pt-2" role="tablist" aria-label={zh ? '技术示例阶段' : 'Technical example stages'}>
                 {stages.map((item, i) => (
                   <button key={item.id} type="button" role="tab" aria-selected={index === i} id={'pipeline-code-tab-' + item.id} tabIndex={index === i ? 0 : -1}
                     className={'sv-tab shrink-0 border-b-2 px-3 py-3 text-[10px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ' + (index === i ? 'border-blue-600 bg-[var(--surface)] text-[var(--fg)]' : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]')}
