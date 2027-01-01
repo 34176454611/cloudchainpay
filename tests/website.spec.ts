@@ -38,7 +38,7 @@ test('homepage removes redundant playground and product catalogue and synchroniz
   await page.goto('/');
   await expect(page.locator('#scenario')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Three user-facing products. One open payment verification stack.'})).toHaveCount(0);
-  const pipeline=page.getByRole('region',{name:'END-TO-END PAYMENT PIPELINE'});
+  const pipeline=page.locator('section[aria-labelledby="payment-pipeline-title"]');
   const visual=pipeline.locator('.pipeline-sticky');
   await expect(visual).toHaveCSS('position','sticky');
   for(const [id,title] of [['intent','Payment Intent'],['transfer','On-chain Transfer'],['evidence','Payment Binding & Registry'],['verify','Independent Verification'],['receipt','Portable Receipt']]){
@@ -57,7 +57,7 @@ test('homepage removes redundant playground and product catalogue and synchroniz
   await page.goto('/zh-CN/');
   await expect(page.locator('#scenario')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'三个面向用户的产品，共用一个开放支付验证底座。'})).toHaveCount(0);
-  const pipelineZh=page.getByRole('region',{name:'端到端支付流程'});
+  const pipelineZh=page.locator('section[aria-labelledby="payment-pipeline-title"]');
   await expect(pipelineZh.getByText('示意结构 · 非正式 Schema / API 响应')).toHaveCount(5);
   await expect(pipelineZh.getByText(/不将 Ed25519 表述为 Receipt 签名算法/)).toBeVisible();
   await expect(pipelineZh.getByText(/完整生产级收据签发和独立验证服务仍在建设中/)).toBeVisible();
