@@ -274,7 +274,7 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
             <div className="sv-code bg-[var(--surface)]">
               <div className="sv-tabs flex gap-1 overflow-x-auto border-b border-[var(--line)] bg-[var(--bg)] px-3 pt-2" role="tablist" aria-label={zh ? '技术示例阶段' : 'Technical example stages'}>
                 {stages.map((item, i) => (
-                  <button key={item.id} type="button" role="tab" aria-selected={index === i} aria-controls={'pipeline-code-panel-' + item.id} id={'pipeline-code-tab-' + item.id} tabIndex={index === i ? 0 : -1}
+                  <button key={item.id} type="button" role="tab" aria-selected={index === i} id={'pipeline-code-tab-' + item.id} tabIndex={index === i ? 0 : -1}
                     className={'sv-tab shrink-0 border-b-2 px-3 py-3 text-[10px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ' + (index === i ? 'border-blue-600 bg-[var(--surface)] text-[var(--fg)]' : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]')}
                     onClick={() => activate(item.id)}
                     onKeyDown={(event) => {
