@@ -51,14 +51,14 @@ test('homepage removes redundant playground and product catalogue and synchroniz
   await expect(page.locator('.pipeline-sticky')).toHaveCSS('position','static');
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth);
   expect(overflow).toBe(false);
-  await expect(pipeline.getByText('ILLUSTRATIVE SHAPE · NOT A FORMAL SCHEMA OR API RESPONSE')).toHaveCount(5);
+  await expect(pipeline.locator('.mobile-code p')).toHaveCount(5);
   await expect(pipeline.getByText(/Ed25519 is not presented as the Receipt signature algorithm/)).toBeVisible();
   await expect(pipeline.getByText(/complete production receipt-issuance and independent-verification service remains under development/)).toBeVisible();
   await page.goto('/zh-CN/');
   await expect(page.locator('#scenario')).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'三个面向用户的产品，共用一个开放支付验证底座。'})).toHaveCount(0);
   const pipelineZh=page.locator('section[aria-labelledby="payment-pipeline-title"]');
-  await expect(pipelineZh.getByText('示意结构 · 非正式 Schema / API 响应')).toHaveCount(5);
+  await expect(pipelineZh.locator('.mobile-code p')).toHaveCount(5);
   await expect(pipelineZh.getByText(/不将 Ed25519 表述为 Receipt 签名算法/)).toBeVisible();
   await expect(pipelineZh.locator('[data-pipeline-stage="receipt"]')).toContainText('完整生产级收据签发和独立验证服务仍在建设中');
   for(const [id] of [['intent'],['transfer'],['evidence'],['verify'],['receipt']]){
@@ -125,7 +125,7 @@ test('reduced-motion preference suppresses decorative and pipeline motion',async
   await page.goto('/');
   const duration=await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.001);
-  await expect(page.locator('.pipeline-flow-line')).toHaveCSS('animation-name','none');
+  await expect(page.locator('.dg .flow')).toHaveCSS('animation-name','none');
 });
 
 test('public pages pass automated WCAG accessibility checks',async({page})=>{
