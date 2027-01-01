@@ -2,8 +2,8 @@
   "nav": {
     "platform": "Products",
     "developers": "Developers",
-    "ecosystem": "Protocol",
-    "docs": "Documentation",
+    "ecosystem": "Protocol & Ecosystem",
+    "docs": "Docs",
     "getStarted": "Get started",
     "switchLanguage": "Switch language",
     "toggleTheme": "Toggle color theme",
@@ -69,21 +69,11 @@
     "copyright": "© 2026 CloudChainPay. Open infrastructure, verifiable by design."
   },
   "productsPage": {
-    "eyebrow": "PRODUCTS",
-    "title": "Payment infrastructure, from integration to proof.",
-    "intro": "A modular stack for merchants and developers. Each component has a clear role; the protocol remains the source of portable verification rules.",
-    "apiTitle": "CloudChainPay API",
-    "apiDesc": "A merchant-facing API for onboarding, payment intents, payment status and receipt workflows. The current MVP is under active development; production availability is not yet claimed.",
-    "portalTitle": "Merchant Portal",
-    "portalDesc": "A separate merchant interface for identity, API keys, payment intents and receipts. The portal is an operational interface, not a custodian of merchant funds.",
-    "p2pTitle": "P2P Payments",
-    "p2pDesc": "A planned peer-to-peer payment experience designed to help bootstrap adoption while preserving user-to-user settlement. This is a roadmap item, not a launched product.",
-    "statusAvailable": "In development",
-    "statusPlanned": "Planned",
-    "noteTitle": "Non-custodial by design",
-    "note": "CloudChainPay is designed to coordinate payment evidence, not take custody of user assets. Actual verification coverage depends on the supported networks and released verifier implementations.",
+    "eyebrow": "PRODUCT ARCHITECTURE",
+    "title": "Twelve ecosystem capabilities for open payment verification.",
+    "intro": "CloudChainPay separates user-facing products, developer tooling, open protocol capabilities and network infrastructure. The 12 components are responsibility boundaries, not 12 repositories or microservices.",
     "metaTitle": "Products",
-    "metaDescription": "Explore CloudChainPay API, Merchant Portal and planned P2P payment components."
+    "metaDescription": "Explore the 12 CloudChainPay ecosystem components across four architectural layers."
   },
   "protocolPage": {
     "eyebrow": "OPEN PROTOCOL",
@@ -104,29 +94,10 @@
     "repository": "Protocol repository"
   },
   "developersPage": {
-    "eyebrow": "DEVELOPERS",
-    "title": "Build with open payment primitives.",
-    "intro": "Explore the API, protocol specifications and implementation repositories. Integrations should be explicit about network support, verification assumptions and operational dependencies.",
-    "apiTitle": "API repository",
-    "apiDesc": "FastAPI MVP for merchant identity, payment intents, chain observations and portable receipts. Active implementation is on the develop branch.",
-    "protocolTitle": "Protocol specifications",
-    "protocolDesc": "Inspect payment intent and receipt schemas, registry decisions and verifier rules.",
-    "portalTitle": "Merchant Portal",
-    "portalDesc": "Vue 3 and Spring Boot merchant portal. Active MVP work is on develop; the portal delegates payment state and verification to the core API.",
-    "quickstartTitle": "Integration sequence",
-    "step1": "Register a merchant and complete its domain identity challenge.",
-    "step2": "Create an API key after merchant activation.",
-    "step3": "Create a payment intent and present the supported network and asset details.",
-    "step4": "Verify payment evidence and issue a portable receipt when supported.",
-    "caution": "The API currently returns INDETERMINATE for production payment verification while candidate profiles, RPC source independence and finality policies remain unresolved. Domain-control verification is not full merchant identity verification. Check the active develop branches and implementation-status documents before integrating.",
+    "eyebrow": "DEVELOPER CENTER",
+    "title": "Build payment capabilities on open contracts.",
+    "intro": "Developer resources are organized around protocol, verifier and API contracts. Public specifications should precede service implementations.",
     "metaTitle": "Developers",
-    "metaDescription": "Explore CloudChainPay API, protocol specifications and merchant integration repositories.",
-    "docsTitle": "Integration guides and specifications",
-    "integrationGuide": "Merchant integration guide",
-    "statusGuide": "API implementation status",
-    "securityGuide": "API security boundaries",
-    "protocolSchemas": "Protocol schemas",
-    "localApiTitle": "Local OpenAPI reference",
-    "localApiDesc": "After starting the API Docker Compose stack, inspect the generated OpenAPI reference locally at"
+    "metaDescription": "CloudChainPay protocol, API contracts, independent verification and third-party integration resources."
   }
 }

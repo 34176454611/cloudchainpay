@@ -65,7 +65,7 @@ jobs:
       - name: Smoke test all public routes in both locales
         run: |
           set -eu
-          for route in / /products /protocol /developers /about /security /roadmap; do
+          for route in / /products /docs /docs/payment-evidence-flow /protocol /developers /about /security /roadmap; do
             curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001${route}" -o /tmp/website-en.html
             grep -qi 'CloudChainPay' /tmp/website-en.html
             curl --silent --show-error --fail --location --retry 10 --retry-delay 2 "http://127.0.0.1:3001/zh-CN${route}" -o /tmp/website-zh.html
