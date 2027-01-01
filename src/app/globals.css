@@ -50,3 +50,54 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 h1,h2,h3,h4,h5,h6{ text-wrap:balance }
 p,li,dd{ text-wrap:pretty }
 .ccp-hv-copy b,.ccp-hv-copy small,.ccp-hv-footer{overflow-wrap:anywhere}
+
+
+/* Reference scroll-pipeline layout and restrained blue page atmosphere. */
+html:not(.dark) body{
+  background:linear-gradient(180deg,#fbfdff 0%,#ffffff 42%,#fbfcff 100%);
+}
+.dark body{
+  background:linear-gradient(180deg,#0a1220 0%,#080d18 48%,#0a1220 100%);
+}
+.sstep{
+  min-width:0;
+  padding-left:26px;
+  border-left:2px solid transparent;
+  opacity:.62;
+  transition:opacity .3s ease,border-color .3s ease;
+}
+.sstep.sstep-active{
+  opacity:1;
+  border-left-color:#2563eb;
+}
+@media(min-width:1024px){
+  .sstep{min-height:48vh;padding-top:44px;padding-bottom:44px}
+  .sstep:first-child{padding-top:0}
+}
+.sv-frame{background:var(--surface)}
+.sv-diagram{background:var(--accent-surface)}
+.dg .link{fill:none;stroke:var(--line);stroke-width:1.5}
+.dg .flow{
+  fill:none;stroke:#2563eb;stroke-width:1.8;stroke-linecap:round;
+  stroke-dasharray:5 9;animation:ccp-reference-flow 1.3s linear infinite;
+}
+.dg .node rect{
+  fill:var(--surface);stroke:var(--line);stroke-width:1.4;
+  transition:stroke .25s ease,fill .25s ease;
+}
+.dg .node.active rect{stroke:#2563eb;stroke-width:2;fill:var(--accent-surface)}
+.dg .node text{font-family:inherit;font-size:13px;font-weight:650;fill:var(--fg)}
+.dg .node .sub{font-size:10px;font-weight:500;fill:var(--muted)}
+.dg .node .ic{fill:none;stroke:#2563eb;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dg .lbl{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.05em;fill:var(--muted)}
+.sv-tab{white-space:nowrap}
+@keyframes ccp-reference-flow{to{stroke-dashoffset:-28}}
+@media(max-width:1023px){
+  .sstep{padding:28px 20px;opacity:1;border-left-color:transparent}
+  .sstep.sstep-active{border-left-color:transparent}
+  .pipeline-sticky{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .dg .flow{animation:none;stroke-dasharray:none}
+  .sstep{transition:none}
+}
