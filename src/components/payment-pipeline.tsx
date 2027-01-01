@@ -1,66 +1,314 @@
 'use client';
-import {useEffect,useMemo,useState} from 'react';
-import {ArrowDownToLine,ArrowRight,CheckCircle2,Code2,Database,ShieldCheck,Wallet,Workflow,RefreshCw} from 'lucide-react';
-import {Badge,Card,CardContent,CardDescription,CardHeader,CardTitle,Alert,AlertDescription,AlertTitle} from '@/components/primitives';
 
-type Stage={id:string;title:string;short:string;summary:string;input:string;checks:string[];output:string;code:string;log:string;visual:string};
-export function PaymentPipeline({zh}:{zh:boolean}){
- const stages=useMemo<Stage[]>(()=>zh?[
- {id:'intent',title:'支付意图',short:'Intent',summary:'先声明这笔支付应该满足什么条件，形成可被后续阶段共同引用的结构化约定。',input:'商户身份、Payment ID、Registry Namespace、订单关联承诺、目标网络、资产标识、精确金额、收款地址与有效期。',checks:['字段完整、格式有效且金额精度明确','Payment ID 在指定 Registry Namespace 范围内唯一','网络、资产合约、收款地址及订单关联承诺均有明确规则'],output:'结构化 Payment Intent；它描述应满足的条件，不是付款证明。',code:'PaymentIntent { merchant, order, chain, asset, amount, recipient, expiresAt }',log:'Intent created · awaiting payer action',visual:'商户声明付款条件，等待付款方钱包执行。'},
- {id:'transfer',title:'链上转账',short:'Transfer',summary:'付款方通过自己的钱包向商户地址直接转账，资金不经过 CloudChainPay 托管。',input:'由付款方签名并广播的公共链交易，包含交易哈希、发送方、接收方和资产转移。',checks:['交易发生在 Intent 指定的网络','接收地址与目标资产正确','实际转账数量从链上事件解析，而非客户端自报'],output:'公共区块链上的交易哈希和转账事件。',code:'Transaction { chainId, txHash, from, to, token, rawAmount }',log:'Wallet broadcast · transaction submitted',visual:'钱包签名并广播交易，链上网络负责结算。'},
- {id:'evidence',title:'支付绑定与证据登记',short:'Binding',summary:'将商户授权的 Payment Intent 与具体链上转账建立可检查的关联，并保留证据位置与来源信息。',input:'Payment Intent、交易回执、区块哈希、事件日志、Token 合约、交易状态及来源信息。',checks:['核对目标网络、规范链及交易执行状态','核对 Transfer 事件、Token 合约、收款方和精确数量','检查订单关联承诺、重复认领规则与最终性信息','Registry 记录商户授权声明，不充当外部链转账预言机'],output:'Payment Binding 关联及其证据引用；Registry claim 仅记录商户授权声明。',code:'Binding { paymentId, transactionLocator, orderCommitment, evidenceRefs[] }',log:'Binding model · Registry claim recorded as merchant assertion',visual:'将支付意图与转账证据关联；Registry 记录声明，不替代链上验证。'},
- {id:'verify',title:'独立验证',short:'Verify',summary:'独立验证器将支付意图与链上证据逐项比对，并对不确定性采取保守处理。',input:'Payment Intent、证据集合、版本化验证规则、网络配置、最终性策略与独立数据源。',checks:['网络、资产、收款方、金额和订单绑定一致','检查唯一性、有效期、确认数与链重组','证据不足或数据源冲突返回 INDETERMINATE'],output:'VERIFIED、INVALID 或 INDETERMINATE，并附可解释的检查结果。',code:'Verification { status, ruleVersion, checks[], evidenceRefs[] }',log:'Rules evaluated · result is independently reproducible',visual:'验证器执行确定性规则，不把平台状态当作事实。'},
- {id:'receipt',title:'可移植收据',short:'Receipt',summary:'Protocol 定义了可携带 Payment Receipt 的结构与验证目标，包含支付标识、支付关联信息、交易定位、证据清单及完整性材料。现有仓库包含收据完整性规范与参考组件；完整生产级收据签发和独立验证服务仍在建设中。',input:'Payment ID、Payment Intent 关联信息、交易/区块证据引用、协议版本及收据完整性材料。',checks:['收据结构、编码和版本遵循对应协议版本','区分收据完整性检查与 Payment Intent 的 Ed25519 商户签名；不将 Ed25519 表述为 Receipt 签名算法','设计目标是允许第三方重新取得并核验链上证据'],output:'协议定义的可携带收据结构；当前具备规范与参考组件，完整生产级签发及独立验证能力仍在建设中。',code:'PortableReceipt { version, intentRef, evidenceRefs[], verification, integrity }',log:'Receipt design target · integrity check · independent chain re-check',visual:'收据设计为可脱离原平台保存；第三方可使用兼容工具和可获取的链上证据重新检查，实际结论取决于证据与验证条件。'}
- ]:[
- {id:'intent',title:'Payment Intent',short:'Intent',summary:'Declare the conditions this payment is expected to satisfy in a structured, reusable form.',input:'Merchant identity, Payment ID, Registry Namespace, order commitment, target network, asset, exact amount, recipient and expiry.',checks:['Required fields and amount precision are explicit','Payment ID is unique within its designated Registry Namespace','Network, asset contract, recipient and order-commitment rules are explicit'],output:'A structured Payment Intent—not proof that payment occurred.',code:'PaymentIntent { merchant, order, chain, asset, amount, recipient, expiresAt }',log:'Intent created · awaiting payer action',visual:'Merchant declares the payment conditions before settlement.'},
- {id:'transfer',title:'On-chain Transfer',short:'Transfer',summary:'The payer signs and broadcasts a transfer from their own wallet directly to the merchant.',input:'A payer-authorized public-chain transaction with a hash, sender, recipient and asset movement.',checks:['Transaction is on the network named by the Intent','Recipient and asset are correct','Actual transferred amount is parsed from chain events, not client claims'],output:'A public transaction hash and transfer event.',code:'Transaction { chainId, txHash, from, to, token, rawAmount }',log:'Wallet broadcast · transaction submitted',visual:'The wallet signs and broadcasts; the blockchain settles.'},
- {id:'evidence',title:'Payment Binding & Registry',short:'Binding',summary:'Create an inspectable link between the merchant-authorized Payment Intent and a specific on-chain transfer, retaining evidence location and provenance.',input:'Payment Intent, transaction receipt, block hash, event logs, token contract, execution status and source metadata.',checks:['Check target network, canonical chain and transaction execution status','Check Transfer event, token contract, recipient and exact amount','Check order commitment, duplicate-claim rules and finality data','The Registry records a merchant-authorized claim; it is not an oracle for external transfers'],output:'A Payment Binding and its evidence references; a Registry claim records only the merchant-authorized assertion.',code:'Binding { paymentId, transactionLocator, orderCommitment, evidenceRefs[] }',log:'Binding model · Registry claim recorded as merchant assertion',visual:'Bind the Intent to transfer evidence; the Registry records a claim, not chain truth.'},
- {id:'verify',title:'Independent Verification',short:'Verify',summary:'An independent verifier compares the Intent with chain evidence and treats uncertainty conservatively.',input:'Payment Intent, evidence bundle, versioned rules, network configuration, finality policy and independent sources.',checks:['Network, asset, recipient, amount and order binding match','Uniqueness, expiry, confirmations and reorgs are checked','Insufficient evidence or source conflicts return INDETERMINATE'],output:'VERIFIED, INVALID or INDETERMINATE with explainable checks.',code:'Verification { status, ruleVersion, checks[], evidenceRefs[] }',log:'Rules evaluated · result is independently reproducible',visual:'A verifier executes deterministic rules instead of trusting platform status.'},
- {id:'receipt',title:'Portable Receipt',short:'Receipt',summary:'The Protocol defines the structure and verification goals for a portable Payment Receipt, including payment identity, Intent linkage, transaction location, evidence manifest and integrity material. The repository includes receipt-integrity specifications and reference components; a complete production receipt-issuance and independent-verification service remains under development.',input:'Payment ID, Payment Intent references, transaction/block evidence references, protocol version and receipt-integrity material.',checks:['The receipt structure, encoding and version follow the applicable protocol version','Receipt integrity checks are distinct from the Ed25519 merchant signature on the Payment Intent; Ed25519 is not presented as the Receipt signature algorithm','The design allows third parties to retrieve and re-check chain evidence'],output:'A protocol-defined portable receipt structure; specifications and reference components exist, while complete production issuance and independent verification remain under development.',code:'PortableReceipt { version, intentRef, evidenceRefs[], verification, integrity }',log:'Receipt design target · integrity check · independent chain re-check',visual:'The receipt is designed to be retained outside the platform; third parties can re-check it with compatible tools and available chain evidence, subject to evidence and verification conditions.'}
- ],[zh]);
- const [active,setActive]=useState('intent');
- useEffect(()=>{const nodes=Array.from(document.querySelectorAll<HTMLElement>('[data-pipeline-stage]'));if(!nodes.length)return;let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const marker=window.innerHeight*0.42;let current=nodes[0];let distance=Infinity;for(const node of nodes){const rect=node.getBoundingClientRect();const d=marker<rect.top?rect.top-marker:marker>rect.bottom?marker-rect.bottom:0;if(d<distance){distance=d;current=node}}const id=current.dataset.pipelineStage;if(id)setActive(id)})};update();window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',update);window.removeEventListener('resize',update)}},[]);
- const index=stages.findIndex(s=>s.id===active),stage=stages[index]||stages[0];
- const icons=[Wallet,ArrowRight,Database,ShieldCheck,ArrowDownToLine];
- return <section className="container py-24 sm:py-28" aria-label={zh?'端到端支付流程':'END-TO-END PAYMENT PIPELINE'} aria-labelledby="payment-pipeline-title">
-  <div className="max-w-4xl"><p className="v1-kicker">{zh?'端到端支付流程':'END-TO-END PAYMENT PIPELINE'}</p><h2 id="payment-pipeline-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'从支付意图到可独立验证的收据':'From payment intent to an independently verifiable receipt.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'五个连续阶段，展示支付意图、链上转账、支付绑定与 Registry 声明、独立验证和可携带收据如何衔接。验证结果应依据协议规则与可检查的链上证据得出，而不应仅将 CloudChainPay API 的单方面状态视为最终事实。':'Five connected stages show how Payment Intent, on-chain transfer, payment binding and Registry claims, independent verification and portable receipts fit together. Verification should rely on protocol rules and inspectable chain evidence—not treat a CloudChainPay API status as the final authority.'}</p></div>
-  <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(390px,.9fr)] lg:items-start">
-  <div className="order-2 min-w-0 divide-y divide-[var(--line)] lg:order-1">{stages.map((s,i)=>{const Icon=icons[i];return <article key={s.id} id={`pipeline-${s.id}`} data-pipeline-stage={s.id} className="grid min-h-[58vh] scroll-mt-28 items-stretch gap-8 py-12 lg:grid-cols-[minmax(220px,.72fr)_minmax(0,1.28fr)] lg:py-16" aria-labelledby={`pipeline-${s.id}-title`}><div><p className="font-mono text-xs font-bold tracking-[.16em] text-blue-700 dark:text-blue-300">STAGE 0{i+1} / 05</p><div className="mt-5 grid size-14 place-items-center rounded-2xl border border-blue-500/20 bg-blue-500/[.07] text-blue-700 dark:text-blue-300"><Icon size={25}/></div><h3 id={`pipeline-${s.id}-title`} className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">{s.title}</h3><p className="muted mt-3 max-w-xl text-sm leading-7">{s.summary}</p><div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-3 py-1.5 text-[10px] font-semibold text-[var(--muted)]"><span className={`size-1.5 rounded-full ${active===s.id?'bg-blue-600':'bg-[var(--line)]'}`}/>{active===s.id?(zh?'当前可视化阶段':'VISUALIZED ABOVE'):(zh?'滚动查看此阶段':'SCROLL TO ACTIVATE')}</div></div><div className="grid auto-rows-fr gap-4 sm:grid-cols-2"><div className="h-full min-h-[220px] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6"><p className="text-xs font-bold tracking-[.1em] text-[var(--muted)]">{zh?'输入':'INPUT'}</p><p className="mt-3 text-sm leading-7">{s.input}</p><p className="mt-6 text-[10px] font-bold tracking-[.14em] text-[var(--muted)]">{zh?'输出':'OUTPUT'}</p><p className="mt-3 text-sm leading-7">{s.output}</p></div><div className="h-full min-h-[220px] rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6"><p className="text-xs font-bold tracking-[.1em] text-[var(--muted)]">{zh?'关键检查':'KEY CHECKS'}</p><ul className="mt-3 space-y-3">{s.checks.map(check=><li key={check} className="flex items-start gap-2 text-sm leading-6"><CheckCircle2 size={15} className="mt-1 shrink-0 text-emerald-600"/><span>{check}</span></li>)}</ul><div className="mt-5 rounded-xl bg-[var(--bg)] p-3"><p className="text-[10px] font-bold tracking-[.1em] text-[var(--muted)]">{zh?'示意结构 · 非正式 Schema / API 响应':'ILLUSTRATIVE SHAPE · NOT A FORMAL SCHEMA OR API RESPONSE'}</p><code className="mt-2 block break-words text-xs leading-6">{s.code}</code></div></div></div></article>})}</div>
-  <div className="pipeline-sticky order-1 z-0 lg:order-2 lg:sticky lg:top-24 lg:self-start"><Card className="overflow-hidden border-[var(--line)] shadow-2xl shadow-slate-950/[.08]"><div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-4 sm:px-7"><div><div className="flex items-center gap-2"><Workflow size={17}/><h3 className="text-sm font-semibold">{zh?'交互式支付管道':'Interactive payment pipeline'}</h3><Badge variant="secondary">{zh?'滚动驱动演示':'SCROLL-DRIVEN DEMO'}</Badge></div><p className="muted mt-1 text-xs">{zh?'滚动浏览五个阶段，可视化将根据当前阅读位置同步切换。':'Scroll through the five stages; the visual updates in sync.'}</p></div><div className="font-mono text-xs text-blue-700 dark:text-blue-300">{'0'+(index+1)} / 05</div></div>
-   <CardContent className="grid gap-5 p-5 sm:p-7 lg:grid-cols-[1.2fr_.8fr]"><div className="relative min-h-[210px] overflow-hidden rounded-2xl border border-[var(--line)] bg-[linear-gradient(135deg,var(--surface),var(--accent-surface))] p-4 sm:min-h-[220px] sm:p-6"><div className="absolute inset-0 opacity-40" style={{backgroundImage:'linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px)',backgroundSize:'28px 28px'}}/><div className="relative z-10 hidden h-full min-h-[170px] w-full sm:block"><svg viewBox="0 0 600 170" role="img" aria-label={zh?'五阶段支付证据流示意图':'Five-stage payment evidence flow diagram'} className="h-full min-h-[170px] w-full"><defs><linearGradient id="pipelineLine" x1="0" x2="1"><stop offset="0" stopColor="#2563eb"/><stop offset="1" stopColor="#10b981"/></linearGradient></defs><path d="M60 84 H540" fill="none" stroke="var(--line)" strokeWidth="5" strokeLinecap="round"/><path d="M60 84 H540" fill="none" stroke="url(#pipelineLine)" strokeWidth="3" strokeDasharray="10 12" className="pipeline-flow-line"/>{stages.map((s,i)=>{const x=60+i*120,selected=i===index;return <g key={s.id}><circle cx={x} cy="84" r={selected?29:22} fill={selected?'#2563eb':'var(--surface)'} stroke={selected?'#2563eb':'var(--line)'} strokeWidth="3"/><text x={x} y="89" textAnchor="middle" fontSize="14" fontWeight="700" fill={selected?'#fff':'var(--fg)'}>{'0'+(i+1)}</text><text x={x} y="132" textAnchor="middle" fontSize={zh?14:12} fill="var(--fg)">{zh?['意图','转账','绑定','验证','收据'][i]:['Intent','Transfer','Bind','Verify','Receipt'][i]}</text>{selected?<circle cx={x} cy="84" r="36" fill="none" stroke="#2563eb" strokeOpacity=".35" strokeWidth="2" className="pipeline-active-ring"/>:null}</g>})}</svg><div className="relative z-10 mt-1 flex items-center justify-between text-[9px] font-semibold tracking-[.14em] text-[var(--muted)]"><span>PAYMENT CONDITIONS</span><span>INDEPENDENT EVIDENCE</span></div></div><div role="img" aria-label={zh?'五阶段支付证据流示意图':'Five-stage payment evidence flow diagram'} className="relative z-10 grid min-h-[170px] grid-cols-5 items-center gap-1 sm:hidden"><div className="pipeline-mobile-line absolute left-[10%] right-[10%] top-1/2 h-0.5 -translate-y-1/2 rounded-full"/>{stages.map((s,i)=><div key={s.id} className="relative z-10 flex min-w-0 flex-col items-center gap-2"><span className={`grid size-8 place-items-center rounded-full border-2 text-xs font-bold ${i===index?'border-blue-600 bg-blue-600 text-white':'border-[var(--line)] bg-[var(--surface)] text-[var(--fg)]'}`}>{'0'+(i+1)}</span><span className="max-w-full break-words text-center text-[9px] font-semibold leading-tight">{zh?['意图','转账','证据','验证','收据'][i]:['Intent','Transfer','Evidence','Verify','Receipt'][i]}</span></div>)}</div></div>
-    <div className="flex min-w-0 flex-col justify-between gap-3"><div><div className="flex items-center gap-2"><span className="font-mono text-xs text-blue-700 dark:text-blue-300">STEP 0{index+1}</span><Badge variant="outline">{stage.short}</Badge></div><h4 className="mt-3 text-xl font-semibold tracking-tight sm:text-2xl" aria-live="polite">{stage.title}</h4><p className="muted mt-2 text-sm leading-6">{stage.visual}</p></div><div className="rounded-xl border border-[var(--line)] bg-[var(--bg)] p-3"><p className="text-[9px] font-bold tracking-[.14em] text-[var(--muted)]">{zh?'当前阶段数据':'CURRENT STAGE DATA'}</p><p className="mt-2 break-words font-mono text-xs leading-6">{stage.code}</p><div className="mt-3 flex items-center gap-2 text-xs leading-5 text-emerald-600"><span className="size-1.5 rounded-full bg-emerald-500"/>{stage.log}</div></div></div></CardContent>
-   <div className="flex flex-wrap items-center gap-2 border-t border-[var(--line)] px-5 py-3 sm:px-7">{stages.map((s,i)=><span key={s.id} className={`h-1.5 flex-1 rounded-full ${i<=index?'bg-blue-600':'bg-[var(--line)]'}`}/>)}</div>
-  </Card></div>
-  </div>
-  <p className="muted mt-8 max-w-4xl text-xs leading-6">{zh?'说明：当前为概念演示，示例结构不是正式协议 Schema 或实际 API 响应，不连接实时 RPC，也不生成真实收据。Payment Intent 的 Ed25519 商户签名，与 Receipt 完整性检查及链上交易真实性验证是不同的任务。':'Note: This is an illustrative demo. The example shapes are not formal protocol schemas or actual API responses; no live RPC is queried and no real receipt is issued. The Ed25519 merchant signature on a Payment Intent, Receipt integrity checks and verification of on-chain transaction truth are distinct tasks.'}</p>
- </section>;
+import { useEffect, useMemo, useState } from 'react';
+
+type Stage = {
+  id: string; title: string; eyebrow: string; summary: string;
+  points: string[]; codeTitle: string; code: string; visualTitle: string;
+};
+
+const sample = (lines: string[]) => lines.join('\n');
+
+function buildStages(zh: boolean): Stage[] {
+  const shared = [
+    {
+      id: 'intent',
+      title: zh ? '商户定义支付条件。' : 'The merchant defines the payment conditions.',
+      eyebrow: zh ? '01 · 创建支付意图' : '01 · CREATE PAYMENT INTENT',
+      summary: zh
+        ? '商户通过自己的业务系统创建并授权 Payment Intent（支付意图），明确支付义务及其约束条件。它描述商户期望收到什么资产、在哪条网络上完成支付，以及如何识别对应订单；支付意图本身不是付款证明。'
+        : 'The merchant creates and authorizes a Payment Intent in its own business system. It defines the asset, network, recipient and order relationship expected for the obligation. An Intent describes what should be paid; it is not proof that payment occurred.',
+      points: zh ? [
+        'Merchant Identity：商户身份及授权关系。',
+        'Payment ID：标识一笔支付义务，在指定 Registry Namespace 范围内唯一。',
+        'Asset Reference：明确网络与资产身份，不能只依赖 USDC、USDT 等资产简称。',
+        'Recipient & Amount：指定预期收款方与精确金额。',
+        'Order Commitment：按协议规则形成订单关联承诺，而非仅凭普通订单号文本。',
+      ] : [
+        'Merchant Identity: merchant identity and authorization relationship.',
+        'Payment ID: unique within its designated Registry Namespace.',
+        'Asset Reference: identifies the network and asset, not merely a ticker such as USDC or USDT.',
+        'Recipient & Amount: specifies the expected recipient and exact amount.',
+        'Order Commitment: binds the order under protocol rules, not plain order-number text alone.',
+      ],
+      codeTitle: 'payment-intent · illustrative shape',
+      code: sample([
+        '{','  "type": "PAYMENT_INTENT",','  "mode": "ILLUSTRATIVE",','  "merchant_id": "MERCHANT-DEMO",','  "payment_id": "PAY-DEMO-001",',
+        '  "payment_conditions": {','    "network": "NETWORK-REF-DEMO",','    "asset": "ASSET-REF-DEMO",','    "amount": "19.00",','    "recipient": "RECIPIENT-DEMO"','  },',
+        '  "order_commitment": "COMMITMENT-DEMO",','  "merchant_signature": {','    "algorithm": "Ed25519",','    "purpose": "AUTHENTICATE_PAYMENT_INTENT"','  }','}'
+      ]),
+      visualTitle: zh ? '商户授权一组明确的付款条件，等待付款方通过自托管钱包完成转账。' : 'The merchant authorizes explicit payment conditions before the payer acts.',
+    },
+    {
+      id: 'transfer',
+      title: zh ? '付款方通过自己的钱包完成转账。' : 'The payer transfers funds from their own wallet.',
+      eyebrow: zh ? '02 · 链上转账' : '02 · ON-CHAIN TRANSFER',
+      summary: zh
+        ? '付款人使用自托管钱包向支付意图指定的收款方转账。交易由对应区块链网络处理并记录，资金直接进入收款方地址。CloudChainPay 不托管资金、不持有私钥，也不代替用户签署交易。'
+        : 'The payer uses a self-custody wallet to transfer funds to the recipient specified by the Intent. The blockchain processes and records the transaction, sending funds directly to the recipient. CloudChainPay does not custody funds, hold private keys or sign transactions for users.',
+      points: zh ? [
+        'Self-Custody Wallet：付款人控制自己的钱包与私钥。',
+        'Transaction Hash：用于定位链上交易，不单独证明它属于哪笔订单。',
+        'Sender / Recipient：从链上交易或事件中解析实际付款人与收款方。',
+        'Asset / Amount：核对实际资产身份及原始数量。',
+        'Block / Finality：记录区块定位，并按网络规则评估最终性。',
+      ] : [
+        'Self-Custody Wallet: the payer controls the wallet and private keys.',
+        'Transaction Hash: locates a chain transaction; it does not bind the transfer to an order.',
+        'Sender / Recipient: parsed from the transaction or on-chain events.',
+        'Asset / Amount: verify the actual asset identity and raw quantity.',
+        'Block / Finality: assess finality under network-specific rules.',
+      ],
+      codeTitle: 'on-chain-transfer · illustrative shape',
+      code: sample([
+        '{','  "network": "NETWORK-REF-DEMO",','  "transaction_hash": "0xDEMO...",','  "sender": "SENDER-DEMO",','  "recipient": "RECIPIENT-DEMO",',
+        '  "asset_reference": "ASSET-REF-DEMO",','  "amount": "19.00",','  "block_reference": "BLOCK-DEMO",','  "execution_status": "SUCCESS",','  "mode": "ILLUSTRATIVE"','}'
+      ]),
+      visualTitle: zh ? '钱包签署并广播交易；区块链网络负责执行与记录，平台不接触支付资金。' : 'The wallet signs and broadcasts; the blockchain executes and records the transfer.',
+    },
+    {
+      id: 'evidence',
+      title: zh ? '将支付意图与实际转账建立关联。' : 'Bind the payment intent to the actual transfer.',
+      eyebrow: zh ? '03 · 支付绑定与证据登记' : '03 · PAYMENT BINDING & REGISTRY',
+      summary: zh
+        ? '交易哈希本身不能证明付款属于哪笔订单。Payment Binding 根据原始支付意图检查网络、资产、收款方、金额及订单关联承诺，再将支付义务与具体转账定位信息关联。Registry 记录商户授权的声明，不是外部链转账真实性的最终证明。'
+        : 'A transaction hash alone cannot prove which order a payment belongs to. Payment Binding checks the network, asset, recipient, amount and order commitment against the original Intent. The Registry records a merchant-authorized claim; it is not final proof that an external transfer occurred.',
+      points: zh ? [
+        'Payment Binding：关联 Payment ID 与 Transaction Locator。',
+        'Asset / Recipient / Amount：依据链上证据核对资产、收款方和精确金额。',
+        'Order Commitment：按协议规则检查订单关联，防止仅凭订单号文本认领。',
+        'Registry Claim：记录商户授权声明，不充当外部链转账预言机。',
+        'Namespace：Payment ID 的唯一性限定在指定 Registry Namespace 内。',
+      ] : [
+        'Payment Binding: associates the Payment ID with a Transaction Locator.',
+        'Asset / Recipient / Amount: compare against chain evidence.',
+        'Order Commitment: check the order relationship under protocol rules.',
+        'Registry Claim: records a merchant-authorized assertion; it is not an external-chain oracle.',
+        'Namespace: Payment ID uniqueness is scoped to the designated Registry Namespace.',
+      ],
+      codeTitle: 'payment-binding · illustrative shape',
+      code: sample([
+        '{','  "payment_id": "PAY-DEMO-001",','  "transaction_locator": {','    "network": "NETWORK-REF-DEMO",','    "transaction_hash": "0xDEMO..."','  },',
+        '  "binding_checks": {','    "network": "PENDING",','    "asset": "PENDING",','    "recipient": "PENDING",','    "amount": "PENDING",','    "order_commitment": "PENDING"','  },',
+        '  "registry_claim": {','    "issuer": "MERCHANT-DEMO",','    "meaning": "MERCHANT_AUTHORIZED_CLAIM"','  }','}'
+      ]),
+      visualTitle: zh ? '支付绑定关联意图与转账证据；Registry 只记录商户声明，不替代独立链上核验。' : 'Binding links the Intent to transfer evidence; the Registry records a claim, not chain truth.',
+    },
+    {
+      id: 'verify',
+      title: zh ? '验证者依据协议规则独立检查证据。' : 'A verifier independently checks the evidence.',
+      eyebrow: zh ? '04 · 独立验证' : '04 · INDEPENDENT VERIFICATION',
+      summary: zh
+        ? 'Independent Verifier 根据协议规则、商户授权信息、支付意图、Registry 声明及实际区块链证据，独立评估支付是否满足约定条件。不能仅依赖 CloudChainPay API 的状态，也不能把单一 RPC 服务的数据自动视为可信事实。'
+        : 'An Independent Verifier evaluates the payment against protocol rules, merchant authorization, the Intent, Registry claim and actual blockchain evidence. It must not rely solely on a CloudChainPay API status or automatically treat one RPC provider as authoritative.',
+      points: zh ? [
+        'Intent & Authorization：检查支付意图内容及商户授权。',
+        'Registry：检查声明及其 Namespace 上下文。',
+        'Chain Evidence：独立检查交易执行结果、事件、资产与收款方。',
+        'Finality：按具体网络规则评估确认与重组风险。',
+        'Fail-closed：关键证据缺失、冲突或无法验证时，不得判定为 VERIFIED。',
+      ] : [
+        'Intent & Authorization: validate the Intent and merchant authorization.',
+        'Registry: inspect the claim and its Namespace context.',
+        'Chain Evidence: independently inspect execution, events, asset and recipient.',
+        'Finality: assess confirmations and reorganization risk under network-specific rules.',
+        'Fail-closed: missing, conflicting or unverifiable critical evidence must not produce VERIFIED.',
+      ],
+      codeTitle: 'verification-report · illustrative shape',
+      code: sample([
+        '{','  "payment_id": "PAY-DEMO-001",','  "checks": {','    "intent_authorization": "PENDING",','    "registry_claim": "PENDING",',
+        '    "chain_evidence": "PENDING",','    "finality": "PENDING",','    "source_independence": "PENDING"','  },','  "result": "NOT_VERIFIED",','  "mode": "ILLUSTRATIVE"','}'
+      ]),
+      visualTitle: zh ? '验证器执行可复核的规则；证据不足或来源冲突时保持未验证状态。' : 'The verifier applies reproducible rules and remains unverified when evidence is insufficient or conflicting.',
+    },
+    {
+      id: 'receipt',
+      title: zh ? '形成可保存、传递和重新检查的收据。' : 'Create a receipt that can be retained, shared and re-checked.',
+      eyebrow: zh ? '05 · 可携带支付收据' : '05 · PORTABLE PAYMENT RECEIPT',
+      summary: zh
+        ? 'Protocol 定义可携带 Payment Receipt 的结构与验证目标，包含支付标识、支付意图关联、交易定位、证据清单及完整性材料。现有仓库包含收据完整性规范与参考组件；完整生产级收据签发和独立验证服务仍在建设中。收据是证据载体，不会自动保证链上真实性。'
+        : 'The Protocol defines a portable Payment Receipt structure and verification goals, including payment identity, Intent linkage, transaction location, an evidence manifest and integrity material. The repository includes receipt-integrity specifications and reference components; complete production issuance and independent-verification services remain under development. A receipt is an evidence container, not an automatic guarantee of on-chain truth.',
+      points: zh ? [
+        'Payment ID：关联原始支付义务。',
+        'Transaction Locator：定位对应网络上的交易。',
+        'Evidence Manifest：描述收据引用的证据材料。',
+        'Receipt Integrity：检查收据内容完整性；不等同于链上交易真实性验证。',
+        'Independent Re-verification：第三方需使用兼容工具和可获取的链上证据重新检查。',
+      ] : [
+        'Payment ID: links back to the original payment obligation.',
+        'Transaction Locator: locates the transaction on its network.',
+        'Evidence Manifest: describes the evidence referenced by the receipt.',
+        'Receipt Integrity: checks receipt-content integrity; distinct from on-chain transaction verification.',
+        'Independent Re-verification: third parties need compatible tools and available chain evidence.',
+      ],
+      codeTitle: 'payment-receipt · illustrative shape',
+      code: sample([
+        '{','  "receipt_id": "RECEIPT-DEMO-001",','  "payment_id": "PAY-DEMO-001",','  "transaction_locator": {','    "network": "NETWORK-REF-DEMO",',
+        '    "transaction_hash": "0xDEMO..."','  },','  "evidence_manifest": ["EVIDENCE-REF-DEMO"],','  "integrity_material": "INTEGRITY-MATERIAL-DEMO",',
+        '  "portability": "DESIGN_TARGET"','}'
+      ]),
+      visualTitle: zh ? '收据可以脱离原平台保存和传递；第三方能否重新验证，取决于工具兼容性与证据可获取性。' : 'A receipt can be retained and shared outside the platform; re-verification depends on compatible tools and accessible evidence.',
+    },
+  ];
+  return shared;
 }
 
-export function PaymentHistoryPortability({zh}:{zh:boolean}){
- const items=zh?[
-  ['历史导出','将支付意图、收据、证据引用和订单关联信息导出为开放格式。',ArrowDownToLine],
-  ['历史导入','将备份导入兼容客户端或自建服务，避免锁定在单一平台。',RefreshCw],
-  ['自主备份','付款方与商户分别保存自己的业务记录、收据和恢复材料。',Wallet],
-  ['离线完整性验证','无需连接官方 API，即可检查已有收据的签名和内容完整性。',ShieldCheck],
-  ['独立链上查询','通过独立 RPC 或区块浏览器重新取得公开交易证据。',Workflow],
-  ['自托管历史','允许商户或第三方运行自己的历史索引与查询服务。',Workflow],
-  ['开放数据格式','公开、版本化的数据结构支持第三方实现与长期迁移。',Code2]
- ]:[
-  ['Export','Export payment intents, receipts, evidence references and order bindings in an open format.',ArrowDownToLine],
-  ['Import','Restore backups in compatible clients or self-hosted services without platform lock-in.',RefreshCw],
-  ['Own backups','Payers and merchants retain their own business records, receipts and recovery material.',Wallet],
-  ['Offline integrity checks','Check receipt signatures and content integrity without calling the official API.',ShieldCheck],
-  ['Independent chain lookup','Retrieve public transaction evidence through independent RPC providers or explorers.',Workflow],
-  ['Self-hosted history','Run your own history index and query service as a merchant or third party.',Workflow],
-  ['Open data format','Versioned, documented schemas support independent implementations and long-term migration.',Code2]
- ];
- return <section className="border-y py-24 sm:py-28" style={{borderColor:'var(--line)',background:'color-mix(in srgb,var(--surface) 62%,var(--bg))'}} aria-labelledby="history-portability-title">
-  <div className="container">
-   <div className="grid gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
-    <div><Badge variant="secondary" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">{zh?'V1.0 强制验收目标':'V1.0 CORE REQUIREMENT'}</Badge><h2 id="history-portability-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">{zh?'你的支付历史，始终属于你。':'Your payment history belongs to you.'}</h2><p className="muted mt-5 text-base leading-8">{zh?'即使 CloudChainPay 官方平台停止运营，付款方和收款方仍可使用自己保存的数据、开放协议和公共区块链，恢复可恢复的历史并独立验证支付。':'If CloudChainPay stops operating, payers and merchants can still use their own records, open specifications and public blockchains to restore recoverable history and independently verify payments.'}</p><p className="muted mt-4 text-sm leading-7">{zh?'平台不应成为支付历史的唯一所有者、唯一存储位置或永久验证依赖。':'The platform must not be the sole owner, storage location or permanent verification dependency for payment history.'}</p><p className="muted mt-3 text-xs leading-6">{zh?'这是 V1.0 强制验收目标；各项工具只有完成实现和测试后才会标记为可用。':'This is a mandatory V1.0 acceptance target; individual tools will be marked available only after implementation and testing.'}</p><div className="mt-7 flex flex-wrap gap-2">{(zh?['导出','导入','备份','离线验证','独立链上查询','自托管','开放数据格式']:['Export','Import','Backup','Offline Verify','Independent Lookup','Self-hosted','Open Data Format']).map(x=><Badge key={x} variant="secondary">{x}</Badge>)}</div></div>
-    <div className="grid gap-3 sm:grid-cols-2">{items.map(([title,desc,Icon],i)=>{const I=Icon as typeof Wallet;return <Card key={title as string} className="h-full transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-lg"><CardHeader className="gap-3"><div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"><I size={19}/></span><span className="text-xs font-mono text-[var(--muted)]">0{i+1}</span></div><CardTitle className="text-base">{title as string}</CardTitle><CardDescription>{desc as string}</CardDescription></CardHeader></Card>})}</div>
-   </div>
-   <Alert role="note" className="mt-8 border-amber-500/25 bg-amber-500/[.045]"><ShieldCheck size={17}/><AlertTitle><h3 className="font-semibold">{zh?'平台退出边界':'Platform shutdown boundary'}</h3></AlertTitle><AlertDescription><p className="leading-7">{zh?'公共链上交易仍可查询；已保存的收据可检查签名与完整性；订单与业务关系只有在付款方或商户保存了对应数据时才能恢复。未备份的私有数据库内容无法保证恢复。':'Public on-chain transfers remain queryable; saved receipts can be checked for signature and integrity; order/business relationships can only be restored when the payer or merchant retained the relevant data. Unbacked private database contents cannot be guaranteed recoverable.'}</p></AlertDescription></Alert>
-  </div>
- </section>;
+export function PaymentPipeline({ zh }: { zh: boolean }) {
+  const stages = useMemo(() => buildStages(zh), [zh]);
+  const [active, setActive] = useState('intent');
+  const [desktop, setDesktop] = useState(false);
+  const index = Math.max(0, stages.findIndex((item) => item.id === active));
+  const stage = stages[index];
+  const labels = zh ? ['支付意图', '链上转账', '支付绑定', '独立验证', '支付收据'] : ['Intent', 'Transfer', 'Binding', 'Verify', 'Receipt'];
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
+    const update = () => setDesktop(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-pipeline-stage]'));
+    if (!nodes.length) return;
+    let frame = 0;
+    const update = () => {
+      if (window.innerWidth < 1024) return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const marker = window.innerHeight * 0.38;
+        let current = nodes[0];
+        let distance = Number.POSITIVE_INFINITY;
+        for (const node of nodes) {
+          const rect = node.getBoundingClientRect();
+          const next = marker < rect.top ? rect.top - marker : marker > rect.bottom ? marker - rect.bottom : 0;
+          if (next < distance) { distance = next; current = node; }
+        }
+        const id = current.dataset.pipelineStage;
+        if (id) setActive(id);
+      });
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
+  const activate = (id: string) => {
+    setActive(id);
+    const target = document.querySelector<HTMLElement>('[data-pipeline-stage="' + id + '"]');
+    if (target && window.innerWidth >= 1024) {
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    }
+  };
+
+  return (
+    <section className="container py-24 sm:py-28" aria-label={zh ? '端到端支付流程' : 'END-TO-END PAYMENT PIPELINE'} aria-labelledby="payment-pipeline-title">
+      <div className="max-w-4xl">
+        <p className="v1-kicker">{zh ? '端到端支付流程' : 'END-TO-END PAYMENT PIPELINE'}</p>
+        <h2 id="payment-pipeline-title" className="mt-5 text-3xl font-semibold tracking-[-.045em] sm:text-5xl">
+          {zh ? '从支付意图到可独立验证的收据' : 'From payment intent to an independently verifiable receipt.'}
+        </h2>
+        <p className="muted mt-5 text-base leading-8">
+          {zh
+            ? '五个连续阶段，展示支付条件、链上转账、支付绑定与证据登记、独立验证和可携带收据如何衔接。验证应依据协议规则与可检查的链上证据，而不是仅依赖 CloudChainPay API 的单方面状态。'
+            : 'Five connected stages show how payment conditions, on-chain transfer, payment binding and evidence registration, independent verification and portable receipts fit together. Verification relies on protocol rules and inspectable chain evidence—not a CloudChainPay API status alone.'}
+        </p>
+      </div>
+
+      <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,.92fr)_minmax(0,1.08fr)] lg:items-start">
+        <div className="order-2 min-w-0 lg:order-1">
+          <div className="story-steps divide-y divide-[var(--line)]">
+            {stages.map((item, i) => (
+              <article key={item.id} id={'pipeline-' + item.id} data-pipeline-stage={item.id} aria-labelledby={'pipeline-' + item.id + '-title'} className="sstep min-w-0 py-12 lg:min-h-[54vh] lg:py-16">
+                <p className="font-mono text-[11px] font-bold tracking-[.16em] text-blue-700 dark:text-blue-300">{item.eyebrow}</p>
+                <h3 id={'pipeline-' + item.id + '-title'} className="mt-4 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{item.title}</h3>
+                <p className="muted mt-4 max-w-2xl text-sm leading-8 sm:text-base">{item.summary}</p>
+                <ul className="mt-5 space-y-2.5">
+                  {item.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-7"><span aria-hidden="true" className="mt-[11px] size-1.5 shrink-0 rounded-full bg-blue-600/70" /><span>{point}</span></li>)}
+                </ul>
+                <div className="mobile-code mt-7 lg:hidden">
+                  <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
+                    <div className="border-b border-[var(--line)] bg-[var(--accent-surface)] px-4 py-3 font-mono text-[10px] font-semibold tracking-wide text-[var(--muted)]">{item.codeTitle}</div>
+                    <pre className="max-w-full overflow-x-auto p-4 text-[11px] leading-6 sm:text-xs"><code>{item.code}</code></pre>
+                    <p className="border-t border-[var(--line)] px-4 py-3 text-[11px] leading-5 text-[var(--muted)]">{zh ? '示意数据 · 非正式 Schema 或 API 响应 · 不代表真实链上交易' : 'Illustrative data · not a formal schema or API response · not a real on-chain transaction'}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <aside className="pipeline-sticky order-1 z-10 lg:order-2 lg:sticky lg:top-24 lg:self-start" aria-label={zh ? '支付流程动态图与技术示例' : 'Payment flow diagram and technical examples'}>
+          <div className="sv-frame overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-[0_18px_55px_rgba(15,23,42,.07)]">
+            <div className="sv-diagram border-b border-[var(--line)] bg-[var(--accent-surface)] px-3 pb-3 pt-5 sm:px-5">
+              <svg className="dg block h-auto w-full" viewBox="0 0 612 240" role="img" aria-label={zh ? '五阶段支付流程：支付意图、链上转账、支付绑定、独立验证、可携带收据' : 'Five stages: Payment Intent, on-chain transfer, payment binding, independent verification and portable receipt'}>
+                <path className="link" d="M114 110 H132 M236 110 H254 M358 110 H376 M480 110 H498" fill="none" stroke="var(--line)" strokeWidth="1.5" />
+                <path className="flow f0" d="M114 110 H132 M236 110 H254 M358 110 H376 M480 110 H498" fill="none" stroke="#2563eb" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="5 9" />
+                <g className={'node' + (index === 0 ? ' active' : '')} transform="translate(10 54)">
+                  <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><rect x="8" y="4" width="16" height="24" rx="2" /><path d="M12 11h8M12 16h8M12 21h5" /></g>
+                  <text x="52" y="74" textAnchor="middle">{zh ? '支付意图' : 'Intent'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '金额 · 资产 · 地址' : 'Amount · Asset · To'}</text>
+                </g>
+                <g className={'node' + (index === 1 ? ' active' : '')} transform="translate(132 54)">
+                  <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M8 14h16l-4-4M28 22H12l4 4" /></g>
+                  <text x="52" y="74" textAnchor="middle">{zh ? '链上转账' : 'Transfer'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '网络 · 交易' : 'Network · Tx'}</text>
+                </g>
+                <g className={'node' + (index === 2 ? ' active' : '')} transform="translate(254 54)">
+                  <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M14 22l8-8M11 18l-2 2a5 5 0 007 7l3-3M25 18l2-2a5 5 0 00-7-7l-3 3" /></g>
+                  <text x="52" y="74" textAnchor="middle">{zh ? '支付绑定' : 'Binding'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '意图 ↔ 转账' : 'Intent ↔ Tx'}</text>
+                </g>
+                <g className={'node' + (index === 3 ? ' active' : '')} transform="translate(376 54)">
+                  <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><circle cx="16" cy="16" r="10" /><path d="M24 24l8 8M12 16l3 3 5-5" /></g>
+                  <text x="52" y="74" textAnchor="middle">{zh ? '独立验证' : 'Verify'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '公开证据 · 规则' : 'Evidence · Rules'}</text>
+                </g>
+                <g className={'node' + (index === 4 ? ' active' : '')} transform="translate(498 54)">
+                  <rect width="104" height="112" rx="14" /><g className="ic" transform="translate(36 14)"><path d="M8 4h16v24l-4-2.4-4 2.4-4-2.4-4 2.4z" /><path d="M13 15l3 3 5-6" /></g>
+                  <text x="52" y="74" textAnchor="middle">{zh ? '支付收据' : 'Receipt'}</text><text className="sub" x="52" y="94" textAnchor="middle">{zh ? '可携带 · 完整性' : 'Portable · Integrity'}</text>
+                </g>
+                <text x="8" y="22" className="lbl">ILLUSTRATIVE</text><text x="604" y="228" textAnchor="end" className="lbl">PAY-DEMO-001</text>
+              </svg>
+            </div>
+
+            <div className="sv-code bg-[var(--surface)]">
+              <div className="sv-tabs flex gap-1 overflow-x-auto border-b border-[var(--line)] bg-[var(--bg)] px-3 pt-2" role="tablist" aria-label={zh ? '技术示例阶段' : 'Technical example stages'}>
+                {stages.map((item, i) => (
+                  <button key={item.id} type="button" role="tab" aria-selected={index === i} aria-controls={'pipeline-code-panel-' + item.id} id={'pipeline-code-tab-' + item.id} tabIndex={index === i ? 0 : -1}
+                    className={'sv-tab shrink-0 border-b-2 px-3 py-3 text-[10px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600 ' + (index === i ? 'border-blue-600 bg-[var(--surface)] text-[var(--fg)]' : 'border-transparent text-[var(--muted)] hover:text-[var(--fg)]')}
+                    onClick={() => activate(item.id)}
+                    onKeyDown={(event) => {
+                      const next = event.key === 'ArrowRight' ? (i + 1) % stages.length : event.key === 'ArrowLeft' ? (i - 1 + stages.length) % stages.length : event.key === 'Home' ? 0 : event.key === 'End' ? stages.length - 1 : -1;
+                      if (next >= 0) { event.preventDefault(); document.getElementById('pipeline-code-tab-' + stages[next].id)?.focus(); activate(stages[next].id); }
+                    }}>
+                    {['payment-intent', 'on-chain-transfer', 'payment-binding', 'verification-report', 'payment-receipt'][i]}
+                  </button>
+                ))}
+              </div>
+              <div className="sv-panel min-h-[300px] overflow-auto p-4 sm:min-h-[330px] sm:p-5" id={'pipeline-code-panel-' + stage.id} role="tabpanel" aria-labelledby={'pipeline-code-tab-' + stage.id}>
+                <p className="mb-3 text-[10px] font-semibold tracking-wide text-[var(--muted)]">{stage.codeTitle}</p>
+                <pre className="overflow-x-auto text-[11px] leading-6 sm:text-xs"><code>{stage.code}</code></pre>
+                <p className="mt-4 border-t border-[var(--line)] pt-3 text-[11px] leading-5 text-[var(--muted)]">{zh ? '演示结构 · 非正式 Schema / API 响应 · 不连接实时 RPC · 不生成真实收据' : 'Illustrative shape · not a formal schema or API response · no live RPC · no real receipt is generated'}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 border-t border-[var(--line)] px-4 py-3 sm:px-5">
+              {stages.map((item, i) => <span key={item.id} className={'h-1.5 flex-1 rounded-full transition-colors ' + (i <= index ? 'bg-blue-600' : 'bg-[var(--line)]')} />)}
+              <span className="ml-2 shrink-0 font-mono text-[10px] text-[var(--muted)]">{String(index + 1).padStart(2, '0')} / 05</span>
+            </div>
+          </div>
+          <p className="muted mt-4 text-[11px] leading-6">
+            {zh
+              ? '说明：所有字段均为演示占位值，不代表正式协议 Schema 或真实 API 响应。Payment Intent 的 Ed25519 商户签名用于认证商户授权；它不应被描述为 Payment Receipt 的签名算法。'
+              : 'Note: All fields are illustrative placeholders, not a formal protocol schema or live API response. The Ed25519 merchant signature authenticates the Payment Intent; it is not presented as the Payment Receipt signature algorithm.'}
+          </p>
+        </aside>
+      </div>
+    </section>
+  );
 }
