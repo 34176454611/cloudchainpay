@@ -44,6 +44,23 @@ CloudChainPay 是面向 Web3 生态的非托管支付验证基础设施，不只
 - 数据格式、哈希、签名、Schema 和验证规则尽可能语言无关。
 - 钱包登录只证明地址控制权，不代表支付授权、Token 授权或商户身份自动通过。
 
+## 1.2 产品架构总纲与信任模型（强制）
+
+全项目产品定位、逻辑分层、Payment Binding、Evidence 信任模型、Receipt 长期可验证性、Observer 边界、独立 Verifier、Registry 边界及商业化开放原则，以 [PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md](PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md) 为统一架构依据。任何子项目不得自行定义与其冲突的支付事实、绑定强度、证据语义或验证结论。
+
+强制要求：
+- Payment Intent 与 Payment Binding 分离；不得仅凭金额、收款地址和时间相近宣称强绑定。
+- Chain Profile 必须定义链特定的交易语义、资产标识、绑定能力、确认/最终性和重组处理。
+- 区分 Chain Evidence、Merchant Claim、Observer Attestation 和 Verification Result；签名只证明对应主体作出声明，不自动证明声明内容真实。
+- Observer 是证据采集/声明层，不是共识或最终裁判；多 RPC、多 Observer 不自动代表独立或正确。
+- Receipt 必须可携带、可导出、可长期保存，并明确离线验证范围、链数据依赖、规则版本、证据来源和不确定性。
+- 独立 Verifier / CLI 是核心交付，不得把官方 API 的 `verified=true` 当作独立验证依据。
+- 官方平台停止服务后，历史 Receipt 应尽可能依靠公开规范、凭证和链数据验证。
+- 公开规范、Receipt 导出和独立验证不得被商业订阅封锁。
+- 新增或改变 Payment Binding、Evidence、Receipt、Hash、Signature、最终性和 Observer 语义必须先更新 Protocol ADR、Schema 和跨语言测试向量。
+
+AI 开发阶段和依赖关系以 [AI_DEVELOPMENT_ROADMAP.md](AI_DEVELOPMENT_ROADMAP.md) 为准。战略上 Protocol / Evidence / Verification / Receipt 是核心；交付上先完成规范基线，再以现有 Python API MVP 完成第一个端到端实现，随后交付独立 Verifier / CLI。不得因战略优先级调整而无依据废弃现有 API MVP。
+
 ## 1.1 注册与开放访问边界
 
 无需注册：官网、公开文档、协议规范、开源 SDK、公开 Receipt 验证、公开链上数据查询（在资源和安全允许时）。
@@ -454,33 +471,39 @@ Protocol 是跨语言、跨实现、可独立验证的数据格式与规则，�
 
 # 12. 项目阶段与优先级
 
-## Phase 0 — 全项目审计与契约冻结
-审计所有仓库；确认架构、依赖、分支、测试、Docker 和 CI；冻结 Intent、Receipt、Schema、状态机、错误模型和 OpenAPI；建立差距清单。
-**验收：**所有仓库有现状报告，关键契约有版本和测试。
+本节为总需求摘要；详细任务、依赖、交付物和验收标准以 [AI_DEVELOPMENT_ROADMAP.md](AI_DEVELOPMENT_ROADMAP.md) 为准。战略核心是 Protocol / Evidence / Verification / Receipt；实际交付按依赖推进，保留现有 API MVP 作为第一个端到端实现。
 
-## Phase 1 — Core API MVP（最高优先级）
-商户注册/DNS 验证、状态门禁、API Key、Intent/幂等、Ethereum/TRON 观察与验证、Receipt、第三方验证、Webhook 基础、OpenAPI、PostgreSQL 迁移、Docker、CI、测试。
-**验收：**可复现完成商户 → Intent → 链上观察/匹配 → VERIFIED 或 INDETERMINATE → Receipt → 第三方验证闭环。
+## Phase 0 — 全项目审计与基线确认
+审计四个仓库、分支、PR、代码、Docker、CI、测试、API、Schema、ADR 和真实功能状态。输出可追溯差距矩阵及风险清单。
+**验收：**每项结论有代码路径、测试/CI 证据或明确未验证标记。
 
-## Phase 2 — Java 主生产后端迁移
-Java 21+ / Spring Boot 模块化单体；稳定契约；逐模块迁移；数据库兼容；Python/Java 双实现测试；数据核对与回退。
-**验收：**API、Schema、状态机、哈希、签名一致，迁移无损。
+## Phase 1 — Protocol / Evidence / Payment Binding 契约冻结
+明确 Payment Binding、Chain Profile、Evidence 类型、Receipt、状态机、最终性、Canonicalization、Hash、Signature 和跨语言测试向量。
+**验收：**规范、Schema、ADR 和测试向量一致；未决语义明确标记 BLOCKED。
 
-## Phase 3 — Merchant Portal
-登录、商户资料/DNS、Dashboard、API Key、Orders/Payments、Receipt、Webhook 基础管理。
-**验收：**独立容器运行，核心流程真实联通 API，权限门禁有效。
+## Phase 2 — Core API MVP
+保留现有 Python / FastAPI 实现，完成商户身份、API Key、Intent、链上观察、Binding、验证、Receipt 和 Webhook 基础闭环；未来逐步迁移 Java。
+**验收：**Docker E2E 可重复完成商户 → Intent → 观察/验证 → Receipt → 独立验证。
 
-## Phase 4 — 官网与开发者体验
-官网与真实功能一致；API/协议文档；公开 Receipt 验证入口；SDK Quick Start 和可运行示例。
-**验收：**文档可随代码更新，公开工具可用，状态准确。
+## Phase 3 — Independent Verifier / CLI
+提供脱离官方 API 的 Receipt 结构、Hash、Signature、签名者和证据验证；支持离线步骤及可配置链数据源。
+**验收：**官方 API 不可用时仍能验证所有可离线验证内容，并对缺失证据返回不确定结果。
 
-## Phase 5 — Checkout / SDK / 商业化
-Hosted Checkout、TypeScript SDK、Java SDK、Webhook 完整重试、团队权限、报表、配额和商业服务 SLA。
-**验收：**真实商户集成测试通过；商业计费不改变开放协议验证规则。
+## Phase 4 — Observer Open Specification
+定义 Observer 数据结构、来源元数据、签名、最终性、重组和冲突处理；先开放规范和互操作，不先建设复杂 Observer Network。
+**验收：**第三方可按规范实现并通过互操作测试；未实现多方互操作时如实标注。
 
-## Phase 6 — Registry 与扩展网络
-Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR 决定 DID/VC、智能账户或 Passkey。
-**验收：**每个新网络/链上模块都有规范、测试、风险评估和准确部署状态。
+## Phase 5 — Merchant Portal / Checkout / SDK
+完善商户体验和集成能力，所有支付状态来自协议兼容的验证流程；Portal 使用真实 API，不伪造数据。
+**验收：**真实端到端集成、Receipt 导出和独立 CLI 验证通过。
+
+## Phase 6 — Java 主生产后端迁移
+在 API 契约、协议测试向量和数据迁移策略稳定后，以 Java 21+ / Spring Boot 模块化方式逐步迁移。
+**验收：**双实现契约测试、数据核对、回退演练通过；未经授权不切换生产流量。
+
+## Phase 7 — Registry / 新网络 / 商业化扩展
+完善 Registry 安全评估，按需增加网络和托管/企业服务；Registry 仅记录声明，不证明外部链转账。
+**验收：**每项扩展具备规范、测试、风险评估；主网部署须独立审计并单独授权。
 
 ---
 
@@ -568,7 +591,7 @@ Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR �
 
 # 16. 首轮 AI 执行任务
 
-第一轮只做全项目审计与实施计划，不进行大规模重写：
+第一轮只做全项目审计与实施计划，不进行大规模重写。执行时必须先阅读 [PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md](PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md) 和 [AI_DEVELOPMENT_ROADMAP.md](AI_DEVELOPMENT_ROADMAP.md)：
 
 1. 检查官网、Core API、Protocol、Merchant Portal 四个仓库。
 2. 检查 README、目录、技术栈、分支、未提交变更、CI、Docker、测试和部署配置。
@@ -581,3 +604,11 @@ Registry 合约测试/审计；授权后部署；BNB Chain 等网络；按 ADR �
 9. 审计完成后，按 Phase 1 优先级连续推进无需用户操作的工作。
 
 **最终目标：交付开放、非托管、可验证、可扩展、可商业化，并且不依赖 CloudChainPay 官方平台持续在线才能验证历史支付凭证的 Web3 支付基础设施。**
+
+## 17. 规范文件关系
+
+- [产品架构与去中心化总纲](PRODUCT_ARCHITECTURE_AND_DECENTRALIZATION.md)：长期定位、信任边界、Payment Binding、Evidence、Receipt、Observer 和开放商业原则。
+- [AI 开发路线图](AI_DEVELOPMENT_ROADMAP.md)：分阶段实施顺序、依赖、交付物和验收门槛。
+- 本文件：全项目功能要求、安全要求和统一工程执行规范。
+
+三份文件共同构成主仓库的规范基线。若内容冲突，AI 必须停止相关实现，先提出差异并通过 ADR/文档修订解决，不得自行选择对实现最方便的解释。
