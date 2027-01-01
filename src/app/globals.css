@@ -136,3 +136,16 @@ html:not(.dark) body{
   .pipeline-sticky .sv-frame{max-height:calc(100svh - 10rem)}
   .pipeline-sticky .sv-diagram .dg{max-height:24svh}
 }
+
+
+/* Payment pipeline: consistent white canvas and readable bilingual node labels. */
+.sv-frame,.sv-diagram,.pipeline-sticky .sv-tabs{background:var(--surface)!important}
+.dg .node.active rect{fill:var(--surface)}
+.dg .node .stage-id{font-size:8px;font-weight:750;letter-spacing:-.025em}
+.dg .node .sub{font-size:9px}
+.dg .node .detail{font-size:8px}
+@media(min-width:1024px){
+  .pipeline-sticky .sv-frame{height:calc(100svh - 8rem);max-height:calc(100svh - 8rem)}
+  .pipeline-sticky .sv-panel{min-height:0;overflow:auto}
+  .pipeline-sticky .sv-panel pre{white-space:pre;overflow-x:auto;overflow-y:visible}
+}
