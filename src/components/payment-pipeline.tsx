@@ -127,7 +127,7 @@ function buildStages(zh: boolean): Stage[] {
       eyebrow: zh ? '05 · 可携带支付收据' : '05 · PORTABLE PAYMENT RECEIPT',
       summary: zh
         ? 'Protocol 定义可携带 Payment Receipt 的结构与验证目标，包含支付标识、支付意图关联、交易定位、证据清单及完整性材料。现有仓库包含收据完整性规范与参考组件；完整生产级收据签发和独立验证服务仍在建设中。收据是证据载体，不会自动保证链上真实性。'
-        : 'The Protocol defines a portable Payment Receipt structure and verification goals, including payment identity, Intent linkage, transaction location, an evidence manifest and integrity material. The repository includes receipt-integrity specifications and reference components; complete production issuance and independent-verification services remain under development. A receipt is an evidence container, not an automatic guarantee of on-chain truth.',
+        : 'The Protocol defines a portable Payment Receipt structure and verification goals, including payment identity, Intent linkage, transaction location, an evidence manifest and integrity material. The repository includes receipt-integrity specifications and reference components; a complete production receipt-issuance and independent-verification service remains under development. A receipt is an evidence container, not an automatic guarantee of on-chain truth.',
       points: zh ? [
         'Payment ID：关联原始支付义务。',
         'Transaction Locator：定位对应网络上的交易。',
@@ -156,18 +156,9 @@ function buildStages(zh: boolean): Stage[] {
 export function PaymentPipeline({ zh }: { zh: boolean }) {
   const stages = useMemo(() => buildStages(zh), [zh]);
   const [active, setActive] = useState('intent');
-  const [desktop, setDesktop] = useState(false);
   const index = Math.max(0, stages.findIndex((item) => item.id === active));
   const stage = stages[index];
-  const labels = zh ? ['支付意图', '链上转账', '支付绑定', '独立验证', '支付收据'] : ['Intent', 'Transfer', 'Binding', 'Verify', 'Receipt'];
-
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 1024px)');
-    const update = () => setDesktop(media.matches);
-    update();
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
+  const labels = zh ? ['支付意图', '链上转账', '支付绑定与证据登记', '独立验证', '可移植收据'] : ['Payment Intent', 'On-chain Transfer', 'Payment Binding & Registry', 'Independent Verification', 'Portable Receipt'];
 
   useEffect(() => {
     const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-pipeline-stage]'));
@@ -228,9 +219,10 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
         <div className="order-2 min-w-0 lg:order-1">
           <div className="story-steps divide-y divide-[var(--line)]">
             {stages.map((item, i) => (
-              <article key={item.id} id={'pipeline-' + item.id} data-pipeline-stage={item.id} aria-labelledby={'pipeline-' + item.id + '-title'} className="sstep min-w-0 py-12 lg:min-h-[54vh] lg:py-16">
+              <article key={item.id} id={'pipeline-' + item.id} data-pipeline-stage={item.id} aria-labelledby={'pipeline-' + item.id + '-title'} className={'sstep min-w-0 py-12 lg:min-h-[54vh] lg:py-16 ' + (active === item.id ? 'sstep-active' : '')}>
                 <p className="font-mono text-[11px] font-bold tracking-[.16em] text-blue-700 dark:text-blue-300">{item.eyebrow}</p>
                 <h3 id={'pipeline-' + item.id + '-title'} className="mt-4 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">{item.title}</h3>
+                <p className="mt-3 text-[10px] font-semibold tracking-[.12em] text-[var(--muted)]">{active === item.id ? (zh ? '当前阶段 · VISUALIZED ABOVE' : 'VISUALIZED ABOVE') : (zh ? '滚动查看此阶段' : 'SCROLL TO ACTIVATE')}</p>
                 <p className="muted mt-4 max-w-2xl text-sm leading-8 sm:text-base">{item.summary}</p>
                 <ul className="mt-5 space-y-2.5">
                   {item.points.map((point) => <li key={point} className="flex gap-3 text-sm leading-7"><span aria-hidden="true" className="mt-[11px] size-1.5 shrink-0 rounded-full bg-blue-600/70" /><span>{point}</span></li>)}
@@ -239,7 +231,7 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
                   <div className="overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
                     <div className="border-b border-[var(--line)] bg-[var(--accent-surface)] px-4 py-3 font-mono text-[10px] font-semibold tracking-wide text-[var(--muted)]">{item.codeTitle}</div>
                     <pre className="max-w-full overflow-x-auto p-4 text-[11px] leading-6 sm:text-xs"><code>{item.code}</code></pre>
-                    <p className="border-t border-[var(--line)] px-4 py-3 text-[11px] leading-5 text-[var(--muted)]">{zh ? '示意数据 · 非正式 Schema 或 API 响应 · 不代表真实链上交易' : 'Illustrative data · not a formal schema or API response · not a real on-chain transaction'}</p>
+                    <p className="border-t border-[var(--line)] px-4 py-3 text-[11px] leading-5 text-[var(--muted)]">{zh ? '示意结构 · 非正式 Schema / API 响应 · 不代表真实链上交易' : 'ILLUSTRATIVE SHAPE · NOT A FORMAL SCHEMA OR API RESPONSE · NOT A REAL ON-CHAIN TRANSACTION'}</p>
                   </div>
                 </div>
               </article>
@@ -302,10 +294,11 @@ export function PaymentPipeline({ zh }: { zh: boolean }) {
               <span className="ml-2 shrink-0 font-mono text-[10px] text-[var(--muted)]">{String(index + 1).padStart(2, '0')} / 05</span>
             </div>
           </div>
-          <p className="muted mt-4 text-[11px] leading-6">
+          <h3 className="mt-4 text-lg font-semibold tracking-tight sm:text-xl" aria-live="polite">{labels[index]}</h3>
+          <p className="muted mt-2 text-sm leading-7">
             {zh
               ? '说明：所有字段均为演示占位值，不代表正式协议 Schema 或真实 API 响应。Payment Intent 的 Ed25519 商户签名用于认证商户授权；它不应被描述为 Payment Receipt 的签名算法。'
-              : 'Note: All fields are illustrative placeholders, not a formal protocol schema or live API response. The Ed25519 merchant signature authenticates the Payment Intent; it is not presented as the Payment Receipt signature algorithm.'}
+              : 'Note: All fields are illustrative placeholders, not a formal protocol schema or live API response. The Ed25519 merchant signature authenticates the Payment Intent; Ed25519 is not presented as the Receipt signature algorithm.'}
           </p>
         </aside>
       </div>
