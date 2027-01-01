@@ -60,7 +60,7 @@ test('homepage removes redundant playground and product catalogue and synchroniz
   const pipelineZh=page.locator('section[aria-labelledby="payment-pipeline-title"]');
   await expect(pipelineZh.getByText('示意结构 · 非正式 Schema / API 响应')).toHaveCount(5);
   await expect(pipelineZh.getByText(/不将 Ed25519 表述为 Receipt 签名算法/)).toBeVisible();
-  await expect(pipelineZh.getByText(/完整生产级收据签发和独立验证服务仍在建设中/)).toBeVisible();
+  await expect(pipelineZh.locator('[data-pipeline-stage="receipt"]')).toContainText('完整生产级收据签发和独立验证服务仍在建设中');
   for(const [id,title] of [['intent','支付意图'],['transfer','链上转账'],['evidence','支付绑定与证据登记'],['verify','独立验证'],['receipt','可移植收据']]){
     await page.locator(`[data-pipeline-stage="${id}"]`).scrollIntoViewIfNeeded();
     await expect(pipelineZh.locator('.pipeline-sticky').getByRole('heading',{name:title,exact:true})).toBeVisible();
